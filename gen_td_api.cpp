@@ -15,8 +15,8 @@ void td_spi_free(tdSpi p){
 
 
 
-tdApi td_create_ftdc_trader_api(char * pszFlowPath){
-  CThostFtdcTraderApi* p = CThostFtdcTraderApi::CreateFtdcTraderApi(pszFlowPath);
+tdApi td_create_ftdc_trader_api(char * pszFlowPath,int8_t bIsProductionMode){
+  CThostFtdcTraderApi* p = CThostFtdcTraderApi::CreateFtdcTraderApi(pszFlowPath,bIsProductionMode);
   return (tdApi)p;
 }
 const char * td_get_api_version(){
@@ -80,6 +80,14 @@ int td_register_user_system_info(tdApi a, CThostFtdcUserSystemInfoField * pUserS
 int td_submit_user_system_info(tdApi a, CThostFtdcUserSystemInfoField * pUserSystemInfo){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
   return p->SubmitUserSystemInfo(pUserSystemInfo);
+}
+int td_register_wechat_user_system_info(tdApi a, CThostFtdcWechatUserSystemInfoField * pUserSystemInfo){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->RegisterWechatUserSystemInfo(pUserSystemInfo);
+}
+int td_submit_wechat_user_system_info(tdApi a, CThostFtdcWechatUserSystemInfoField * pUserSystemInfo){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->SubmitWechatUserSystemInfo(pUserSystemInfo);
 }
 int td_req_user_login(tdApi a, CThostFtdcReqUserLoginField * pReqUserLoginField, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
@@ -220,6 +228,10 @@ int td_req_qry_instrument_margin_rate(tdApi a, CThostFtdcQryInstrumentMarginRate
 int td_req_qry_instrument_commission_rate(tdApi a, CThostFtdcQryInstrumentCommissionRateField * pQryInstrumentCommissionRate, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
   return p->ReqQryInstrumentCommissionRate(pQryInstrumentCommissionRate,nRequestID);
+}
+int td_req_qry_user_session(tdApi a, CThostFtdcQryUserSessionField * pQryUserSession, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqQryUserSession(pQryUserSession,nRequestID);
 }
 int td_req_qry_exchange(tdApi a, CThostFtdcQryExchangeField * pQryExchange, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
@@ -532,4 +544,16 @@ int td_req_qry_investor_info_comm_rec(tdApi a, CThostFtdcQryInvestorInfoCommRecF
 int td_req_qry_comb_leg(tdApi a, CThostFtdcQryCombLegField * pQryCombLeg, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
   return p->ReqQryCombLeg(pQryCombLeg,nRequestID);
+}
+int td_req_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pInputOffsetSetting, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqOffsetSetting(pInputOffsetSetting,nRequestID);
+}
+int td_req_cancel_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pInputOffsetSetting, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqCancelOffsetSetting(pInputOffsetSetting,nRequestID);
+}
+int td_req_qry_offset_setting(tdApi a, CThostFtdcQryOffsetSettingField * pQryOffsetSetting, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqQryOffsetSetting(pQryOffsetSetting,nRequestID);
 }

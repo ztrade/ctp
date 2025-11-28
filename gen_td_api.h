@@ -14,7 +14,7 @@ tdSpi td_new_spi(uint64_t value);
 void td_spi_free(tdSpi p);
 
 
-tdApi td_create_ftdc_trader_api(char * pszFlowPath);
+tdApi td_create_ftdc_trader_api(char * pszFlowPath,int8_t bIsProductionMode);
 const char * td_get_api_version();
 
 void td_release(tdApi a);
@@ -31,6 +31,8 @@ void td_subscribe_public_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType);
 int td_req_authenticate(tdApi a, CThostFtdcReqAuthenticateField * pReqAuthenticateField, int nRequestID);
 int td_register_user_system_info(tdApi a, CThostFtdcUserSystemInfoField * pUserSystemInfo);
 int td_submit_user_system_info(tdApi a, CThostFtdcUserSystemInfoField * pUserSystemInfo);
+int td_register_wechat_user_system_info(tdApi a, CThostFtdcWechatUserSystemInfoField * pUserSystemInfo);
+int td_submit_wechat_user_system_info(tdApi a, CThostFtdcWechatUserSystemInfoField * pUserSystemInfo);
 int td_req_user_login(tdApi a, CThostFtdcReqUserLoginField * pReqUserLoginField, int nRequestID);
 int td_req_user_logout(tdApi a, CThostFtdcUserLogoutField * pUserLogout, int nRequestID);
 int td_req_user_password_update(tdApi a, CThostFtdcUserPasswordUpdateField * pUserPasswordUpdate, int nRequestID);
@@ -66,6 +68,7 @@ int td_req_qry_investor(tdApi a, CThostFtdcQryInvestorField * pQryInvestor, int 
 int td_req_qry_trading_code(tdApi a, CThostFtdcQryTradingCodeField * pQryTradingCode, int nRequestID);
 int td_req_qry_instrument_margin_rate(tdApi a, CThostFtdcQryInstrumentMarginRateField * pQryInstrumentMarginRate, int nRequestID);
 int td_req_qry_instrument_commission_rate(tdApi a, CThostFtdcQryInstrumentCommissionRateField * pQryInstrumentCommissionRate, int nRequestID);
+int td_req_qry_user_session(tdApi a, CThostFtdcQryUserSessionField * pQryUserSession, int nRequestID);
 int td_req_qry_exchange(tdApi a, CThostFtdcQryExchangeField * pQryExchange, int nRequestID);
 int td_req_qry_product(tdApi a, CThostFtdcQryProductField * pQryProduct, int nRequestID);
 int td_req_qry_instrument(tdApi a, CThostFtdcQryInstrumentField * pQryInstrument, int nRequestID);
@@ -144,6 +147,9 @@ int td_req_qry_investor_prod_r_u_l_e_margin(tdApi a, CThostFtdcQryInvestorProdRU
 int td_req_qry_investor_portf_setting(tdApi a, CThostFtdcQryInvestorPortfSettingField * pQryInvestorPortfSetting, int nRequestID);
 int td_req_qry_investor_info_comm_rec(tdApi a, CThostFtdcQryInvestorInfoCommRecField * pQryInvestorInfoCommRec, int nRequestID);
 int td_req_qry_comb_leg(tdApi a, CThostFtdcQryCombLegField * pQryCombLeg, int nRequestID);
+int td_req_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pInputOffsetSetting, int nRequestID);
+int td_req_cancel_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pInputOffsetSetting, int nRequestID);
+int td_req_qry_offset_setting(tdApi a, CThostFtdcQryOffsetSettingField * pQryOffsetSetting, int nRequestID);
 
 #ifdef  __cplusplus
 };

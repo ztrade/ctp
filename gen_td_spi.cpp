@@ -75,6 +75,8 @@ extern "C"{
 
   void tdOnRspQryInstrumentCommissionRate(uint64_t ptr,CThostFtdcInstrumentCommissionRateField * pInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
+  void tdOnRspQryUserSession(uint64_t ptr,CThostFtdcUserSessionField * pUserSession,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
   void tdOnRspQryExchange(uint64_t ptr,CThostFtdcExchangeField * pExchange,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
   void tdOnRspQryProduct(uint64_t ptr,CThostFtdcProductField * pProduct,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
@@ -317,6 +319,18 @@ extern "C"{
 
   void tdOnRspQryCombLeg(uint64_t ptr,CThostFtdcCombLegField * pCombLeg,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
+  void tdOnRspOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  void tdOnRspCancelOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  void tdOnRtnOffsetSetting(uint64_t ptr,CThostFtdcOffsetSettingField * pOffsetSetting);
+
+  void tdOnErrRtnOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo);
+
+  void tdOnErrRtnCancelOffsetSetting(uint64_t ptr,CThostFtdcCancelOffsetSettingField * pCancelOffsetSetting,CThostFtdcRspInfoField * pRspInfo);
+
+  void tdOnRspQryOffsetSetting(uint64_t ptr,CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
 }
 
 CThostFtdcTraderSpiImpl::CThostFtdcTraderSpiImpl(uint64_t ptr):ptr(ptr){
@@ -539,6 +553,12 @@ void CThostFtdcTraderSpiImpl::OnRspQryInstrumentMarginRate(CThostFtdcInstrumentM
 void CThostFtdcTraderSpiImpl::OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateField * pInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
 {
   tdOnRspQryInstrumentCommissionRate(ptr,pInstrumentCommissionRate,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspQryUserSession(CThostFtdcUserSessionField * pUserSession,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspQryUserSession(ptr,pUserSession,pRspInfo,nRequestID,bIsLast);
 
 }
 
@@ -1265,5 +1285,41 @@ void CThostFtdcTraderSpiImpl::OnRspQryInvestorInfoCommRec(CThostFtdcInvestorInfo
 void CThostFtdcTraderSpiImpl::OnRspQryCombLeg(CThostFtdcCombLegField * pCombLeg,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
 {
   tdOnRspQryCombLeg(ptr,pCombLeg,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspOffsetSetting(CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspOffsetSetting(ptr,pInputOffsetSetting,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspCancelOffsetSetting(CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspCancelOffsetSetting(ptr,pInputOffsetSetting,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRtnOffsetSetting(CThostFtdcOffsetSettingField * pOffsetSetting)
+{
+  tdOnRtnOffsetSetting(ptr,pOffsetSetting);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnErrRtnOffsetSetting(CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo)
+{
+  tdOnErrRtnOffsetSetting(ptr,pInputOffsetSetting,pRspInfo);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnErrRtnCancelOffsetSetting(CThostFtdcCancelOffsetSettingField * pCancelOffsetSetting,CThostFtdcRspInfoField * pRspInfo)
+{
+  tdOnErrRtnCancelOffsetSetting(ptr,pCancelOffsetSetting,pRspInfo);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspQryOffsetSetting(CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspQryOffsetSetting(ptr,pOffsetSetting,pRspInfo,nRequestID,bIsLast);
 
 }

@@ -16,9 +16,10 @@ type CThostFtdcTraderApi struct {
 	spi C.tdSpi
 }
 
-func TdCreateFtdcTraderApi(pszFlowPath string) *CThostFtdcTraderApi {
+func TdCreateFtdcTraderApi(pszFlowPath string, bIsProductionMode bool) *CThostFtdcTraderApi {
 	cpszFlowPath := go2cStrPtr(pszFlowPath)
-	cRet := C.td_create_ftdc_trader_api(cpszFlowPath)
+	cbIsProductionMode := go2cBool(bIsProductionMode)
+	cRet := C.td_create_ftdc_trader_api(cpszFlowPath, cbIsProductionMode)
 	ret := new(CThostFtdcTraderApi)
 	ret.p = cRet
 	return ret
@@ -146,6 +147,28 @@ func (a *CThostFtdcTraderApi) SubmitUserSystemInfo(pUserSystemInfo *CThostFtdcUs
 	}()
 
 	ret := C.td_submit_user_system_info(a.p, cpUserSystemInfo)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) RegisterWechatUserSystemInfo(pUserSystemInfo *CThostFtdcWechatUserSystemInfoField) int {
+	cpUserSystemInfo := CThostFtdcWechatUserSystemInfoFieldCValue(pUserSystemInfo)
+	defer func() {
+		C.free(unsafe.Pointer(cpUserSystemInfo))
+	}()
+
+	ret := C.td_register_wechat_user_system_info(a.p, cpUserSystemInfo)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) SubmitWechatUserSystemInfo(pUserSystemInfo *CThostFtdcWechatUserSystemInfoField) int {
+	cpUserSystemInfo := CThostFtdcWechatUserSystemInfoFieldCValue(pUserSystemInfo)
+	defer func() {
+		C.free(unsafe.Pointer(cpUserSystemInfo))
+	}()
+
+	ret := C.td_submit_wechat_user_system_info(a.p, cpUserSystemInfo)
 
 	return int(ret)
 }
@@ -566,6 +589,18 @@ func (a *CThostFtdcTraderApi) ReqQryInstrumentCommissionRate(pQryInstrumentCommi
 	cnRequestID := C.int(nRequestID)
 
 	ret := C.td_req_qry_instrument_commission_rate(a.p, cpQryInstrumentCommissionRate, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqQryUserSession(pQryUserSession *CThostFtdcQryUserSessionField, nRequestID int) int {
+	cpQryUserSession := CThostFtdcQryUserSessionFieldCValue(pQryUserSession)
+	defer func() {
+		C.free(unsafe.Pointer(cpQryUserSession))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_qry_user_session(a.p, cpQryUserSession, cnRequestID)
 
 	return int(ret)
 }
@@ -1502,6 +1537,42 @@ func (a *CThostFtdcTraderApi) ReqQryCombLeg(pQryCombLeg *CThostFtdcQryCombLegFie
 	cnRequestID := C.int(nRequestID)
 
 	ret := C.td_req_qry_comb_leg(a.p, cpQryCombLeg, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, nRequestID int) int {
+	cpInputOffsetSetting := CThostFtdcInputOffsetSettingFieldCValue(pInputOffsetSetting)
+	defer func() {
+		C.free(unsafe.Pointer(cpInputOffsetSetting))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_offset_setting(a.p, cpInputOffsetSetting, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqCancelOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, nRequestID int) int {
+	cpInputOffsetSetting := CThostFtdcInputOffsetSettingFieldCValue(pInputOffsetSetting)
+	defer func() {
+		C.free(unsafe.Pointer(cpInputOffsetSetting))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_cancel_offset_setting(a.p, cpInputOffsetSetting, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqQryOffsetSetting(pQryOffsetSetting *CThostFtdcQryOffsetSettingField, nRequestID int) int {
+	cpQryOffsetSetting := CThostFtdcQryOffsetSettingFieldCValue(pQryOffsetSetting)
+	defer func() {
+		C.free(unsafe.Pointer(cpQryOffsetSetting))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_qry_offset_setting(a.p, cpQryOffsetSetting, cnRequestID)
 
 	return int(ret)
 }

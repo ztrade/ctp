@@ -45,6 +45,7 @@ type CThostFtdcTraderSpi interface {
 	OnRspQryTradingCode(pTradingCode *CThostFtdcTradingCodeField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryInstrumentMarginRate(pInstrumentMarginRate *CThostFtdcInstrumentMarginRateField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryInstrumentCommissionRate(pInstrumentCommissionRate *CThostFtdcInstrumentCommissionRateField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspQryUserSession(pUserSession *CThostFtdcUserSessionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryExchange(pExchange *CThostFtdcExchangeField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryProduct(pProduct *CThostFtdcProductField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryInstrument(pInstrument *CThostFtdcInstrumentField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
@@ -166,6 +167,12 @@ type CThostFtdcTraderSpi interface {
 	OnRspQryInvestorPortfSetting(pInvestorPortfSetting *CThostFtdcInvestorPortfSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryInvestorInfoCommRec(pInvestorInfoCommRec *CThostFtdcInvestorInfoCommRecField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspQryCombLeg(pCombLeg *CThostFtdcCombLegField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspCancelOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRtnOffsetSetting(pOffsetSetting *CThostFtdcOffsetSettingField)
+	OnErrRtnOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField)
+	OnErrRtnCancelOffsetSetting(pCancelOffsetSetting *CThostFtdcCancelOffsetSettingField, pRspInfo *CThostFtdcRspInfoField)
+	OnRspQryOffsetSetting(pOffsetSetting *CThostFtdcOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 }
 
 type CThostFtdcTraderSpiBase struct {
@@ -278,6 +285,9 @@ func (b *CThostFtdcTraderSpiBase) OnRspQryInstrumentMarginRate(pInstrumentMargin
 }
 func (b *CThostFtdcTraderSpiBase) OnRspQryInstrumentCommissionRate(pInstrumentCommissionRate *CThostFtdcInstrumentCommissionRateField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspQryInstrumentCommissionRate")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspQryUserSession(pUserSession *CThostFtdcUserSessionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspQryUserSession")
 }
 func (b *CThostFtdcTraderSpiBase) OnRspQryExchange(pExchange *CThostFtdcExchangeField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspQryExchange")
@@ -641,6 +651,24 @@ func (b *CThostFtdcTraderSpiBase) OnRspQryInvestorInfoCommRec(pInvestorInfoCommR
 }
 func (b *CThostFtdcTraderSpiBase) OnRspQryCombLeg(pCombLeg *CThostFtdcCombLegField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspQryCombLeg")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspOffsetSetting")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspCancelOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspCancelOffsetSetting")
+}
+func (b *CThostFtdcTraderSpiBase) OnRtnOffsetSetting(pOffsetSetting *CThostFtdcOffsetSettingField) {
+	fmt.Println("OnRtnOffsetSetting")
+}
+func (b *CThostFtdcTraderSpiBase) OnErrRtnOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField) {
+	fmt.Println("OnErrRtnOffsetSetting")
+}
+func (b *CThostFtdcTraderSpiBase) OnErrRtnCancelOffsetSetting(pCancelOffsetSetting *CThostFtdcCancelOffsetSettingField, pRspInfo *CThostFtdcRspInfoField) {
+	fmt.Println("OnErrRtnCancelOffsetSetting")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspQryOffsetSetting(pOffsetSetting *CThostFtdcOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspQryOffsetSetting")
 }
 
 func getCThostFtdcTraderSpi(ptr uint64) CThostFtdcTraderSpi {
@@ -1071,6 +1099,18 @@ func tdOnRspQryInstrumentCommissionRate(ptr uint64, pInstrumentCommissionRate *C
 		gonRequestID := int(nRequestID)
 		gobIsLast := c2goBool(bIsLast)
 		p.OnRspQryInstrumentCommissionRate(gopInstrumentCommissionRate, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspQryUserSession
+func tdOnRspQryUserSession(ptr uint64, pUserSession *C.CThostFtdcUserSessionField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopUserSession := NewCThostFtdcUserSessionField(pUserSession)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspQryUserSession(gopUserSession, gopRspInfo, gonRequestID, gobIsLast)
 	}
 }
 
@@ -2412,5 +2452,70 @@ func tdOnRspQryCombLeg(ptr uint64, pCombLeg *C.CThostFtdcCombLegField, pRspInfo 
 		gonRequestID := int(nRequestID)
 		gobIsLast := c2goBool(bIsLast)
 		p.OnRspQryCombLeg(gopCombLeg, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspOffsetSetting
+func tdOnRspOffsetSetting(ptr uint64, pInputOffsetSetting *C.CThostFtdcInputOffsetSettingField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopInputOffsetSetting := NewCThostFtdcInputOffsetSettingField(pInputOffsetSetting)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspOffsetSetting(gopInputOffsetSetting, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspCancelOffsetSetting
+func tdOnRspCancelOffsetSetting(ptr uint64, pInputOffsetSetting *C.CThostFtdcInputOffsetSettingField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopInputOffsetSetting := NewCThostFtdcInputOffsetSettingField(pInputOffsetSetting)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspCancelOffsetSetting(gopInputOffsetSetting, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRtnOffsetSetting
+func tdOnRtnOffsetSetting(ptr uint64, pOffsetSetting *C.CThostFtdcOffsetSettingField) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopOffsetSetting := NewCThostFtdcOffsetSettingField(pOffsetSetting)
+		p.OnRtnOffsetSetting(gopOffsetSetting)
+	}
+}
+
+//export tdOnErrRtnOffsetSetting
+func tdOnErrRtnOffsetSetting(ptr uint64, pInputOffsetSetting *C.CThostFtdcInputOffsetSettingField, pRspInfo *C.CThostFtdcRspInfoField) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopInputOffsetSetting := NewCThostFtdcInputOffsetSettingField(pInputOffsetSetting)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		p.OnErrRtnOffsetSetting(gopInputOffsetSetting, gopRspInfo)
+	}
+}
+
+//export tdOnErrRtnCancelOffsetSetting
+func tdOnErrRtnCancelOffsetSetting(ptr uint64, pCancelOffsetSetting *C.CThostFtdcCancelOffsetSettingField, pRspInfo *C.CThostFtdcRspInfoField) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopCancelOffsetSetting := NewCThostFtdcCancelOffsetSettingField(pCancelOffsetSetting)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		p.OnErrRtnCancelOffsetSetting(gopCancelOffsetSetting, gopRspInfo)
+	}
+}
+
+//export tdOnRspQryOffsetSetting
+func tdOnRspQryOffsetSetting(ptr uint64, pOffsetSetting *C.CThostFtdcOffsetSettingField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(ptr)
+	if p != nil {
+		gopOffsetSetting := NewCThostFtdcOffsetSettingField(pOffsetSetting)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspQryOffsetSetting(gopOffsetSetting, gopRspInfo, gonRequestID, gobIsLast)
 	}
 }

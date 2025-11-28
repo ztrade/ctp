@@ -81,6 +81,8 @@ public:
 
   virtual void OnRspQryInstrumentCommissionRate(CThostFtdcInstrumentCommissionRateField * pInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
+  virtual void OnRspQryUserSession(CThostFtdcUserSessionField * pUserSession,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
   virtual void OnRspQryExchange(CThostFtdcExchangeField * pExchange,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
   virtual void OnRspQryProduct(CThostFtdcProductField * pProduct,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
@@ -322,6 +324,18 @@ public:
   virtual void OnRspQryInvestorInfoCommRec(CThostFtdcInvestorInfoCommRecField * pInvestorInfoCommRec,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
   virtual void OnRspQryCombLeg(CThostFtdcCombLegField * pCombLeg,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspOffsetSetting(CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspCancelOffsetSetting(CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRtnOffsetSetting(CThostFtdcOffsetSettingField * pOffsetSetting);
+
+  virtual void OnErrRtnOffsetSetting(CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo);
+
+  virtual void OnErrRtnCancelOffsetSetting(CThostFtdcCancelOffsetSettingField * pCancelOffsetSetting,CThostFtdcRspInfoField * pRspInfo);
+
+  virtual void OnRspQryOffsetSetting(CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
 
 private:

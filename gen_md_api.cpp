@@ -15,8 +15,8 @@ void md_spi_free(mdSpi p){
 
 
 
-mdApi md_create_ftdc_md_api(char * pszFlowPath,int8_t bIsUsingUdp,int8_t bIsMulticast){
-  CThostFtdcMdApi* p = CThostFtdcMdApi::CreateFtdcMdApi(pszFlowPath,bIsUsingUdp,bIsMulticast);
+mdApi md_create_ftdc_md_api(char * pszFlowPath,int8_t bIsUsingUdp,int8_t bIsMulticast,int8_t bIsProductionMode){
+  CThostFtdcMdApi* p = CThostFtdcMdApi::CreateFtdcMdApi(pszFlowPath,bIsUsingUdp,bIsMulticast,bIsProductionMode);
   return (mdApi)p;
 }
 const char * md_get_api_version(){

@@ -16,11 +16,12 @@ type CThostFtdcMdApi struct {
 	spi C.mdSpi
 }
 
-func MdCreateFtdcMdApi(pszFlowPath string, bIsUsingUdp bool, bIsMulticast bool) *CThostFtdcMdApi {
+func MdCreateFtdcMdApi(pszFlowPath string, bIsUsingUdp bool, bIsMulticast bool, bIsProductionMode bool) *CThostFtdcMdApi {
 	cpszFlowPath := go2cStrPtr(pszFlowPath)
 	cbIsUsingUdp := go2cBool(bIsUsingUdp)
 	cbIsMulticast := go2cBool(bIsMulticast)
-	cRet := C.md_create_ftdc_md_api(cpszFlowPath, cbIsUsingUdp, cbIsMulticast)
+	cbIsProductionMode := go2cBool(bIsProductionMode)
+	cRet := C.md_create_ftdc_md_api(cpszFlowPath, cbIsUsingUdp, cbIsMulticast, cbIsProductionMode)
 	ret := new(CThostFtdcMdApi)
 	ret.p = cRet
 	return ret
