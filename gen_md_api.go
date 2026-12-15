@@ -45,6 +45,7 @@ func (a *CThostFtdcMdApi) Release() {
 	if a.p == nil {
 		return
 	}
+
 	C.md_release(a.p)
 
 	if a.spi != nil {
@@ -64,6 +65,7 @@ func (a *CThostFtdcMdApi) Init() {
 	if a.p == nil {
 		return
 	}
+
 	C.md_init(a.p)
 
 }
@@ -92,6 +94,7 @@ func (a *CThostFtdcMdApi) RegisterFront(pszFrontAddress string) {
 	if a.p == nil {
 		return
 	}
+
 	cpszFrontAddress := go2cStrPtr(pszFrontAddress)
 	defer func() {
 		freeCStr(cpszFrontAddress)
@@ -104,6 +107,7 @@ func (a *CThostFtdcMdApi) RegisterNameServer(pszNsAddress string) {
 	if a.p == nil {
 		return
 	}
+
 	cpszNsAddress := go2cStrPtr(pszNsAddress)
 	defer func() {
 		freeCStr(cpszNsAddress)
@@ -116,6 +120,7 @@ func (a *CThostFtdcMdApi) RegisterFensUserInfo(pFensUserInfo *CThostFtdcFensUser
 	if a.p == nil {
 		return
 	}
+
 	cpFensUserInfo := CThostFtdcFensUserInfoFieldCValue(pFensUserInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpFensUserInfo))
@@ -128,6 +133,7 @@ func (a *CThostFtdcMdApi) RegisterSpi(pSpi CThostFtdcMdSpi) {
 	if a.p == nil {
 		return
 	}
+
 	cpSpi, spiID := newCThostFtdcMdSpi(pSpi)
 	C.md_register_spi(a.p, cpSpi)
 
@@ -143,6 +149,7 @@ func (a *CThostFtdcMdApi) SubscribeMarketData(strs []string) int {
 	if a.p == nil {
 		return 0
 	}
+
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -150,6 +157,7 @@ func (a *CThostFtdcMdApi) SubscribeMarketData(strs []string) int {
 	}()
 
 	ret := C.md_subscribe_market_data(a.p, cStr, nCount)
+
 	return int(ret)
 }
 
@@ -157,6 +165,7 @@ func (a *CThostFtdcMdApi) UnSubscribeMarketData(strs []string) int {
 	if a.p == nil {
 		return 0
 	}
+
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -164,6 +173,7 @@ func (a *CThostFtdcMdApi) UnSubscribeMarketData(strs []string) int {
 	}()
 
 	ret := C.md_un_subscribe_market_data(a.p, cStr, nCount)
+
 	return int(ret)
 }
 
@@ -171,6 +181,7 @@ func (a *CThostFtdcMdApi) SubscribeForQuoteRsp(strs []string) int {
 	if a.p == nil {
 		return 0
 	}
+
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -178,6 +189,7 @@ func (a *CThostFtdcMdApi) SubscribeForQuoteRsp(strs []string) int {
 	}()
 
 	ret := C.md_subscribe_for_quote_rsp(a.p, cStr, nCount)
+
 	return int(ret)
 }
 
@@ -185,6 +197,7 @@ func (a *CThostFtdcMdApi) UnSubscribeForQuoteRsp(strs []string) int {
 	if a.p == nil {
 		return 0
 	}
+
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -192,6 +205,7 @@ func (a *CThostFtdcMdApi) UnSubscribeForQuoteRsp(strs []string) int {
 	}()
 
 	ret := C.md_un_subscribe_for_quote_rsp(a.p, cStr, nCount)
+
 	return int(ret)
 }
 
@@ -199,6 +213,7 @@ func (a *CThostFtdcMdApi) ReqUserLogin(pReqUserLoginField *CThostFtdcReqUserLogi
 	if a.p == nil {
 		return 0
 	}
+
 	cpReqUserLoginField := CThostFtdcReqUserLoginFieldCValue(pReqUserLoginField)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserLoginField))
@@ -214,6 +229,7 @@ func (a *CThostFtdcMdApi) ReqUserLogout(pUserLogout *CThostFtdcUserLogoutField, 
 	if a.p == nil {
 		return 0
 	}
+
 	cpUserLogout := CThostFtdcUserLogoutFieldCValue(pUserLogout)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserLogout))
@@ -229,6 +245,7 @@ func (a *CThostFtdcMdApi) ReqQryMulticastInstrument(pQryMulticastInstrument *CTh
 	if a.p == nil {
 		return 0
 	}
+
 	cpQryMulticastInstrument := CThostFtdcQryMulticastInstrumentFieldCValue(pQryMulticastInstrument)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryMulticastInstrument))

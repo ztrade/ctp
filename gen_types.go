@@ -30,6 +30,9 @@ func NewCThostFtdcDisseminationField(p *C.CThostFtdcDisseminationField) *CThostF
 }
 
 func CThostFtdcDisseminationFieldCValue(s *CThostFtdcDisseminationField) *C.CThostFtdcDisseminationField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcDisseminationField)(C.calloc(1, C.sizeof_CThostFtdcDisseminationField))
 	ptr.SequenceSeries = C.short(s.SequenceSeries)
 	ptr.SequenceNo = C.int(s.SequenceNo)
@@ -74,6 +77,9 @@ func NewCThostFtdcReqUserLoginField(p *C.CThostFtdcReqUserLoginField) *CThostFtd
 }
 
 func CThostFtdcReqUserLoginFieldCValue(s *CThostFtdcReqUserLoginField) *C.CThostFtdcReqUserLoginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqUserLoginField)(C.calloc(1, C.sizeof_CThostFtdcReqUserLoginField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -141,6 +147,9 @@ func NewCThostFtdcRspUserLoginField(p *C.CThostFtdcRspUserLoginField) *CThostFtd
 }
 
 func CThostFtdcRspUserLoginFieldCValue(s *CThostFtdcRspUserLoginField) *C.CThostFtdcRspUserLoginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspUserLoginField)(C.calloc(1, C.sizeof_CThostFtdcRspUserLoginField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.LoginTime, &ptr.LoginTime[0], 9)
@@ -180,6 +189,9 @@ func NewCThostFtdcUserLogoutField(p *C.CThostFtdcUserLogoutField) *CThostFtdcUse
 }
 
 func CThostFtdcUserLogoutFieldCValue(s *CThostFtdcUserLogoutField) *C.CThostFtdcUserLogoutField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserLogoutField)(C.calloc(1, C.sizeof_CThostFtdcUserLogoutField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -202,6 +214,9 @@ func NewCThostFtdcForceUserLogoutField(p *C.CThostFtdcForceUserLogoutField) *CTh
 }
 
 func CThostFtdcForceUserLogoutFieldCValue(s *CThostFtdcForceUserLogoutField) *C.CThostFtdcForceUserLogoutField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcForceUserLogoutField)(C.calloc(1, C.sizeof_CThostFtdcForceUserLogoutField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -230,6 +245,9 @@ func NewCThostFtdcReqAuthenticateField(p *C.CThostFtdcReqAuthenticateField) *CTh
 }
 
 func CThostFtdcReqAuthenticateFieldCValue(s *CThostFtdcReqAuthenticateField) *C.CThostFtdcReqAuthenticateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqAuthenticateField)(C.calloc(1, C.sizeof_CThostFtdcReqAuthenticateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -261,6 +279,9 @@ func NewCThostFtdcRspAuthenticateField(p *C.CThostFtdcRspAuthenticateField) *CTh
 }
 
 func CThostFtdcRspAuthenticateFieldCValue(s *CThostFtdcRspAuthenticateField) *C.CThostFtdcRspAuthenticateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspAuthenticateField)(C.calloc(1, C.sizeof_CThostFtdcRspAuthenticateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -300,6 +321,9 @@ func NewCThostFtdcAuthenticationInfoField(p *C.CThostFtdcAuthenticationInfoField
 }
 
 func CThostFtdcAuthenticationInfoFieldCValue(s *CThostFtdcAuthenticationInfoField) *C.CThostFtdcAuthenticationInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAuthenticationInfoField)(C.calloc(1, C.sizeof_CThostFtdcAuthenticationInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -353,6 +377,9 @@ func NewCThostFtdcRspUserLogin2Field(p *C.CThostFtdcRspUserLogin2Field) *CThostF
 }
 
 func CThostFtdcRspUserLogin2FieldCValue(s *CThostFtdcRspUserLogin2Field) *C.CThostFtdcRspUserLogin2Field {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspUserLogin2Field)(C.calloc(1, C.sizeof_CThostFtdcRspUserLogin2Field))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.LoginTime, &ptr.LoginTime[0], 9)
@@ -409,6 +436,9 @@ func NewCThostFtdcTransferHeaderField(p *C.CThostFtdcTransferHeaderField) *CThos
 }
 
 func CThostFtdcTransferHeaderFieldCValue(s *CThostFtdcTransferHeaderField) *C.CThostFtdcTransferHeaderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferHeaderField)(C.calloc(1, C.sizeof_CThostFtdcTransferHeaderField))
 	go2cStr(s.Version, &ptr.Version[0], 4)
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
@@ -450,6 +480,9 @@ func NewCThostFtdcTransferBankToFutureReqField(p *C.CThostFtdcTransferBankToFutu
 }
 
 func CThostFtdcTransferBankToFutureReqFieldCValue(s *CThostFtdcTransferBankToFutureReqField) *C.CThostFtdcTransferBankToFutureReqField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferBankToFutureReqField)(C.calloc(1, C.sizeof_CThostFtdcTransferBankToFutureReqField))
 	go2cStr(s.FutureAccount, &ptr.FutureAccount[0], 13)
 	ptr.FuturePwdFlag = C.char(s.FuturePwdFlag)
@@ -484,6 +517,9 @@ func NewCThostFtdcTransferBankToFutureRspField(p *C.CThostFtdcTransferBankToFutu
 }
 
 func CThostFtdcTransferBankToFutureRspFieldCValue(s *CThostFtdcTransferBankToFutureRspField) *C.CThostFtdcTransferBankToFutureRspField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferBankToFutureRspField)(C.calloc(1, C.sizeof_CThostFtdcTransferBankToFutureRspField))
 	go2cStr(s.RetCode, &ptr.RetCode[0], 5)
 	go2cStr(s.RetInfo, &ptr.RetInfo[0], 129)
@@ -518,6 +554,9 @@ func NewCThostFtdcTransferFutureToBankReqField(p *C.CThostFtdcTransferFutureToBa
 }
 
 func CThostFtdcTransferFutureToBankReqFieldCValue(s *CThostFtdcTransferFutureToBankReqField) *C.CThostFtdcTransferFutureToBankReqField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferFutureToBankReqField)(C.calloc(1, C.sizeof_CThostFtdcTransferFutureToBankReqField))
 	go2cStr(s.FutureAccount, &ptr.FutureAccount[0], 13)
 	ptr.FuturePwdFlag = C.char(s.FuturePwdFlag)
@@ -552,6 +591,9 @@ func NewCThostFtdcTransferFutureToBankRspField(p *C.CThostFtdcTransferFutureToBa
 }
 
 func CThostFtdcTransferFutureToBankRspFieldCValue(s *CThostFtdcTransferFutureToBankRspField) *C.CThostFtdcTransferFutureToBankRspField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferFutureToBankRspField)(C.calloc(1, C.sizeof_CThostFtdcTransferFutureToBankRspField))
 	go2cStr(s.RetCode, &ptr.RetCode[0], 5)
 	go2cStr(s.RetInfo, &ptr.RetInfo[0], 129)
@@ -582,6 +624,9 @@ func NewCThostFtdcTransferQryBankReqField(p *C.CThostFtdcTransferQryBankReqField
 }
 
 func CThostFtdcTransferQryBankReqFieldCValue(s *CThostFtdcTransferQryBankReqField) *C.CThostFtdcTransferQryBankReqField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferQryBankReqField)(C.calloc(1, C.sizeof_CThostFtdcTransferQryBankReqField))
 	go2cStr(s.FutureAccount, &ptr.FutureAccount[0], 13)
 	ptr.FuturePwdFlag = C.char(s.FuturePwdFlag)
@@ -616,6 +661,9 @@ func NewCThostFtdcTransferQryBankRspField(p *C.CThostFtdcTransferQryBankRspField
 }
 
 func CThostFtdcTransferQryBankRspFieldCValue(s *CThostFtdcTransferQryBankRspField) *C.CThostFtdcTransferQryBankRspField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferQryBankRspField)(C.calloc(1, C.sizeof_CThostFtdcTransferQryBankRspField))
 	go2cStr(s.RetCode, &ptr.RetCode[0], 5)
 	go2cStr(s.RetInfo, &ptr.RetInfo[0], 129)
@@ -641,6 +689,9 @@ func NewCThostFtdcTransferQryDetailReqField(p *C.CThostFtdcTransferQryDetailReqF
 }
 
 func CThostFtdcTransferQryDetailReqFieldCValue(s *CThostFtdcTransferQryDetailReqField) *C.CThostFtdcTransferQryDetailReqField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferQryDetailReqField)(C.calloc(1, C.sizeof_CThostFtdcTransferQryDetailReqField))
 	go2cStr(s.FutureAccount, &ptr.FutureAccount[0], 13)
 	return ptr
@@ -686,6 +737,9 @@ func NewCThostFtdcTransferQryDetailRspField(p *C.CThostFtdcTransferQryDetailRspF
 }
 
 func CThostFtdcTransferQryDetailRspFieldCValue(s *CThostFtdcTransferQryDetailRspField) *C.CThostFtdcTransferQryDetailRspField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferQryDetailRspField)(C.calloc(1, C.sizeof_CThostFtdcTransferQryDetailRspField))
 	go2cStr(s.TradeDate, &ptr.TradeDate[0], 9)
 	go2cStr(s.TradeTime, &ptr.TradeTime[0], 9)
@@ -720,6 +774,9 @@ func NewCThostFtdcRspInfoField(p *C.CThostFtdcRspInfoField) *CThostFtdcRspInfoFi
 }
 
 func CThostFtdcRspInfoFieldCValue(s *CThostFtdcRspInfoField) *C.CThostFtdcRspInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspInfoField)(C.calloc(1, C.sizeof_CThostFtdcRspInfoField))
 	ptr.ErrorID = C.int(s.ErrorID)
 	go2cStr(s.ErrorMsg, &ptr.ErrorMsg[0], 81)
@@ -744,6 +801,9 @@ func NewCThostFtdcExchangeField(p *C.CThostFtdcExchangeField) *CThostFtdcExchang
 }
 
 func CThostFtdcExchangeFieldCValue(s *CThostFtdcExchangeField) *C.CThostFtdcExchangeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeField)(C.calloc(1, C.sizeof_CThostFtdcExchangeField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ExchangeName, &ptr.ExchangeName[0], 61)
@@ -805,6 +865,9 @@ func NewCThostFtdcProductField(p *C.CThostFtdcProductField) *CThostFtdcProductFi
 }
 
 func CThostFtdcProductFieldCValue(s *CThostFtdcProductField) *C.CThostFtdcProductField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcProductField)(C.calloc(1, C.sizeof_CThostFtdcProductField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ProductName, &ptr.ProductName[0], 21)
@@ -912,6 +975,9 @@ func NewCThostFtdcInstrumentField(p *C.CThostFtdcInstrumentField) *CThostFtdcIns
 }
 
 func CThostFtdcInstrumentFieldCValue(s *CThostFtdcInstrumentField) *C.CThostFtdcInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -971,6 +1037,9 @@ func NewCThostFtdcBrokerField(p *C.CThostFtdcBrokerField) *CThostFtdcBrokerField
 }
 
 func CThostFtdcBrokerFieldCValue(s *CThostFtdcBrokerField) *C.CThostFtdcBrokerField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerField)(C.calloc(1, C.sizeof_CThostFtdcBrokerField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.BrokerAbbr, &ptr.BrokerAbbr[0], 9)
@@ -1009,6 +1078,9 @@ func NewCThostFtdcTraderField(p *C.CThostFtdcTraderField) *CThostFtdcTraderField
 }
 
 func CThostFtdcTraderFieldCValue(s *CThostFtdcTraderField) *C.CThostFtdcTraderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTraderField)(C.calloc(1, C.sizeof_CThostFtdcTraderField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
@@ -1064,6 +1136,9 @@ func NewCThostFtdcInvestorField(p *C.CThostFtdcInvestorField) *CThostFtdcInvesto
 }
 
 func CThostFtdcInvestorFieldCValue(s *CThostFtdcInvestorField) *C.CThostFtdcInvestorField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorField)(C.calloc(1, C.sizeof_CThostFtdcInvestorField))
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -1113,6 +1188,9 @@ func NewCThostFtdcTradingCodeField(p *C.CThostFtdcTradingCodeField) *CThostFtdcT
 }
 
 func CThostFtdcTradingCodeFieldCValue(s *CThostFtdcTradingCodeField) *C.CThostFtdcTradingCodeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingCodeField)(C.calloc(1, C.sizeof_CThostFtdcTradingCodeField))
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -1146,6 +1224,9 @@ func NewCThostFtdcPartBrokerField(p *C.CThostFtdcPartBrokerField) *CThostFtdcPar
 }
 
 func CThostFtdcPartBrokerFieldCValue(s *CThostFtdcPartBrokerField) *C.CThostFtdcPartBrokerField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcPartBrokerField)(C.calloc(1, C.sizeof_CThostFtdcPartBrokerField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -1174,6 +1255,9 @@ func NewCThostFtdcSuperUserField(p *C.CThostFtdcSuperUserField) *CThostFtdcSuper
 }
 
 func CThostFtdcSuperUserFieldCValue(s *CThostFtdcSuperUserField) *C.CThostFtdcSuperUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSuperUserField)(C.calloc(1, C.sizeof_CThostFtdcSuperUserField))
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
 	go2cStr(s.UserName, &ptr.UserName[0], 81)
@@ -1198,6 +1282,9 @@ func NewCThostFtdcSuperUserFunctionField(p *C.CThostFtdcSuperUserFunctionField) 
 }
 
 func CThostFtdcSuperUserFunctionFieldCValue(s *CThostFtdcSuperUserFunctionField) *C.CThostFtdcSuperUserFunctionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSuperUserFunctionField)(C.calloc(1, C.sizeof_CThostFtdcSuperUserFunctionField))
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
 	ptr.FunctionCode = C.char(s.FunctionCode)
@@ -1222,6 +1309,9 @@ func NewCThostFtdcInvestorGroupField(p *C.CThostFtdcInvestorGroupField) *CThostF
 }
 
 func CThostFtdcInvestorGroupFieldCValue(s *CThostFtdcInvestorGroupField) *C.CThostFtdcInvestorGroupField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorGroupField)(C.calloc(1, C.sizeof_CThostFtdcInvestorGroupField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorGroupID, &ptr.InvestorGroupID[0], 13)
@@ -1341,6 +1431,9 @@ func NewCThostFtdcTradingAccountField(p *C.CThostFtdcTradingAccountField) *CThos
 }
 
 func CThostFtdcTradingAccountFieldCValue(s *CThostFtdcTradingAccountField) *C.CThostFtdcTradingAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingAccountField)(C.calloc(1, C.sizeof_CThostFtdcTradingAccountField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -1509,6 +1602,9 @@ func NewCThostFtdcInvestorPositionField(p *C.CThostFtdcInvestorPositionField) *C
 }
 
 func CThostFtdcInvestorPositionFieldCValue(s *CThostFtdcInvestorPositionField) *C.CThostFtdcInvestorPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorPositionField)(C.calloc(1, C.sizeof_CThostFtdcInvestorPositionField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -1602,6 +1698,9 @@ func NewCThostFtdcInstrumentMarginRateField(p *C.CThostFtdcInstrumentMarginRateF
 }
 
 func CThostFtdcInstrumentMarginRateFieldCValue(s *CThostFtdcInstrumentMarginRateField) *C.CThostFtdcInstrumentMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentMarginRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -1659,6 +1758,9 @@ func NewCThostFtdcInstrumentCommissionRateField(p *C.CThostFtdcInstrumentCommiss
 }
 
 func CThostFtdcInstrumentCommissionRateFieldCValue(s *CThostFtdcInstrumentCommissionRateField) *C.CThostFtdcInstrumentCommissionRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentCommissionRateField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentCommissionRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -1785,6 +1887,9 @@ func NewCThostFtdcDepthMarketDataField(p *C.CThostFtdcDepthMarketDataField) *CTh
 }
 
 func CThostFtdcDepthMarketDataFieldCValue(s *CThostFtdcDepthMarketDataField) *C.CThostFtdcDepthMarketDataField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcDepthMarketDataField)(C.calloc(1, C.sizeof_CThostFtdcDepthMarketDataField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -1861,6 +1966,9 @@ func NewCThostFtdcInstrumentTradingRightField(p *C.CThostFtdcInstrumentTradingRi
 }
 
 func CThostFtdcInstrumentTradingRightFieldCValue(s *CThostFtdcInstrumentTradingRightField) *C.CThostFtdcInstrumentTradingRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentTradingRightField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentTradingRightField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -1897,6 +2005,9 @@ func NewCThostFtdcBrokerUserField(p *C.CThostFtdcBrokerUserField) *CThostFtdcBro
 }
 
 func CThostFtdcBrokerUserFieldCValue(s *CThostFtdcBrokerUserField) *C.CThostFtdcBrokerUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerUserField)(C.calloc(1, C.sizeof_CThostFtdcBrokerUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -1934,6 +2045,9 @@ func NewCThostFtdcBrokerUserPasswordField(p *C.CThostFtdcBrokerUserPasswordField
 }
 
 func CThostFtdcBrokerUserPasswordFieldCValue(s *CThostFtdcBrokerUserPasswordField) *C.CThostFtdcBrokerUserPasswordField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerUserPasswordField)(C.calloc(1, C.sizeof_CThostFtdcBrokerUserPasswordField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -1963,6 +2077,9 @@ func NewCThostFtdcBrokerUserFunctionField(p *C.CThostFtdcBrokerUserFunctionField
 }
 
 func CThostFtdcBrokerUserFunctionFieldCValue(s *CThostFtdcBrokerUserFunctionField) *C.CThostFtdcBrokerUserFunctionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerUserFunctionField)(C.calloc(1, C.sizeof_CThostFtdcBrokerUserFunctionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -2022,6 +2139,9 @@ func NewCThostFtdcTraderOfferField(p *C.CThostFtdcTraderOfferField) *CThostFtdcT
 }
 
 func CThostFtdcTraderOfferFieldCValue(s *CThostFtdcTraderOfferField) *C.CThostFtdcTraderOfferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTraderOfferField)(C.calloc(1, C.sizeof_CThostFtdcTraderOfferField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
@@ -2074,6 +2194,9 @@ func NewCThostFtdcSettlementInfoField(p *C.CThostFtdcSettlementInfoField) *CThos
 }
 
 func CThostFtdcSettlementInfoFieldCValue(s *CThostFtdcSettlementInfoField) *C.CThostFtdcSettlementInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSettlementInfoField)(C.calloc(1, C.sizeof_CThostFtdcSettlementInfoField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	ptr.SettlementID = C.int(s.SettlementID)
@@ -2120,6 +2243,9 @@ func NewCThostFtdcInstrumentMarginRateAdjustField(p *C.CThostFtdcInstrumentMargi
 }
 
 func CThostFtdcInstrumentMarginRateAdjustFieldCValue(s *CThostFtdcInstrumentMarginRateAdjustField) *C.CThostFtdcInstrumentMarginRateAdjustField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentMarginRateAdjustField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentMarginRateAdjustField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -2165,6 +2291,9 @@ func NewCThostFtdcExchangeMarginRateField(p *C.CThostFtdcExchangeMarginRateField
 }
 
 func CThostFtdcExchangeMarginRateFieldCValue(s *CThostFtdcExchangeMarginRateField) *C.CThostFtdcExchangeMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcExchangeMarginRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -2222,6 +2351,9 @@ func NewCThostFtdcExchangeMarginRateAdjustField(p *C.CThostFtdcExchangeMarginRat
 }
 
 func CThostFtdcExchangeMarginRateAdjustFieldCValue(s *CThostFtdcExchangeMarginRateAdjustField) *C.CThostFtdcExchangeMarginRateAdjustField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeMarginRateAdjustField)(C.calloc(1, C.sizeof_CThostFtdcExchangeMarginRateAdjustField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -2264,6 +2396,9 @@ func NewCThostFtdcExchangeRateField(p *C.CThostFtdcExchangeRateField) *CThostFtd
 }
 
 func CThostFtdcExchangeRateFieldCValue(s *CThostFtdcExchangeRateField) *C.CThostFtdcExchangeRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeRateField)(C.calloc(1, C.sizeof_CThostFtdcExchangeRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.FromCurrencyID, &ptr.FromCurrencyID[0], 4)
@@ -2289,6 +2424,9 @@ func NewCThostFtdcSettlementRefField(p *C.CThostFtdcSettlementRefField) *CThostF
 }
 
 func CThostFtdcSettlementRefFieldCValue(s *CThostFtdcSettlementRefField) *C.CThostFtdcSettlementRefField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSettlementRefField)(C.calloc(1, C.sizeof_CThostFtdcSettlementRefField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	ptr.SettlementID = C.int(s.SettlementID)
@@ -2315,6 +2453,9 @@ func NewCThostFtdcCurrentTimeField(p *C.CThostFtdcCurrentTimeField) *CThostFtdcC
 }
 
 func CThostFtdcCurrentTimeFieldCValue(s *CThostFtdcCurrentTimeField) *C.CThostFtdcCurrentTimeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCurrentTimeField)(C.calloc(1, C.sizeof_CThostFtdcCurrentTimeField))
 	go2cStr(s.CurrDate, &ptr.CurrDate[0], 9)
 	go2cStr(s.CurrTime, &ptr.CurrTime[0], 9)
@@ -2341,6 +2482,9 @@ func NewCThostFtdcCommPhaseField(p *C.CThostFtdcCommPhaseField) *CThostFtdcCommP
 }
 
 func CThostFtdcCommPhaseFieldCValue(s *CThostFtdcCommPhaseField) *C.CThostFtdcCommPhaseField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCommPhaseField)(C.calloc(1, C.sizeof_CThostFtdcCommPhaseField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	ptr.CommPhaseNo = C.short(s.CommPhaseNo)
@@ -2408,6 +2552,9 @@ func NewCThostFtdcLoginInfoField(p *C.CThostFtdcLoginInfoField) *CThostFtdcLogin
 }
 
 func CThostFtdcLoginInfoFieldCValue(s *CThostFtdcLoginInfoField) *C.CThostFtdcLoginInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLoginInfoField)(C.calloc(1, C.sizeof_CThostFtdcLoginInfoField))
 	ptr.FrontID = C.int(s.FrontID)
 	ptr.SessionID = C.int(s.SessionID)
@@ -2454,6 +2601,9 @@ func NewCThostFtdcLogoutAllField(p *C.CThostFtdcLogoutAllField) *CThostFtdcLogou
 }
 
 func CThostFtdcLogoutAllFieldCValue(s *CThostFtdcLogoutAllField) *C.CThostFtdcLogoutAllField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLogoutAllField)(C.calloc(1, C.sizeof_CThostFtdcLogoutAllField))
 	ptr.FrontID = C.int(s.FrontID)
 	ptr.SessionID = C.int(s.SessionID)
@@ -2481,6 +2631,9 @@ func NewCThostFtdcFrontStatusField(p *C.CThostFtdcFrontStatusField) *CThostFtdcF
 }
 
 func CThostFtdcFrontStatusFieldCValue(s *CThostFtdcFrontStatusField) *C.CThostFtdcFrontStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcFrontStatusField)(C.calloc(1, C.sizeof_CThostFtdcFrontStatusField))
 	ptr.FrontID = C.int(s.FrontID)
 	go2cStr(s.LastReportDate, &ptr.LastReportDate[0], 9)
@@ -2509,6 +2662,9 @@ func NewCThostFtdcUserPasswordUpdateField(p *C.CThostFtdcUserPasswordUpdateField
 }
 
 func CThostFtdcUserPasswordUpdateFieldCValue(s *CThostFtdcUserPasswordUpdateField) *C.CThostFtdcUserPasswordUpdateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserPasswordUpdateField)(C.calloc(1, C.sizeof_CThostFtdcUserPasswordUpdateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -2597,6 +2753,9 @@ func NewCThostFtdcInputOrderField(p *C.CThostFtdcInputOrderField) *CThostFtdcInp
 }
 
 func CThostFtdcInputOrderFieldCValue(s *CThostFtdcInputOrderField) *C.CThostFtdcInputOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputOrderField)(C.calloc(1, C.sizeof_CThostFtdcInputOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -2783,6 +2942,9 @@ func NewCThostFtdcOrderField(p *C.CThostFtdcOrderField) *CThostFtdcOrderField {
 }
 
 func CThostFtdcOrderFieldCValue(s *CThostFtdcOrderField) *C.CThostFtdcOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOrderField)(C.calloc(1, C.sizeof_CThostFtdcOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -2961,6 +3123,9 @@ func NewCThostFtdcExchangeOrderField(p *C.CThostFtdcExchangeOrderField) *CThostF
 }
 
 func CThostFtdcExchangeOrderFieldCValue(s *CThostFtdcExchangeOrderField) *C.CThostFtdcExchangeOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeOrderField)(C.calloc(1, C.sizeof_CThostFtdcExchangeOrderField))
 	ptr.OrderPriceType = C.char(s.OrderPriceType)
 	ptr.Direction = C.char(s.Direction)
@@ -3038,6 +3203,9 @@ func NewCThostFtdcExchangeOrderInsertErrorField(p *C.CThostFtdcExchangeOrderInse
 }
 
 func CThostFtdcExchangeOrderInsertErrorFieldCValue(s *CThostFtdcExchangeOrderInsertErrorField) *C.CThostFtdcExchangeOrderInsertErrorField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeOrderInsertErrorField)(C.calloc(1, C.sizeof_CThostFtdcExchangeOrderInsertErrorField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -3103,6 +3271,9 @@ func NewCThostFtdcInputOrderActionField(p *C.CThostFtdcInputOrderActionField) *C
 }
 
 func CThostFtdcInputOrderActionFieldCValue(s *CThostFtdcInputOrderActionField) *C.CThostFtdcInputOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcInputOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -3206,6 +3377,9 @@ func NewCThostFtdcOrderActionField(p *C.CThostFtdcOrderActionField) *CThostFtdcO
 }
 
 func CThostFtdcOrderActionFieldCValue(s *CThostFtdcOrderActionField) *C.CThostFtdcOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -3295,6 +3469,9 @@ func NewCThostFtdcExchangeOrderActionField(p *C.CThostFtdcExchangeOrderActionFie
 }
 
 func CThostFtdcExchangeOrderActionFieldCValue(s *CThostFtdcExchangeOrderActionField) *C.CThostFtdcExchangeOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcExchangeOrderActionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
@@ -3347,6 +3524,9 @@ func NewCThostFtdcExchangeOrderActionErrorField(p *C.CThostFtdcExchangeOrderActi
 }
 
 func CThostFtdcExchangeOrderActionErrorFieldCValue(s *CThostFtdcExchangeOrderActionErrorField) *C.CThostFtdcExchangeOrderActionErrorField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeOrderActionErrorField)(C.calloc(1, C.sizeof_CThostFtdcExchangeOrderActionErrorField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
@@ -3417,6 +3597,9 @@ func NewCThostFtdcExchangeTradeField(p *C.CThostFtdcExchangeTradeField) *CThostF
 }
 
 func CThostFtdcExchangeTradeFieldCValue(s *CThostFtdcExchangeTradeField) *C.CThostFtdcExchangeTradeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeTradeField)(C.calloc(1, C.sizeof_CThostFtdcExchangeTradeField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.TradeID, &ptr.TradeID[0], 21)
@@ -3522,6 +3705,9 @@ func NewCThostFtdcTradeField(p *C.CThostFtdcTradeField) *CThostFtdcTradeField {
 }
 
 func CThostFtdcTradeFieldCValue(s *CThostFtdcTradeField) *C.CThostFtdcTradeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradeField)(C.calloc(1, C.sizeof_CThostFtdcTradeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -3597,6 +3783,9 @@ func NewCThostFtdcUserSessionField(p *C.CThostFtdcUserSessionField) *CThostFtdcU
 }
 
 func CThostFtdcUserSessionFieldCValue(s *CThostFtdcUserSessionField) *C.CThostFtdcUserSessionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserSessionField)(C.calloc(1, C.sizeof_CThostFtdcUserSessionField))
 	ptr.FrontID = C.int(s.FrontID)
 	ptr.SessionID = C.int(s.SessionID)
@@ -3646,6 +3835,9 @@ func NewCThostFtdcQryMaxOrderVolumeField(p *C.CThostFtdcQryMaxOrderVolumeField) 
 }
 
 func CThostFtdcQryMaxOrderVolumeFieldCValue(s *CThostFtdcQryMaxOrderVolumeField) *C.CThostFtdcQryMaxOrderVolumeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMaxOrderVolumeField)(C.calloc(1, C.sizeof_CThostFtdcQryMaxOrderVolumeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -3686,6 +3878,9 @@ func NewCThostFtdcSettlementInfoConfirmField(p *C.CThostFtdcSettlementInfoConfir
 }
 
 func CThostFtdcSettlementInfoConfirmFieldCValue(s *CThostFtdcSettlementInfoConfirmField) *C.CThostFtdcSettlementInfoConfirmField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSettlementInfoConfirmField)(C.calloc(1, C.sizeof_CThostFtdcSettlementInfoConfirmField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -3727,6 +3922,9 @@ func NewCThostFtdcSyncDepositField(p *C.CThostFtdcSyncDepositField) *CThostFtdcS
 }
 
 func CThostFtdcSyncDepositFieldCValue(s *CThostFtdcSyncDepositField) *C.CThostFtdcSyncDepositField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDepositField)(C.calloc(1, C.sizeof_CThostFtdcSyncDepositField))
 	go2cStr(s.DepositSeqNo, &ptr.DepositSeqNo[0], 15)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -3764,6 +3962,9 @@ func NewCThostFtdcSyncFundMortgageField(p *C.CThostFtdcSyncFundMortgageField) *C
 }
 
 func CThostFtdcSyncFundMortgageFieldCValue(s *CThostFtdcSyncFundMortgageField) *C.CThostFtdcSyncFundMortgageField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncFundMortgageField)(C.calloc(1, C.sizeof_CThostFtdcSyncFundMortgageField))
 	go2cStr(s.MortgageSeqNo, &ptr.MortgageSeqNo[0], 15)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -3788,6 +3989,9 @@ func NewCThostFtdcBrokerSyncField(p *C.CThostFtdcBrokerSyncField) *CThostFtdcBro
 }
 
 func CThostFtdcBrokerSyncFieldCValue(s *CThostFtdcBrokerSyncField) *C.CThostFtdcBrokerSyncField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerSyncField)(C.calloc(1, C.sizeof_CThostFtdcBrokerSyncField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -3835,6 +4039,9 @@ func NewCThostFtdcSyncingInvestorField(p *C.CThostFtdcSyncingInvestorField) *CTh
 }
 
 func CThostFtdcSyncingInvestorFieldCValue(s *CThostFtdcSyncingInvestorField) *C.CThostFtdcSyncingInvestorField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingInvestorField)(C.calloc(1, C.sizeof_CThostFtdcSyncingInvestorField))
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -3878,6 +4085,9 @@ func NewCThostFtdcSyncingTradingCodeField(p *C.CThostFtdcSyncingTradingCodeField
 }
 
 func CThostFtdcSyncingTradingCodeFieldCValue(s *CThostFtdcSyncingTradingCodeField) *C.CThostFtdcSyncingTradingCodeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingTradingCodeField)(C.calloc(1, C.sizeof_CThostFtdcSyncingTradingCodeField))
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -3906,6 +4116,9 @@ func NewCThostFtdcSyncingInvestorGroupField(p *C.CThostFtdcSyncingInvestorGroupF
 }
 
 func CThostFtdcSyncingInvestorGroupFieldCValue(s *CThostFtdcSyncingInvestorGroupField) *C.CThostFtdcSyncingInvestorGroupField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingInvestorGroupField)(C.calloc(1, C.sizeof_CThostFtdcSyncingInvestorGroupField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorGroupID, &ptr.InvestorGroupID[0], 13)
@@ -4023,6 +4236,9 @@ func NewCThostFtdcSyncingTradingAccountField(p *C.CThostFtdcSyncingTradingAccoun
 }
 
 func CThostFtdcSyncingTradingAccountFieldCValue(s *CThostFtdcSyncingTradingAccountField) *C.CThostFtdcSyncingTradingAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingTradingAccountField)(C.calloc(1, C.sizeof_CThostFtdcSyncingTradingAccountField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -4188,6 +4404,9 @@ func NewCThostFtdcSyncingInvestorPositionField(p *C.CThostFtdcSyncingInvestorPos
 }
 
 func CThostFtdcSyncingInvestorPositionFieldCValue(s *CThostFtdcSyncingInvestorPositionField) *C.CThostFtdcSyncingInvestorPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingInvestorPositionField)(C.calloc(1, C.sizeof_CThostFtdcSyncingInvestorPositionField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -4276,6 +4495,9 @@ func NewCThostFtdcSyncingInstrumentMarginRateField(p *C.CThostFtdcSyncingInstrum
 }
 
 func CThostFtdcSyncingInstrumentMarginRateFieldCValue(s *CThostFtdcSyncingInstrumentMarginRateField) *C.CThostFtdcSyncingInstrumentMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingInstrumentMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncingInstrumentMarginRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -4325,6 +4547,9 @@ func NewCThostFtdcSyncingInstrumentCommissionRateField(p *C.CThostFtdcSyncingIns
 }
 
 func CThostFtdcSyncingInstrumentCommissionRateFieldCValue(s *CThostFtdcSyncingInstrumentCommissionRateField) *C.CThostFtdcSyncingInstrumentCommissionRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingInstrumentCommissionRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncingInstrumentCommissionRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -4364,6 +4589,9 @@ func NewCThostFtdcSyncingInstrumentTradingRightField(p *C.CThostFtdcSyncingInstr
 }
 
 func CThostFtdcSyncingInstrumentTradingRightFieldCValue(s *CThostFtdcSyncingInstrumentTradingRightField) *C.CThostFtdcSyncingInstrumentTradingRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncingInstrumentTradingRightField)(C.calloc(1, C.sizeof_CThostFtdcSyncingInstrumentTradingRightField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -4404,6 +4632,9 @@ func NewCThostFtdcQryOrderField(p *C.CThostFtdcQryOrderField) *CThostFtdcQryOrde
 }
 
 func CThostFtdcQryOrderFieldCValue(s *CThostFtdcQryOrderField) *C.CThostFtdcQryOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4447,6 +4678,9 @@ func NewCThostFtdcQryTradeField(p *C.CThostFtdcQryTradeField) *CThostFtdcQryTrad
 }
 
 func CThostFtdcQryTradeFieldCValue(s *CThostFtdcQryTradeField) *C.CThostFtdcQryTradeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTradeField)(C.calloc(1, C.sizeof_CThostFtdcQryTradeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4484,6 +4718,9 @@ func NewCThostFtdcQryInvestorPositionField(p *C.CThostFtdcQryInvestorPositionFie
 }
 
 func CThostFtdcQryInvestorPositionFieldCValue(s *CThostFtdcQryInvestorPositionField) *C.CThostFtdcQryInvestorPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorPositionField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorPositionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4516,6 +4753,9 @@ func NewCThostFtdcQryTradingAccountField(p *C.CThostFtdcQryTradingAccountField) 
 }
 
 func CThostFtdcQryTradingAccountFieldCValue(s *CThostFtdcQryTradingAccountField) *C.CThostFtdcQryTradingAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTradingAccountField)(C.calloc(1, C.sizeof_CThostFtdcQryTradingAccountField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4541,6 +4781,9 @@ func NewCThostFtdcQryInvestorField(p *C.CThostFtdcQryInvestorField) *CThostFtdcQ
 }
 
 func CThostFtdcQryInvestorFieldCValue(s *CThostFtdcQryInvestorField) *C.CThostFtdcQryInvestorField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4571,6 +4814,9 @@ func NewCThostFtdcQryTradingCodeField(p *C.CThostFtdcQryTradingCodeField) *CThos
 }
 
 func CThostFtdcQryTradingCodeFieldCValue(s *CThostFtdcQryTradingCodeField) *C.CThostFtdcQryTradingCodeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTradingCodeField)(C.calloc(1, C.sizeof_CThostFtdcQryTradingCodeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4595,6 +4841,9 @@ func NewCThostFtdcQryInvestorGroupField(p *C.CThostFtdcQryInvestorGroupField) *C
 }
 
 func CThostFtdcQryInvestorGroupFieldCValue(s *CThostFtdcQryInvestorGroupField) *C.CThostFtdcQryInvestorGroupField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorGroupField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorGroupField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -4626,6 +4875,9 @@ func NewCThostFtdcQryInstrumentMarginRateField(p *C.CThostFtdcQryInstrumentMargi
 }
 
 func CThostFtdcQryInstrumentMarginRateFieldCValue(s *CThostFtdcQryInstrumentMarginRateField) *C.CThostFtdcQryInstrumentMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInstrumentMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrumentMarginRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4661,6 +4913,9 @@ func NewCThostFtdcQryInstrumentCommissionRateField(p *C.CThostFtdcQryInstrumentC
 }
 
 func CThostFtdcQryInstrumentCommissionRateFieldCValue(s *CThostFtdcQryInstrumentCommissionRateField) *C.CThostFtdcQryInstrumentCommissionRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInstrumentCommissionRateField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrumentCommissionRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4691,6 +4946,9 @@ func NewCThostFtdcQryInstrumentTradingRightField(p *C.CThostFtdcQryInstrumentTra
 }
 
 func CThostFtdcQryInstrumentTradingRightFieldCValue(s *CThostFtdcQryInstrumentTradingRightField) *C.CThostFtdcQryInstrumentTradingRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInstrumentTradingRightField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrumentTradingRightField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4713,6 +4971,9 @@ func NewCThostFtdcQryBrokerField(p *C.CThostFtdcQryBrokerField) *CThostFtdcQryBr
 }
 
 func CThostFtdcQryBrokerFieldCValue(s *CThostFtdcQryBrokerField) *C.CThostFtdcQryBrokerField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBrokerField)(C.calloc(1, C.sizeof_CThostFtdcQryBrokerField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -4736,6 +4997,9 @@ func NewCThostFtdcQryTraderField(p *C.CThostFtdcQryTraderField) *CThostFtdcQryTr
 }
 
 func CThostFtdcQryTraderFieldCValue(s *CThostFtdcQryTraderField) *C.CThostFtdcQryTraderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTraderField)(C.calloc(1, C.sizeof_CThostFtdcQryTraderField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -4757,6 +5021,9 @@ func NewCThostFtdcQrySuperUserFunctionField(p *C.CThostFtdcQrySuperUserFunctionF
 }
 
 func CThostFtdcQrySuperUserFunctionFieldCValue(s *CThostFtdcQrySuperUserFunctionField) *C.CThostFtdcQrySuperUserFunctionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySuperUserFunctionField)(C.calloc(1, C.sizeof_CThostFtdcQrySuperUserFunctionField))
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
 	return ptr
@@ -4782,6 +5049,9 @@ func NewCThostFtdcQryUserSessionField(p *C.CThostFtdcQryUserSessionField) *CThos
 }
 
 func CThostFtdcQryUserSessionFieldCValue(s *CThostFtdcQryUserSessionField) *C.CThostFtdcQryUserSessionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryUserSessionField)(C.calloc(1, C.sizeof_CThostFtdcQryUserSessionField))
 	ptr.FrontID = C.int(s.FrontID)
 	ptr.SessionID = C.int(s.SessionID)
@@ -4808,6 +5078,9 @@ func NewCThostFtdcQryPartBrokerField(p *C.CThostFtdcQryPartBrokerField) *CThostF
 }
 
 func CThostFtdcQryPartBrokerFieldCValue(s *CThostFtdcQryPartBrokerField) *C.CThostFtdcQryPartBrokerField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryPartBrokerField)(C.calloc(1, C.sizeof_CThostFtdcQryPartBrokerField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -4829,6 +5102,9 @@ func NewCThostFtdcQryFrontStatusField(p *C.CThostFtdcQryFrontStatusField) *CThos
 }
 
 func CThostFtdcQryFrontStatusFieldCValue(s *CThostFtdcQryFrontStatusField) *C.CThostFtdcQryFrontStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryFrontStatusField)(C.calloc(1, C.sizeof_CThostFtdcQryFrontStatusField))
 	ptr.FrontID = C.int(s.FrontID)
 	return ptr
@@ -4858,6 +5134,9 @@ func NewCThostFtdcQryExchangeOrderField(p *C.CThostFtdcQryExchangeOrderField) *C
 }
 
 func CThostFtdcQryExchangeOrderFieldCValue(s *CThostFtdcQryExchangeOrderField) *C.CThostFtdcQryExchangeOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeOrderField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -4886,6 +5165,9 @@ func NewCThostFtdcQryOrderActionField(p *C.CThostFtdcQryOrderActionField) *CThos
 }
 
 func CThostFtdcQryOrderActionFieldCValue(s *CThostFtdcQryOrderActionField) *C.CThostFtdcQryOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -4913,6 +5195,9 @@ func NewCThostFtdcQryExchangeOrderActionField(p *C.CThostFtdcQryExchangeOrderAct
 }
 
 func CThostFtdcQryExchangeOrderActionFieldCValue(s *CThostFtdcQryExchangeOrderActionField) *C.CThostFtdcQryExchangeOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeOrderActionField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -4935,6 +5220,9 @@ func NewCThostFtdcQrySuperUserField(p *C.CThostFtdcQrySuperUserField) *CThostFtd
 }
 
 func CThostFtdcQrySuperUserFieldCValue(s *CThostFtdcQrySuperUserField) *C.CThostFtdcQrySuperUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySuperUserField)(C.calloc(1, C.sizeof_CThostFtdcQrySuperUserField))
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
 	return ptr
@@ -4954,6 +5242,9 @@ func NewCThostFtdcQryExchangeField(p *C.CThostFtdcQryExchangeField) *CThostFtdcQ
 }
 
 func CThostFtdcQryExchangeFieldCValue(s *CThostFtdcQryExchangeField) *C.CThostFtdcQryExchangeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	return ptr
@@ -4979,6 +5270,9 @@ func NewCThostFtdcQryProductField(p *C.CThostFtdcQryProductField) *CThostFtdcQry
 }
 
 func CThostFtdcQryProductFieldCValue(s *CThostFtdcQryProductField) *C.CThostFtdcQryProductField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryProductField)(C.calloc(1, C.sizeof_CThostFtdcQryProductField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.ProductClass = C.char(s.ProductClass)
@@ -5013,6 +5307,9 @@ func NewCThostFtdcQryInstrumentField(p *C.CThostFtdcQryInstrumentField) *CThostF
 }
 
 func CThostFtdcQryInstrumentFieldCValue(s *CThostFtdcQryInstrumentField) *C.CThostFtdcQryInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrumentField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -5044,6 +5341,9 @@ func NewCThostFtdcQryDepthMarketDataField(p *C.CThostFtdcQryDepthMarketDataField
 }
 
 func CThostFtdcQryDepthMarketDataFieldCValue(s *CThostFtdcQryDepthMarketDataField) *C.CThostFtdcQryDepthMarketDataField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryDepthMarketDataField)(C.calloc(1, C.sizeof_CThostFtdcQryDepthMarketDataField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -5068,6 +5368,9 @@ func NewCThostFtdcQryBrokerUserField(p *C.CThostFtdcQryBrokerUserField) *CThostF
 }
 
 func CThostFtdcQryBrokerUserFieldCValue(s *CThostFtdcQryBrokerUserField) *C.CThostFtdcQryBrokerUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBrokerUserField)(C.calloc(1, C.sizeof_CThostFtdcQryBrokerUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -5090,6 +5393,9 @@ func NewCThostFtdcQryBrokerUserFunctionField(p *C.CThostFtdcQryBrokerUserFunctio
 }
 
 func CThostFtdcQryBrokerUserFunctionFieldCValue(s *CThostFtdcQryBrokerUserFunctionField) *C.CThostFtdcQryBrokerUserFunctionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBrokerUserFunctionField)(C.calloc(1, C.sizeof_CThostFtdcQryBrokerUserFunctionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -5114,6 +5420,9 @@ func NewCThostFtdcQryTraderOfferField(p *C.CThostFtdcQryTraderOfferField) *CThos
 }
 
 func CThostFtdcQryTraderOfferFieldCValue(s *CThostFtdcQryTraderOfferField) *C.CThostFtdcQryTraderOfferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTraderOfferField)(C.calloc(1, C.sizeof_CThostFtdcQryTraderOfferField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -5137,6 +5446,9 @@ func NewCThostFtdcQrySyncDepositField(p *C.CThostFtdcQrySyncDepositField) *CThos
 }
 
 func CThostFtdcQrySyncDepositFieldCValue(s *CThostFtdcQrySyncDepositField) *C.CThostFtdcQrySyncDepositField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySyncDepositField)(C.calloc(1, C.sizeof_CThostFtdcQrySyncDepositField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.DepositSeqNo, &ptr.DepositSeqNo[0], 15)
@@ -5165,6 +5477,9 @@ func NewCThostFtdcQrySettlementInfoField(p *C.CThostFtdcQrySettlementInfoField) 
 }
 
 func CThostFtdcQrySettlementInfoFieldCValue(s *CThostFtdcQrySettlementInfoField) *C.CThostFtdcQrySettlementInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySettlementInfoField)(C.calloc(1, C.sizeof_CThostFtdcQrySettlementInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5196,6 +5511,9 @@ func NewCThostFtdcQryExchangeMarginRateField(p *C.CThostFtdcQryExchangeMarginRat
 }
 
 func CThostFtdcQryExchangeMarginRateFieldCValue(s *CThostFtdcQryExchangeMarginRateField) *C.CThostFtdcQryExchangeMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeMarginRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -5225,6 +5543,9 @@ func NewCThostFtdcQryExchangeMarginRateAdjustField(p *C.CThostFtdcQryExchangeMar
 }
 
 func CThostFtdcQryExchangeMarginRateAdjustFieldCValue(s *CThostFtdcQryExchangeMarginRateAdjustField) *C.CThostFtdcQryExchangeMarginRateAdjustField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeMarginRateAdjustField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeMarginRateAdjustField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -5251,6 +5572,9 @@ func NewCThostFtdcQryExchangeRateField(p *C.CThostFtdcQryExchangeRateField) *CTh
 }
 
 func CThostFtdcQryExchangeRateFieldCValue(s *CThostFtdcQryExchangeRateField) *C.CThostFtdcQryExchangeRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeRateField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.FromCurrencyID, &ptr.FromCurrencyID[0], 4)
@@ -5274,6 +5598,9 @@ func NewCThostFtdcQrySyncFundMortgageField(p *C.CThostFtdcQrySyncFundMortgageFie
 }
 
 func CThostFtdcQrySyncFundMortgageFieldCValue(s *CThostFtdcQrySyncFundMortgageField) *C.CThostFtdcQrySyncFundMortgageField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySyncFundMortgageField)(C.calloc(1, C.sizeof_CThostFtdcQrySyncFundMortgageField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.MortgageSeqNo, &ptr.MortgageSeqNo[0], 15)
@@ -5312,6 +5639,9 @@ func NewCThostFtdcQryHisOrderField(p *C.CThostFtdcQryHisOrderField) *CThostFtdcQ
 }
 
 func CThostFtdcQryHisOrderFieldCValue(s *CThostFtdcQryHisOrderField) *C.CThostFtdcQryHisOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryHisOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryHisOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5354,6 +5684,9 @@ func NewCThostFtdcOptionInstrMiniMarginField(p *C.CThostFtdcOptionInstrMiniMargi
 }
 
 func CThostFtdcOptionInstrMiniMarginFieldCValue(s *CThostFtdcOptionInstrMiniMarginField) *C.CThostFtdcOptionInstrMiniMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionInstrMiniMarginField)(C.calloc(1, C.sizeof_CThostFtdcOptionInstrMiniMarginField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -5406,6 +5739,9 @@ func NewCThostFtdcOptionInstrMarginAdjustField(p *C.CThostFtdcOptionInstrMarginA
 }
 
 func CThostFtdcOptionInstrMarginAdjustFieldCValue(s *CThostFtdcOptionInstrMarginAdjustField) *C.CThostFtdcOptionInstrMarginAdjustField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionInstrMarginAdjustField)(C.calloc(1, C.sizeof_CThostFtdcOptionInstrMarginAdjustField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -5466,6 +5802,9 @@ func NewCThostFtdcOptionInstrCommRateField(p *C.CThostFtdcOptionInstrCommRateFie
 }
 
 func CThostFtdcOptionInstrCommRateFieldCValue(s *CThostFtdcOptionInstrCommRateField) *C.CThostFtdcOptionInstrCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionInstrCommRateField)(C.calloc(1, C.sizeof_CThostFtdcOptionInstrCommRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -5521,6 +5860,9 @@ func NewCThostFtdcOptionInstrTradeCostField(p *C.CThostFtdcOptionInstrTradeCostF
 }
 
 func CThostFtdcOptionInstrTradeCostFieldCValue(s *CThostFtdcOptionInstrTradeCostField) *C.CThostFtdcOptionInstrTradeCostField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionInstrTradeCostField)(C.calloc(1, C.sizeof_CThostFtdcOptionInstrTradeCostField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5567,6 +5909,9 @@ func NewCThostFtdcQryOptionInstrTradeCostField(p *C.CThostFtdcQryOptionInstrTrad
 }
 
 func CThostFtdcQryOptionInstrTradeCostFieldCValue(s *CThostFtdcQryOptionInstrTradeCostField) *C.CThostFtdcQryOptionInstrTradeCostField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOptionInstrTradeCostField)(C.calloc(1, C.sizeof_CThostFtdcQryOptionInstrTradeCostField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5604,6 +5949,9 @@ func NewCThostFtdcQryOptionInstrCommRateField(p *C.CThostFtdcQryOptionInstrCommR
 }
 
 func CThostFtdcQryOptionInstrCommRateFieldCValue(s *CThostFtdcQryOptionInstrCommRateField) *C.CThostFtdcQryOptionInstrCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOptionInstrCommRateField)(C.calloc(1, C.sizeof_CThostFtdcQryOptionInstrCommRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5634,6 +5982,9 @@ func NewCThostFtdcIndexPriceField(p *C.CThostFtdcIndexPriceField) *CThostFtdcInd
 }
 
 func CThostFtdcIndexPriceFieldCValue(s *CThostFtdcIndexPriceField) *C.CThostFtdcIndexPriceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcIndexPriceField)(C.calloc(1, C.sizeof_CThostFtdcIndexPriceField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -5700,6 +6051,9 @@ func NewCThostFtdcInputExecOrderField(p *C.CThostFtdcInputExecOrderField) *CThos
 }
 
 func CThostFtdcInputExecOrderFieldCValue(s *CThostFtdcInputExecOrderField) *C.CThostFtdcInputExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcInputExecOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5773,6 +6127,9 @@ func NewCThostFtdcInputExecOrderActionField(p *C.CThostFtdcInputExecOrderActionF
 }
 
 func CThostFtdcInputExecOrderActionFieldCValue(s *CThostFtdcInputExecOrderActionField) *C.CThostFtdcInputExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcInputExecOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -5900,6 +6257,9 @@ func NewCThostFtdcExecOrderField(p *C.CThostFtdcExecOrderField) *CThostFtdcExecO
 }
 
 func CThostFtdcExecOrderFieldCValue(s *CThostFtdcExecOrderField) *C.CThostFtdcExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcExecOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6023,6 +6383,9 @@ func NewCThostFtdcExecOrderActionField(p *C.CThostFtdcExecOrderActionField) *CTh
 }
 
 func CThostFtdcExecOrderActionFieldCValue(s *CThostFtdcExecOrderActionField) *C.CThostFtdcExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcExecOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6085,6 +6448,9 @@ func NewCThostFtdcQryExecOrderField(p *C.CThostFtdcQryExecOrderField) *CThostFtd
 }
 
 func CThostFtdcQryExecOrderFieldCValue(s *CThostFtdcQryExecOrderField) *C.CThostFtdcQryExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryExecOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6173,6 +6539,9 @@ func NewCThostFtdcExchangeExecOrderField(p *C.CThostFtdcExchangeExecOrderField) 
 }
 
 func CThostFtdcExchangeExecOrderFieldCValue(s *CThostFtdcExchangeExecOrderField) *C.CThostFtdcExchangeExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcExchangeExecOrderField))
 	ptr.Volume = C.int(s.Volume)
 	ptr.RequestID = C.int(s.RequestID)
@@ -6233,6 +6602,9 @@ func NewCThostFtdcQryExchangeExecOrderField(p *C.CThostFtdcQryExchangeExecOrderF
 }
 
 func CThostFtdcQryExchangeExecOrderFieldCValue(s *CThostFtdcQryExchangeExecOrderField) *C.CThostFtdcQryExchangeExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeExecOrderField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -6261,6 +6633,9 @@ func NewCThostFtdcQryExecOrderActionField(p *C.CThostFtdcQryExecOrderActionField
 }
 
 func CThostFtdcQryExecOrderActionFieldCValue(s *CThostFtdcQryExecOrderActionField) *C.CThostFtdcQryExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryExecOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6324,6 +6699,9 @@ func NewCThostFtdcExchangeExecOrderActionField(p *C.CThostFtdcExchangeExecOrderA
 }
 
 func CThostFtdcExchangeExecOrderActionFieldCValue(s *CThostFtdcExchangeExecOrderActionField) *C.CThostFtdcExchangeExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcExchangeExecOrderActionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ExecOrderSysID, &ptr.ExecOrderSysID[0], 21)
@@ -6370,6 +6748,9 @@ func NewCThostFtdcQryExchangeExecOrderActionField(p *C.CThostFtdcQryExchangeExec
 }
 
 func CThostFtdcQryExchangeExecOrderActionFieldCValue(s *CThostFtdcQryExchangeExecOrderActionField) *C.CThostFtdcQryExchangeExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeExecOrderActionField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -6440,6 +6821,9 @@ func NewCThostFtdcErrExecOrderField(p *C.CThostFtdcErrExecOrderField) *CThostFtd
 }
 
 func CThostFtdcErrExecOrderFieldCValue(s *CThostFtdcErrExecOrderField) *C.CThostFtdcErrExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcErrExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcErrExecOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6485,6 +6869,9 @@ func NewCThostFtdcQryErrExecOrderField(p *C.CThostFtdcQryErrExecOrderField) *CTh
 }
 
 func CThostFtdcQryErrExecOrderFieldCValue(s *CThostFtdcQryErrExecOrderField) *C.CThostFtdcQryErrExecOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryErrExecOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryErrExecOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6541,6 +6928,9 @@ func NewCThostFtdcErrExecOrderActionField(p *C.CThostFtdcErrExecOrderActionField
 }
 
 func CThostFtdcErrExecOrderActionFieldCValue(s *CThostFtdcErrExecOrderActionField) *C.CThostFtdcErrExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcErrExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcErrExecOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6580,6 +6970,9 @@ func NewCThostFtdcQryErrExecOrderActionField(p *C.CThostFtdcQryErrExecOrderActio
 }
 
 func CThostFtdcQryErrExecOrderActionFieldCValue(s *CThostFtdcQryErrExecOrderActionField) *C.CThostFtdcQryErrExecOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryErrExecOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryErrExecOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6612,6 +7005,9 @@ func NewCThostFtdcOptionInstrTradingRightField(p *C.CThostFtdcOptionInstrTrading
 }
 
 func CThostFtdcOptionInstrTradingRightFieldCValue(s *CThostFtdcOptionInstrTradingRightField) *C.CThostFtdcOptionInstrTradingRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionInstrTradingRightField)(C.calloc(1, C.sizeof_CThostFtdcOptionInstrTradingRightField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -6645,6 +7041,9 @@ func NewCThostFtdcQryOptionInstrTradingRightField(p *C.CThostFtdcQryOptionInstrT
 }
 
 func CThostFtdcQryOptionInstrTradingRightFieldCValue(s *CThostFtdcQryOptionInstrTradingRightField) *C.CThostFtdcQryOptionInstrTradingRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOptionInstrTradingRightField)(C.calloc(1, C.sizeof_CThostFtdcQryOptionInstrTradingRightField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6688,6 +7087,9 @@ func NewCThostFtdcInputForQuoteField(p *C.CThostFtdcInputForQuoteField) *CThostF
 }
 
 func CThostFtdcInputForQuoteFieldCValue(s *CThostFtdcInputForQuoteField) *C.CThostFtdcInputForQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputForQuoteField)(C.calloc(1, C.sizeof_CThostFtdcInputForQuoteField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6767,6 +7169,9 @@ func NewCThostFtdcForQuoteField(p *C.CThostFtdcForQuoteField) *CThostFtdcForQuot
 }
 
 func CThostFtdcForQuoteFieldCValue(s *CThostFtdcForQuoteField) *C.CThostFtdcForQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcForQuoteField)(C.calloc(1, C.sizeof_CThostFtdcForQuoteField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6825,6 +7230,9 @@ func NewCThostFtdcQryForQuoteField(p *C.CThostFtdcQryForQuoteField) *CThostFtdcQ
 }
 
 func CThostFtdcQryForQuoteFieldCValue(s *CThostFtdcQryForQuoteField) *C.CThostFtdcQryForQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryForQuoteField)(C.calloc(1, C.sizeof_CThostFtdcQryForQuoteField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -6877,6 +7285,9 @@ func NewCThostFtdcExchangeForQuoteField(p *C.CThostFtdcExchangeForQuoteField) *C
 }
 
 func CThostFtdcExchangeForQuoteFieldCValue(s *CThostFtdcExchangeForQuoteField) *C.CThostFtdcExchangeForQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeForQuoteField)(C.calloc(1, C.sizeof_CThostFtdcExchangeForQuoteField))
 	go2cStr(s.ForQuoteLocalID, &ptr.ForQuoteLocalID[0], 13)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -6919,6 +7330,9 @@ func NewCThostFtdcQryExchangeForQuoteField(p *C.CThostFtdcQryExchangeForQuoteFie
 }
 
 func CThostFtdcQryExchangeForQuoteFieldCValue(s *CThostFtdcQryExchangeForQuoteField) *C.CThostFtdcQryExchangeForQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeForQuoteField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeForQuoteField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -6999,6 +7413,9 @@ func NewCThostFtdcInputQuoteField(p *C.CThostFtdcInputQuoteField) *CThostFtdcInp
 }
 
 func CThostFtdcInputQuoteFieldCValue(s *CThostFtdcInputQuoteField) *C.CThostFtdcInputQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputQuoteField)(C.calloc(1, C.sizeof_CThostFtdcInputQuoteField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7084,6 +7501,9 @@ func NewCThostFtdcInputQuoteActionField(p *C.CThostFtdcInputQuoteActionField) *C
 }
 
 func CThostFtdcInputQuoteActionFieldCValue(s *CThostFtdcInputQuoteActionField) *C.CThostFtdcInputQuoteActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputQuoteActionField)(C.calloc(1, C.sizeof_CThostFtdcInputQuoteActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7234,6 +7654,9 @@ func NewCThostFtdcQuoteField(p *C.CThostFtdcQuoteField) *CThostFtdcQuoteField {
 }
 
 func CThostFtdcQuoteFieldCValue(s *CThostFtdcQuoteField) *C.CThostFtdcQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQuoteField)(C.calloc(1, C.sizeof_CThostFtdcQuoteField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7369,6 +7792,9 @@ func NewCThostFtdcQuoteActionField(p *C.CThostFtdcQuoteActionField) *CThostFtdcQ
 }
 
 func CThostFtdcQuoteActionFieldCValue(s *CThostFtdcQuoteActionField) *C.CThostFtdcQuoteActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQuoteActionField)(C.calloc(1, C.sizeof_CThostFtdcQuoteActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7434,6 +7860,9 @@ func NewCThostFtdcQryQuoteField(p *C.CThostFtdcQryQuoteField) *CThostFtdcQryQuot
 }
 
 func CThostFtdcQryQuoteFieldCValue(s *CThostFtdcQryQuoteField) *C.CThostFtdcQryQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryQuoteField)(C.calloc(1, C.sizeof_CThostFtdcQryQuoteField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7533,6 +7962,9 @@ func NewCThostFtdcExchangeQuoteField(p *C.CThostFtdcExchangeQuoteField) *CThostF
 }
 
 func CThostFtdcExchangeQuoteFieldCValue(s *CThostFtdcExchangeQuoteField) *C.CThostFtdcExchangeQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeQuoteField)(C.calloc(1, C.sizeof_CThostFtdcExchangeQuoteField))
 	ptr.AskPrice = C.double(s.AskPrice)
 	ptr.BidPrice = C.double(s.BidPrice)
@@ -7598,6 +8030,9 @@ func NewCThostFtdcQryExchangeQuoteField(p *C.CThostFtdcQryExchangeQuoteField) *C
 }
 
 func CThostFtdcQryExchangeQuoteFieldCValue(s *CThostFtdcQryExchangeQuoteField) *C.CThostFtdcQryExchangeQuoteField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeQuoteField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeQuoteField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -7626,6 +8061,9 @@ func NewCThostFtdcQryQuoteActionField(p *C.CThostFtdcQryQuoteActionField) *CThos
 }
 
 func CThostFtdcQryQuoteActionFieldCValue(s *CThostFtdcQryQuoteActionField) *C.CThostFtdcQryQuoteActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryQuoteActionField)(C.calloc(1, C.sizeof_CThostFtdcQryQuoteActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7679,6 +8117,9 @@ func NewCThostFtdcExchangeQuoteActionField(p *C.CThostFtdcExchangeQuoteActionFie
 }
 
 func CThostFtdcExchangeQuoteActionFieldCValue(s *CThostFtdcExchangeQuoteActionField) *C.CThostFtdcExchangeQuoteActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeQuoteActionField)(C.calloc(1, C.sizeof_CThostFtdcExchangeQuoteActionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.QuoteSysID, &ptr.QuoteSysID[0], 21)
@@ -7720,6 +8161,9 @@ func NewCThostFtdcQryExchangeQuoteActionField(p *C.CThostFtdcQryExchangeQuoteAct
 }
 
 func CThostFtdcQryExchangeQuoteActionFieldCValue(s *CThostFtdcQryExchangeQuoteActionField) *C.CThostFtdcQryExchangeQuoteActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeQuoteActionField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeQuoteActionField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -7752,6 +8196,9 @@ func NewCThostFtdcOptionInstrDeltaField(p *C.CThostFtdcOptionInstrDeltaField) *C
 }
 
 func CThostFtdcOptionInstrDeltaFieldCValue(s *CThostFtdcOptionInstrDeltaField) *C.CThostFtdcOptionInstrDeltaField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionInstrDeltaField)(C.calloc(1, C.sizeof_CThostFtdcOptionInstrDeltaField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -7788,6 +8235,9 @@ func NewCThostFtdcForQuoteRspField(p *C.CThostFtdcForQuoteRspField) *CThostFtdcF
 }
 
 func CThostFtdcForQuoteRspFieldCValue(s *CThostFtdcForQuoteRspField) *C.CThostFtdcForQuoteRspField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcForQuoteRspField)(C.calloc(1, C.sizeof_CThostFtdcForQuoteRspField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -7825,6 +8275,9 @@ func NewCThostFtdcStrikeOffsetField(p *C.CThostFtdcStrikeOffsetField) *CThostFtd
 }
 
 func CThostFtdcStrikeOffsetFieldCValue(s *CThostFtdcStrikeOffsetField) *C.CThostFtdcStrikeOffsetField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcStrikeOffsetField)(C.calloc(1, C.sizeof_CThostFtdcStrikeOffsetField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -7856,6 +8309,9 @@ func NewCThostFtdcQryStrikeOffsetField(p *C.CThostFtdcQryStrikeOffsetField) *CTh
 }
 
 func CThostFtdcQryStrikeOffsetFieldCValue(s *CThostFtdcQryStrikeOffsetField) *C.CThostFtdcQryStrikeOffsetField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryStrikeOffsetField)(C.calloc(1, C.sizeof_CThostFtdcQryStrikeOffsetField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7900,6 +8356,9 @@ func NewCThostFtdcInputBatchOrderActionField(p *C.CThostFtdcInputBatchOrderActio
 }
 
 func CThostFtdcInputBatchOrderActionFieldCValue(s *CThostFtdcInputBatchOrderActionField) *C.CThostFtdcInputBatchOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputBatchOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcInputBatchOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -7972,6 +8431,9 @@ func NewCThostFtdcBatchOrderActionField(p *C.CThostFtdcBatchOrderActionField) *C
 }
 
 func CThostFtdcBatchOrderActionFieldCValue(s *CThostFtdcBatchOrderActionField) *C.CThostFtdcBatchOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBatchOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcBatchOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8038,6 +8500,9 @@ func NewCThostFtdcExchangeBatchOrderActionField(p *C.CThostFtdcExchangeBatchOrde
 }
 
 func CThostFtdcExchangeBatchOrderActionFieldCValue(s *CThostFtdcExchangeBatchOrderActionField) *C.CThostFtdcExchangeBatchOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeBatchOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcExchangeBatchOrderActionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ActionDate, &ptr.ActionDate[0], 9)
@@ -8074,6 +8539,9 @@ func NewCThostFtdcQryBatchOrderActionField(p *C.CThostFtdcQryBatchOrderActionFie
 }
 
 func CThostFtdcQryBatchOrderActionFieldCValue(s *CThostFtdcQryBatchOrderActionField) *C.CThostFtdcQryBatchOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBatchOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryBatchOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8103,6 +8571,9 @@ func NewCThostFtdcCombInstrumentGuardField(p *C.CThostFtdcCombInstrumentGuardFie
 }
 
 func CThostFtdcCombInstrumentGuardFieldCValue(s *CThostFtdcCombInstrumentGuardField) *C.CThostFtdcCombInstrumentGuardField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCombInstrumentGuardField)(C.calloc(1, C.sizeof_CThostFtdcCombInstrumentGuardField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -8132,6 +8603,9 @@ func NewCThostFtdcQryCombInstrumentGuardField(p *C.CThostFtdcQryCombInstrumentGu
 }
 
 func CThostFtdcQryCombInstrumentGuardFieldCValue(s *CThostFtdcQryCombInstrumentGuardField) *C.CThostFtdcQryCombInstrumentGuardField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCombInstrumentGuardField)(C.calloc(1, C.sizeof_CThostFtdcQryCombInstrumentGuardField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -8186,6 +8660,9 @@ func NewCThostFtdcInputCombActionField(p *C.CThostFtdcInputCombActionField) *CTh
 }
 
 func CThostFtdcInputCombActionFieldCValue(s *CThostFtdcInputCombActionField) *C.CThostFtdcInputCombActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputCombActionField)(C.calloc(1, C.sizeof_CThostFtdcInputCombActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8285,6 +8762,9 @@ func NewCThostFtdcCombActionField(p *C.CThostFtdcCombActionField) *CThostFtdcCom
 }
 
 func CThostFtdcCombActionFieldCValue(s *CThostFtdcCombActionField) *C.CThostFtdcCombActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCombActionField)(C.calloc(1, C.sizeof_CThostFtdcCombActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8346,6 +8826,9 @@ func NewCThostFtdcQryCombActionField(p *C.CThostFtdcQryCombActionField) *CThostF
 }
 
 func CThostFtdcQryCombActionFieldCValue(s *CThostFtdcQryCombActionField) *C.CThostFtdcQryCombActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCombActionField)(C.calloc(1, C.sizeof_CThostFtdcQryCombActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8412,6 +8895,9 @@ func NewCThostFtdcExchangeCombActionField(p *C.CThostFtdcExchangeCombActionField
 }
 
 func CThostFtdcExchangeCombActionFieldCValue(s *CThostFtdcExchangeCombActionField) *C.CThostFtdcExchangeCombActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeCombActionField)(C.calloc(1, C.sizeof_CThostFtdcExchangeCombActionField))
 	ptr.Direction = C.char(s.Direction)
 	ptr.Volume = C.int(s.Volume)
@@ -8462,6 +8948,9 @@ func NewCThostFtdcQryExchangeCombActionField(p *C.CThostFtdcQryExchangeCombActio
 }
 
 func CThostFtdcQryExchangeCombActionFieldCValue(s *CThostFtdcQryExchangeCombActionField) *C.CThostFtdcQryExchangeCombActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeCombActionField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeCombActionField))
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
 	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
@@ -8494,6 +8983,9 @@ func NewCThostFtdcProductExchRateField(p *C.CThostFtdcProductExchRateField) *CTh
 }
 
 func CThostFtdcProductExchRateFieldCValue(s *CThostFtdcProductExchRateField) *C.CThostFtdcProductExchRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcProductExchRateField)(C.calloc(1, C.sizeof_CThostFtdcProductExchRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.QuoteCurrencyID, &ptr.QuoteCurrencyID[0], 4)
@@ -8521,6 +9013,9 @@ func NewCThostFtdcQryProductExchRateField(p *C.CThostFtdcQryProductExchRateField
 }
 
 func CThostFtdcQryProductExchRateFieldCValue(s *CThostFtdcQryProductExchRateField) *C.CThostFtdcQryProductExchRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryProductExchRateField)(C.calloc(1, C.sizeof_CThostFtdcQryProductExchRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -8548,6 +9043,9 @@ func NewCThostFtdcQryForQuoteParamField(p *C.CThostFtdcQryForQuoteParamField) *C
 }
 
 func CThostFtdcQryForQuoteParamFieldCValue(s *CThostFtdcQryForQuoteParamField) *C.CThostFtdcQryForQuoteParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryForQuoteParamField)(C.calloc(1, C.sizeof_CThostFtdcQryForQuoteParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -8580,6 +9078,9 @@ func NewCThostFtdcForQuoteParamField(p *C.CThostFtdcForQuoteParamField) *CThostF
 }
 
 func CThostFtdcForQuoteParamFieldCValue(s *CThostFtdcForQuoteParamField) *C.CThostFtdcForQuoteParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcForQuoteParamField)(C.calloc(1, C.sizeof_CThostFtdcForQuoteParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -8628,6 +9129,9 @@ func NewCThostFtdcMMOptionInstrCommRateField(p *C.CThostFtdcMMOptionInstrCommRat
 }
 
 func CThostFtdcMMOptionInstrCommRateFieldCValue(s *CThostFtdcMMOptionInstrCommRateField) *C.CThostFtdcMMOptionInstrCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMMOptionInstrCommRateField)(C.calloc(1, C.sizeof_CThostFtdcMMOptionInstrCommRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -8665,6 +9169,9 @@ func NewCThostFtdcQryMMOptionInstrCommRateField(p *C.CThostFtdcQryMMOptionInstrC
 }
 
 func CThostFtdcQryMMOptionInstrCommRateFieldCValue(s *CThostFtdcQryMMOptionInstrCommRateField) *C.CThostFtdcQryMMOptionInstrCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMMOptionInstrCommRateField)(C.calloc(1, C.sizeof_CThostFtdcQryMMOptionInstrCommRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8707,6 +9214,9 @@ func NewCThostFtdcMMInstrumentCommissionRateField(p *C.CThostFtdcMMInstrumentCom
 }
 
 func CThostFtdcMMInstrumentCommissionRateFieldCValue(s *CThostFtdcMMInstrumentCommissionRateField) *C.CThostFtdcMMInstrumentCommissionRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMMInstrumentCommissionRateField)(C.calloc(1, C.sizeof_CThostFtdcMMInstrumentCommissionRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -8742,6 +9252,9 @@ func NewCThostFtdcQryMMInstrumentCommissionRateField(p *C.CThostFtdcQryMMInstrum
 }
 
 func CThostFtdcQryMMInstrumentCommissionRateFieldCValue(s *CThostFtdcQryMMInstrumentCommissionRateField) *C.CThostFtdcQryMMInstrumentCommissionRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMMInstrumentCommissionRateField)(C.calloc(1, C.sizeof_CThostFtdcQryMMInstrumentCommissionRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8786,6 +9299,9 @@ func NewCThostFtdcInstrumentOrderCommRateField(p *C.CThostFtdcInstrumentOrderCom
 }
 
 func CThostFtdcInstrumentOrderCommRateFieldCValue(s *CThostFtdcInstrumentOrderCommRateField) *C.CThostFtdcInstrumentOrderCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentOrderCommRateField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentOrderCommRateField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -8822,6 +9338,9 @@ func NewCThostFtdcQryInstrumentOrderCommRateField(p *C.CThostFtdcQryInstrumentOr
 }
 
 func CThostFtdcQryInstrumentOrderCommRateFieldCValue(s *CThostFtdcQryInstrumentOrderCommRateField) *C.CThostFtdcQryInstrumentOrderCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInstrumentOrderCommRateField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrumentOrderCommRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -8850,6 +9369,9 @@ func NewCThostFtdcTradeParamField(p *C.CThostFtdcTradeParamField) *CThostFtdcTra
 }
 
 func CThostFtdcTradeParamFieldCValue(s *CThostFtdcTradeParamField) *C.CThostFtdcTradeParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradeParamField)(C.calloc(1, C.sizeof_CThostFtdcTradeParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	ptr.TradeParamID = C.char(s.TradeParamID)
@@ -8890,6 +9412,9 @@ func NewCThostFtdcInstrumentMarginRateULField(p *C.CThostFtdcInstrumentMarginRat
 }
 
 func CThostFtdcInstrumentMarginRateULFieldCValue(s *CThostFtdcInstrumentMarginRateULField) *C.CThostFtdcInstrumentMarginRateULField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentMarginRateULField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentMarginRateULField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -8932,6 +9457,9 @@ func NewCThostFtdcFutureLimitPosiParamField(p *C.CThostFtdcFutureLimitPosiParamF
 }
 
 func CThostFtdcFutureLimitPosiParamFieldCValue(s *CThostFtdcFutureLimitPosiParamField) *C.CThostFtdcFutureLimitPosiParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcFutureLimitPosiParamField)(C.calloc(1, C.sizeof_CThostFtdcFutureLimitPosiParamField))
 	ptr.InvestorRange = C.char(s.InvestorRange)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -8960,6 +9488,9 @@ func NewCThostFtdcLoginForbiddenIPField(p *C.CThostFtdcLoginForbiddenIPField) *C
 }
 
 func CThostFtdcLoginForbiddenIPFieldCValue(s *CThostFtdcLoginForbiddenIPField) *C.CThostFtdcLoginForbiddenIPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLoginForbiddenIPField)(C.calloc(1, C.sizeof_CThostFtdcLoginForbiddenIPField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 16)
 	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
@@ -8984,6 +9515,9 @@ func NewCThostFtdcIPListField(p *C.CThostFtdcIPListField) *CThostFtdcIPListField
 }
 
 func CThostFtdcIPListFieldCValue(s *CThostFtdcIPListField) *C.CThostFtdcIPListField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcIPListField)(C.calloc(1, C.sizeof_CThostFtdcIPListField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 16)
 	ptr.IsWhite = C.int(s.IsWhite)
@@ -9041,6 +9575,9 @@ func NewCThostFtdcInputOptionSelfCloseField(p *C.CThostFtdcInputOptionSelfCloseF
 }
 
 func CThostFtdcInputOptionSelfCloseFieldCValue(s *CThostFtdcInputOptionSelfCloseField) *C.CThostFtdcInputOptionSelfCloseField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputOptionSelfCloseField)(C.calloc(1, C.sizeof_CThostFtdcInputOptionSelfCloseField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9110,6 +9647,9 @@ func NewCThostFtdcInputOptionSelfCloseActionField(p *C.CThostFtdcInputOptionSelf
 }
 
 func CThostFtdcInputOptionSelfCloseActionFieldCValue(s *CThostFtdcInputOptionSelfCloseActionField) *C.CThostFtdcInputOptionSelfCloseActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputOptionSelfCloseActionField)(C.calloc(1, C.sizeof_CThostFtdcInputOptionSelfCloseActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9229,6 +9769,9 @@ func NewCThostFtdcOptionSelfCloseField(p *C.CThostFtdcOptionSelfCloseField) *CTh
 }
 
 func CThostFtdcOptionSelfCloseFieldCValue(s *CThostFtdcOptionSelfCloseField) *C.CThostFtdcOptionSelfCloseField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionSelfCloseField)(C.calloc(1, C.sizeof_CThostFtdcOptionSelfCloseField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9346,6 +9889,9 @@ func NewCThostFtdcOptionSelfCloseActionField(p *C.CThostFtdcOptionSelfCloseActio
 }
 
 func CThostFtdcOptionSelfCloseActionFieldCValue(s *CThostFtdcOptionSelfCloseActionField) *C.CThostFtdcOptionSelfCloseActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOptionSelfCloseActionField)(C.calloc(1, C.sizeof_CThostFtdcOptionSelfCloseActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9407,6 +9953,9 @@ func NewCThostFtdcQryOptionSelfCloseField(p *C.CThostFtdcQryOptionSelfCloseField
 }
 
 func CThostFtdcQryOptionSelfCloseFieldCValue(s *CThostFtdcQryOptionSelfCloseField) *C.CThostFtdcQryOptionSelfCloseField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOptionSelfCloseField)(C.calloc(1, C.sizeof_CThostFtdcQryOptionSelfCloseField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9487,6 +10036,9 @@ func NewCThostFtdcExchangeOptionSelfCloseField(p *C.CThostFtdcExchangeOptionSelf
 }
 
 func CThostFtdcExchangeOptionSelfCloseFieldCValue(s *CThostFtdcExchangeOptionSelfCloseField) *C.CThostFtdcExchangeOptionSelfCloseField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeOptionSelfCloseField)(C.calloc(1, C.sizeof_CThostFtdcExchangeOptionSelfCloseField))
 	ptr.Volume = C.int(s.Volume)
 	ptr.RequestID = C.int(s.RequestID)
@@ -9537,6 +10089,9 @@ func NewCThostFtdcQryOptionSelfCloseActionField(p *C.CThostFtdcQryOptionSelfClos
 }
 
 func CThostFtdcQryOptionSelfCloseActionFieldCValue(s *CThostFtdcQryOptionSelfCloseActionField) *C.CThostFtdcQryOptionSelfCloseActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOptionSelfCloseActionField)(C.calloc(1, C.sizeof_CThostFtdcQryOptionSelfCloseActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9598,6 +10153,9 @@ func NewCThostFtdcExchangeOptionSelfCloseActionField(p *C.CThostFtdcExchangeOpti
 }
 
 func CThostFtdcExchangeOptionSelfCloseActionFieldCValue(s *CThostFtdcExchangeOptionSelfCloseActionField) *C.CThostFtdcExchangeOptionSelfCloseActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeOptionSelfCloseActionField)(C.calloc(1, C.sizeof_CThostFtdcExchangeOptionSelfCloseActionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.OptionSelfCloseSysID, &ptr.OptionSelfCloseSysID[0], 21)
@@ -9657,6 +10215,9 @@ func NewCThostFtdcSyncDelaySwapField(p *C.CThostFtdcSyncDelaySwapField) *CThostF
 }
 
 func CThostFtdcSyncDelaySwapFieldCValue(s *CThostFtdcSyncDelaySwapField) *C.CThostFtdcSyncDelaySwapField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDelaySwapField)(C.calloc(1, C.sizeof_CThostFtdcSyncDelaySwapField))
 	go2cStr(s.DelaySwapSeqNo, &ptr.DelaySwapSeqNo[0], 15)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -9688,6 +10249,9 @@ func NewCThostFtdcQrySyncDelaySwapField(p *C.CThostFtdcQrySyncDelaySwapField) *C
 }
 
 func CThostFtdcQrySyncDelaySwapFieldCValue(s *CThostFtdcQrySyncDelaySwapField) *C.CThostFtdcQrySyncDelaySwapField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySyncDelaySwapField)(C.calloc(1, C.sizeof_CThostFtdcQrySyncDelaySwapField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.DelaySwapSeqNo, &ptr.DelaySwapSeqNo[0], 15)
@@ -9724,6 +10288,9 @@ func NewCThostFtdcInvestUnitField(p *C.CThostFtdcInvestUnitField) *CThostFtdcInv
 }
 
 func CThostFtdcInvestUnitFieldCValue(s *CThostFtdcInvestUnitField) *C.CThostFtdcInvestUnitField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestUnitField)(C.calloc(1, C.sizeof_CThostFtdcInvestUnitField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9755,6 +10322,9 @@ func NewCThostFtdcQryInvestUnitField(p *C.CThostFtdcQryInvestUnitField) *CThostF
 }
 
 func CThostFtdcQryInvestUnitFieldCValue(s *CThostFtdcQryInvestUnitField) *C.CThostFtdcQryInvestUnitField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestUnitField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestUnitField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -9784,6 +10354,9 @@ func NewCThostFtdcSecAgentCheckModeField(p *C.CThostFtdcSecAgentCheckModeField) 
 }
 
 func CThostFtdcSecAgentCheckModeFieldCValue(s *CThostFtdcSecAgentCheckModeField) *C.CThostFtdcSecAgentCheckModeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSecAgentCheckModeField)(C.calloc(1, C.sizeof_CThostFtdcSecAgentCheckModeField))
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -9813,6 +10386,9 @@ func NewCThostFtdcSecAgentTradeInfoField(p *C.CThostFtdcSecAgentTradeInfoField) 
 }
 
 func CThostFtdcSecAgentTradeInfoFieldCValue(s *CThostFtdcSecAgentTradeInfoField) *C.CThostFtdcSecAgentTradeInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSecAgentTradeInfoField)(C.calloc(1, C.sizeof_CThostFtdcSecAgentTradeInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.BrokerSecAgentID, &ptr.BrokerSecAgentID[0], 13)
@@ -9883,6 +10459,9 @@ func NewCThostFtdcMarketDataField(p *C.CThostFtdcMarketDataField) *CThostFtdcMar
 }
 
 func CThostFtdcMarketDataFieldCValue(s *CThostFtdcMarketDataField) *C.CThostFtdcMarketDataField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -9934,6 +10513,9 @@ func NewCThostFtdcMarketDataBaseField(p *C.CThostFtdcMarketDataBaseField) *CThos
 }
 
 func CThostFtdcMarketDataBaseFieldCValue(s *CThostFtdcMarketDataBaseField) *C.CThostFtdcMarketDataBaseField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataBaseField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataBaseField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	ptr.PreSettlementPrice = C.double(s.PreSettlementPrice)
@@ -9971,6 +10553,9 @@ func NewCThostFtdcMarketDataStaticField(p *C.CThostFtdcMarketDataStaticField) *C
 }
 
 func CThostFtdcMarketDataStaticFieldCValue(s *CThostFtdcMarketDataStaticField) *C.CThostFtdcMarketDataStaticField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataStaticField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataStaticField))
 	ptr.OpenPrice = C.double(s.OpenPrice)
 	ptr.HighestPrice = C.double(s.HighestPrice)
@@ -10003,6 +10588,9 @@ func NewCThostFtdcMarketDataLastMatchField(p *C.CThostFtdcMarketDataLastMatchFie
 }
 
 func CThostFtdcMarketDataLastMatchFieldCValue(s *CThostFtdcMarketDataLastMatchField) *C.CThostFtdcMarketDataLastMatchField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataLastMatchField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataLastMatchField))
 	ptr.LastPrice = C.double(s.LastPrice)
 	ptr.Volume = C.int(s.Volume)
@@ -10031,6 +10619,9 @@ func NewCThostFtdcMarketDataBestPriceField(p *C.CThostFtdcMarketDataBestPriceFie
 }
 
 func CThostFtdcMarketDataBestPriceFieldCValue(s *CThostFtdcMarketDataBestPriceField) *C.CThostFtdcMarketDataBestPriceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataBestPriceField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataBestPriceField))
 	ptr.BidPrice1 = C.double(s.BidPrice1)
 	ptr.BidVolume1 = C.int(s.BidVolume1)
@@ -10059,6 +10650,9 @@ func NewCThostFtdcMarketDataBid23Field(p *C.CThostFtdcMarketDataBid23Field) *CTh
 }
 
 func CThostFtdcMarketDataBid23FieldCValue(s *CThostFtdcMarketDataBid23Field) *C.CThostFtdcMarketDataBid23Field {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataBid23Field)(C.calloc(1, C.sizeof_CThostFtdcMarketDataBid23Field))
 	ptr.BidPrice2 = C.double(s.BidPrice2)
 	ptr.BidVolume2 = C.int(s.BidVolume2)
@@ -10087,6 +10681,9 @@ func NewCThostFtdcMarketDataAsk23Field(p *C.CThostFtdcMarketDataAsk23Field) *CTh
 }
 
 func CThostFtdcMarketDataAsk23FieldCValue(s *CThostFtdcMarketDataAsk23Field) *C.CThostFtdcMarketDataAsk23Field {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataAsk23Field)(C.calloc(1, C.sizeof_CThostFtdcMarketDataAsk23Field))
 	ptr.AskPrice2 = C.double(s.AskPrice2)
 	ptr.AskVolume2 = C.int(s.AskVolume2)
@@ -10115,6 +10712,9 @@ func NewCThostFtdcMarketDataBid45Field(p *C.CThostFtdcMarketDataBid45Field) *CTh
 }
 
 func CThostFtdcMarketDataBid45FieldCValue(s *CThostFtdcMarketDataBid45Field) *C.CThostFtdcMarketDataBid45Field {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataBid45Field)(C.calloc(1, C.sizeof_CThostFtdcMarketDataBid45Field))
 	ptr.BidPrice4 = C.double(s.BidPrice4)
 	ptr.BidVolume4 = C.int(s.BidVolume4)
@@ -10143,6 +10743,9 @@ func NewCThostFtdcMarketDataAsk45Field(p *C.CThostFtdcMarketDataAsk45Field) *CTh
 }
 
 func CThostFtdcMarketDataAsk45FieldCValue(s *CThostFtdcMarketDataAsk45Field) *C.CThostFtdcMarketDataAsk45Field {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataAsk45Field)(C.calloc(1, C.sizeof_CThostFtdcMarketDataAsk45Field))
 	ptr.AskPrice4 = C.double(s.AskPrice4)
 	ptr.AskVolume4 = C.int(s.AskVolume4)
@@ -10173,6 +10776,9 @@ func NewCThostFtdcMarketDataUpdateTimeField(p *C.CThostFtdcMarketDataUpdateTimeF
 }
 
 func CThostFtdcMarketDataUpdateTimeFieldCValue(s *CThostFtdcMarketDataUpdateTimeField) *C.CThostFtdcMarketDataUpdateTimeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataUpdateTimeField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataUpdateTimeField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.UpdateTime, &ptr.UpdateTime[0], 9)
@@ -10198,6 +10804,9 @@ func NewCThostFtdcMarketDataBandingPriceField(p *C.CThostFtdcMarketDataBandingPr
 }
 
 func CThostFtdcMarketDataBandingPriceFieldCValue(s *CThostFtdcMarketDataBandingPriceField) *C.CThostFtdcMarketDataBandingPriceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataBandingPriceField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataBandingPriceField))
 	ptr.BandingUpperPrice = C.double(s.BandingUpperPrice)
 	ptr.BandingLowerPrice = C.double(s.BandingLowerPrice)
@@ -10218,6 +10827,9 @@ func NewCThostFtdcMarketDataExchangeField(p *C.CThostFtdcMarketDataExchangeField
 }
 
 func CThostFtdcMarketDataExchangeFieldCValue(s *CThostFtdcMarketDataExchangeField) *C.CThostFtdcMarketDataExchangeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataExchangeField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataExchangeField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	return ptr
@@ -10239,6 +10851,9 @@ func NewCThostFtdcSpecificInstrumentField(p *C.CThostFtdcSpecificInstrumentField
 }
 
 func CThostFtdcSpecificInstrumentFieldCValue(s *CThostFtdcSpecificInstrumentField) *C.CThostFtdcSpecificInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSpecificInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcSpecificInstrumentField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -10277,6 +10892,9 @@ func NewCThostFtdcInstrumentStatusField(p *C.CThostFtdcInstrumentStatusField) *C
 }
 
 func CThostFtdcInstrumentStatusFieldCValue(s *CThostFtdcInstrumentStatusField) *C.CThostFtdcInstrumentStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInstrumentStatusField)(C.calloc(1, C.sizeof_CThostFtdcInstrumentStatusField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -10309,6 +10927,9 @@ func NewCThostFtdcQryInstrumentStatusField(p *C.CThostFtdcQryInstrumentStatusFie
 }
 
 func CThostFtdcQryInstrumentStatusFieldCValue(s *CThostFtdcQryInstrumentStatusField) *C.CThostFtdcQryInstrumentStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInstrumentStatusField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrumentStatusField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -10336,6 +10957,9 @@ func NewCThostFtdcInvestorAccountField(p *C.CThostFtdcInvestorAccountField) *CTh
 }
 
 func CThostFtdcInvestorAccountFieldCValue(s *CThostFtdcInvestorAccountField) *C.CThostFtdcInvestorAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorAccountField)(C.calloc(1, C.sizeof_CThostFtdcInvestorAccountField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -10366,6 +10990,9 @@ func NewCThostFtdcPositionProfitAlgorithmField(p *C.CThostFtdcPositionProfitAlgo
 }
 
 func CThostFtdcPositionProfitAlgorithmFieldCValue(s *CThostFtdcPositionProfitAlgorithmField) *C.CThostFtdcPositionProfitAlgorithmField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcPositionProfitAlgorithmField)(C.calloc(1, C.sizeof_CThostFtdcPositionProfitAlgorithmField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -10395,6 +11022,9 @@ func NewCThostFtdcDiscountField(p *C.CThostFtdcDiscountField) *CThostFtdcDiscoun
 }
 
 func CThostFtdcDiscountFieldCValue(s *CThostFtdcDiscountField) *C.CThostFtdcDiscountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcDiscountField)(C.calloc(1, C.sizeof_CThostFtdcDiscountField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -10419,6 +11049,9 @@ func NewCThostFtdcQryTransferBankField(p *C.CThostFtdcQryTransferBankField) *CTh
 }
 
 func CThostFtdcQryTransferBankFieldCValue(s *CThostFtdcQryTransferBankField) *C.CThostFtdcQryTransferBankField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTransferBankField)(C.calloc(1, C.sizeof_CThostFtdcQryTransferBankField))
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
 	go2cStr(s.BankBrchID, &ptr.BankBrchID[0], 5)
@@ -10445,6 +11078,9 @@ func NewCThostFtdcTransferBankField(p *C.CThostFtdcTransferBankField) *CThostFtd
 }
 
 func CThostFtdcTransferBankFieldCValue(s *CThostFtdcTransferBankField) *C.CThostFtdcTransferBankField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferBankField)(C.calloc(1, C.sizeof_CThostFtdcTransferBankField))
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
 	go2cStr(s.BankBrchID, &ptr.BankBrchID[0], 5)
@@ -10477,6 +11113,9 @@ func NewCThostFtdcQryInvestorPositionDetailField(p *C.CThostFtdcQryInvestorPosit
 }
 
 func CThostFtdcQryInvestorPositionDetailFieldCValue(s *CThostFtdcQryInvestorPositionDetailField) *C.CThostFtdcQryInvestorPositionDetailField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorPositionDetailField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorPositionDetailField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -10561,6 +11200,9 @@ func NewCThostFtdcInvestorPositionDetailField(p *C.CThostFtdcInvestorPositionDet
 }
 
 func CThostFtdcInvestorPositionDetailFieldCValue(s *CThostFtdcInvestorPositionDetailField) *C.CThostFtdcInvestorPositionDetailField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorPositionDetailField)(C.calloc(1, C.sizeof_CThostFtdcInvestorPositionDetailField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -10616,6 +11258,9 @@ func NewCThostFtdcTradingAccountPasswordField(p *C.CThostFtdcTradingAccountPassw
 }
 
 func CThostFtdcTradingAccountPasswordFieldCValue(s *CThostFtdcTradingAccountPasswordField) *C.CThostFtdcTradingAccountPasswordField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingAccountPasswordField)(C.calloc(1, C.sizeof_CThostFtdcTradingAccountPasswordField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -10676,6 +11321,9 @@ func NewCThostFtdcMDTraderOfferField(p *C.CThostFtdcMDTraderOfferField) *CThostF
 }
 
 func CThostFtdcMDTraderOfferFieldCValue(s *CThostFtdcMDTraderOfferField) *C.CThostFtdcMDTraderOfferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMDTraderOfferField)(C.calloc(1, C.sizeof_CThostFtdcMDTraderOfferField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
@@ -10718,6 +11366,9 @@ func NewCThostFtdcQryMDTraderOfferField(p *C.CThostFtdcQryMDTraderOfferField) *C
 }
 
 func CThostFtdcQryMDTraderOfferFieldCValue(s *CThostFtdcQryMDTraderOfferField) *C.CThostFtdcQryMDTraderOfferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMDTraderOfferField)(C.calloc(1, C.sizeof_CThostFtdcQryMDTraderOfferField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -10739,6 +11390,9 @@ func NewCThostFtdcQryNoticeField(p *C.CThostFtdcQryNoticeField) *CThostFtdcQryNo
 }
 
 func CThostFtdcQryNoticeFieldCValue(s *CThostFtdcQryNoticeField) *C.CThostFtdcQryNoticeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryNoticeField)(C.calloc(1, C.sizeof_CThostFtdcQryNoticeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -10762,6 +11416,9 @@ func NewCThostFtdcNoticeField(p *C.CThostFtdcNoticeField) *CThostFtdcNoticeField
 }
 
 func CThostFtdcNoticeFieldCValue(s *CThostFtdcNoticeField) *C.CThostFtdcNoticeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcNoticeField)(C.calloc(1, C.sizeof_CThostFtdcNoticeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Content, &ptr.Content[0], 501)
@@ -10789,6 +11446,9 @@ func NewCThostFtdcUserRightField(p *C.CThostFtdcUserRightField) *CThostFtdcUserR
 }
 
 func CThostFtdcUserRightFieldCValue(s *CThostFtdcUserRightField) *C.CThostFtdcUserRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserRightField)(C.calloc(1, C.sizeof_CThostFtdcUserRightField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -10817,6 +11477,9 @@ func NewCThostFtdcQrySettlementInfoConfirmField(p *C.CThostFtdcQrySettlementInfo
 }
 
 func CThostFtdcQrySettlementInfoConfirmFieldCValue(s *CThostFtdcQrySettlementInfoConfirmField) *C.CThostFtdcQrySettlementInfoConfirmField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySettlementInfoConfirmField)(C.calloc(1, C.sizeof_CThostFtdcQrySettlementInfoConfirmField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -10839,6 +11502,9 @@ func NewCThostFtdcLoadSettlementInfoField(p *C.CThostFtdcLoadSettlementInfoField
 }
 
 func CThostFtdcLoadSettlementInfoFieldCValue(s *CThostFtdcLoadSettlementInfoField) *C.CThostFtdcLoadSettlementInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLoadSettlementInfoField)(C.calloc(1, C.sizeof_CThostFtdcLoadSettlementInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -10876,6 +11542,9 @@ func NewCThostFtdcBrokerWithdrawAlgorithmField(p *C.CThostFtdcBrokerWithdrawAlgo
 }
 
 func CThostFtdcBrokerWithdrawAlgorithmFieldCValue(s *CThostFtdcBrokerWithdrawAlgorithmField) *C.CThostFtdcBrokerWithdrawAlgorithmField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerWithdrawAlgorithmField)(C.calloc(1, C.sizeof_CThostFtdcBrokerWithdrawAlgorithmField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	ptr.WithdrawAlgorithm = C.char(s.WithdrawAlgorithm)
@@ -10910,6 +11579,9 @@ func NewCThostFtdcTradingAccountPasswordUpdateV1Field(p *C.CThostFtdcTradingAcco
 }
 
 func CThostFtdcTradingAccountPasswordUpdateV1FieldCValue(s *CThostFtdcTradingAccountPasswordUpdateV1Field) *C.CThostFtdcTradingAccountPasswordUpdateV1Field {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingAccountPasswordUpdateV1Field)(C.calloc(1, C.sizeof_CThostFtdcTradingAccountPasswordUpdateV1Field))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -10940,6 +11612,9 @@ func NewCThostFtdcTradingAccountPasswordUpdateField(p *C.CThostFtdcTradingAccoun
 }
 
 func CThostFtdcTradingAccountPasswordUpdateFieldCValue(s *CThostFtdcTradingAccountPasswordUpdateField) *C.CThostFtdcTradingAccountPasswordUpdateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingAccountPasswordUpdateField)(C.calloc(1, C.sizeof_CThostFtdcTradingAccountPasswordUpdateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -10971,6 +11646,9 @@ func NewCThostFtdcQryCombinationLegField(p *C.CThostFtdcQryCombinationLegField) 
 }
 
 func CThostFtdcQryCombinationLegFieldCValue(s *CThostFtdcQryCombinationLegField) *C.CThostFtdcQryCombinationLegField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCombinationLegField)(C.calloc(1, C.sizeof_CThostFtdcQryCombinationLegField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.LegID = C.int(s.LegID)
@@ -10994,6 +11672,9 @@ func NewCThostFtdcQrySyncStatusField(p *C.CThostFtdcQrySyncStatusField) *CThostF
 }
 
 func CThostFtdcQrySyncStatusFieldCValue(s *CThostFtdcQrySyncStatusField) *C.CThostFtdcQrySyncStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySyncStatusField)(C.calloc(1, C.sizeof_CThostFtdcQrySyncStatusField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	return ptr
@@ -11027,6 +11708,9 @@ func NewCThostFtdcCombinationLegField(p *C.CThostFtdcCombinationLegField) *CThos
 }
 
 func CThostFtdcCombinationLegFieldCValue(s *CThostFtdcCombinationLegField) *C.CThostFtdcCombinationLegField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCombinationLegField)(C.calloc(1, C.sizeof_CThostFtdcCombinationLegField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	ptr.LegID = C.int(s.LegID)
@@ -11055,6 +11739,9 @@ func NewCThostFtdcSyncStatusField(p *C.CThostFtdcSyncStatusField) *CThostFtdcSyn
 }
 
 func CThostFtdcSyncStatusFieldCValue(s *CThostFtdcSyncStatusField) *C.CThostFtdcSyncStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncStatusField)(C.calloc(1, C.sizeof_CThostFtdcSyncStatusField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	ptr.DataSyncStatus = C.char(s.DataSyncStatus)
@@ -11077,6 +11764,9 @@ func NewCThostFtdcQryLinkManField(p *C.CThostFtdcQryLinkManField) *CThostFtdcQry
 }
 
 func CThostFtdcQryLinkManFieldCValue(s *CThostFtdcQryLinkManField) *C.CThostFtdcQryLinkManField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryLinkManField)(C.calloc(1, C.sizeof_CThostFtdcQryLinkManField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11119,6 +11809,9 @@ func NewCThostFtdcLinkManField(p *C.CThostFtdcLinkManField) *CThostFtdcLinkManFi
 }
 
 func CThostFtdcLinkManFieldCValue(s *CThostFtdcLinkManField) *C.CThostFtdcLinkManField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLinkManField)(C.calloc(1, C.sizeof_CThostFtdcLinkManField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11153,6 +11846,9 @@ func NewCThostFtdcQryBrokerUserEventField(p *C.CThostFtdcQryBrokerUserEventField
 }
 
 func CThostFtdcQryBrokerUserEventFieldCValue(s *CThostFtdcQryBrokerUserEventField) *C.CThostFtdcQryBrokerUserEventField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBrokerUserEventField)(C.calloc(1, C.sizeof_CThostFtdcQryBrokerUserEventField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -11196,6 +11892,9 @@ func NewCThostFtdcBrokerUserEventField(p *C.CThostFtdcBrokerUserEventField) *CTh
 }
 
 func CThostFtdcBrokerUserEventFieldCValue(s *CThostFtdcBrokerUserEventField) *C.CThostFtdcBrokerUserEventField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerUserEventField)(C.calloc(1, C.sizeof_CThostFtdcBrokerUserEventField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -11230,6 +11929,9 @@ func NewCThostFtdcQryContractBankField(p *C.CThostFtdcQryContractBankField) *CTh
 }
 
 func CThostFtdcQryContractBankFieldCValue(s *CThostFtdcQryContractBankField) *C.CThostFtdcQryContractBankField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryContractBankField)(C.calloc(1, C.sizeof_CThostFtdcQryContractBankField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -11257,6 +11959,9 @@ func NewCThostFtdcContractBankField(p *C.CThostFtdcContractBankField) *CThostFtd
 }
 
 func CThostFtdcContractBankFieldCValue(s *CThostFtdcContractBankField) *C.CThostFtdcContractBankField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcContractBankField)(C.calloc(1, C.sizeof_CThostFtdcContractBankField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -11323,6 +12028,9 @@ func NewCThostFtdcInvestorPositionCombineDetailField(p *C.CThostFtdcInvestorPosi
 }
 
 func CThostFtdcInvestorPositionCombineDetailFieldCValue(s *CThostFtdcInvestorPositionCombineDetailField) *C.CThostFtdcInvestorPositionCombineDetailField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorPositionCombineDetailField)(C.calloc(1, C.sizeof_CThostFtdcInvestorPositionCombineDetailField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.OpenDate, &ptr.OpenDate[0], 9)
@@ -11436,6 +12144,9 @@ func NewCThostFtdcParkedOrderField(p *C.CThostFtdcParkedOrderField) *CThostFtdcP
 }
 
 func CThostFtdcParkedOrderFieldCValue(s *CThostFtdcParkedOrderField) *C.CThostFtdcParkedOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcParkedOrderField)(C.calloc(1, C.sizeof_CThostFtdcParkedOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11537,6 +12248,9 @@ func NewCThostFtdcParkedOrderActionField(p *C.CThostFtdcParkedOrderActionField) 
 }
 
 func CThostFtdcParkedOrderActionFieldCValue(s *CThostFtdcParkedOrderActionField) *C.CThostFtdcParkedOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcParkedOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcParkedOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11589,6 +12303,9 @@ func NewCThostFtdcQryParkedOrderField(p *C.CThostFtdcQryParkedOrderField) *CThos
 }
 
 func CThostFtdcQryParkedOrderFieldCValue(s *CThostFtdcQryParkedOrderField) *C.CThostFtdcQryParkedOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryParkedOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryParkedOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11623,6 +12340,9 @@ func NewCThostFtdcQryParkedOrderActionField(p *C.CThostFtdcQryParkedOrderActionF
 }
 
 func CThostFtdcQryParkedOrderActionFieldCValue(s *CThostFtdcQryParkedOrderActionField) *C.CThostFtdcQryParkedOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryParkedOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryParkedOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11653,6 +12373,9 @@ func NewCThostFtdcRemoveParkedOrderField(p *C.CThostFtdcRemoveParkedOrderField) 
 }
 
 func CThostFtdcRemoveParkedOrderFieldCValue(s *CThostFtdcRemoveParkedOrderField) *C.CThostFtdcRemoveParkedOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRemoveParkedOrderField)(C.calloc(1, C.sizeof_CThostFtdcRemoveParkedOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11681,6 +12404,9 @@ func NewCThostFtdcRemoveParkedOrderActionField(p *C.CThostFtdcRemoveParkedOrderA
 }
 
 func CThostFtdcRemoveParkedOrderActionFieldCValue(s *CThostFtdcRemoveParkedOrderActionField) *C.CThostFtdcRemoveParkedOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRemoveParkedOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcRemoveParkedOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11713,6 +12439,9 @@ func NewCThostFtdcInvestorWithdrawAlgorithmField(p *C.CThostFtdcInvestorWithdraw
 }
 
 func CThostFtdcInvestorWithdrawAlgorithmFieldCValue(s *CThostFtdcInvestorWithdrawAlgorithmField) *C.CThostFtdcInvestorWithdrawAlgorithmField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorWithdrawAlgorithmField)(C.calloc(1, C.sizeof_CThostFtdcInvestorWithdrawAlgorithmField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -11747,6 +12476,9 @@ func NewCThostFtdcQryInvestorPositionCombineDetailField(p *C.CThostFtdcQryInvest
 }
 
 func CThostFtdcQryInvestorPositionCombineDetailFieldCValue(s *CThostFtdcQryInvestorPositionCombineDetailField) *C.CThostFtdcQryInvestorPositionCombineDetailField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorPositionCombineDetailField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorPositionCombineDetailField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11771,6 +12503,9 @@ func NewCThostFtdcMarketDataAveragePriceField(p *C.CThostFtdcMarketDataAveragePr
 }
 
 func CThostFtdcMarketDataAveragePriceFieldCValue(s *CThostFtdcMarketDataAveragePriceField) *C.CThostFtdcMarketDataAveragePriceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarketDataAveragePriceField)(C.calloc(1, C.sizeof_CThostFtdcMarketDataAveragePriceField))
 	ptr.AveragePrice = C.double(s.AveragePrice)
 	return ptr
@@ -11794,6 +12529,9 @@ func NewCThostFtdcVerifyInvestorPasswordField(p *C.CThostFtdcVerifyInvestorPassw
 }
 
 func CThostFtdcVerifyInvestorPasswordFieldCValue(s *CThostFtdcVerifyInvestorPasswordField) *C.CThostFtdcVerifyInvestorPasswordField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcVerifyInvestorPasswordField)(C.calloc(1, C.sizeof_CThostFtdcVerifyInvestorPasswordField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11827,6 +12565,9 @@ func NewCThostFtdcUserIPField(p *C.CThostFtdcUserIPField) *CThostFtdcUserIPField
 }
 
 func CThostFtdcUserIPFieldCValue(s *CThostFtdcUserIPField) *C.CThostFtdcUserIPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserIPField)(C.calloc(1, C.sizeof_CThostFtdcUserIPField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -11864,6 +12605,9 @@ func NewCThostFtdcTradingNoticeInfoField(p *C.CThostFtdcTradingNoticeInfoField) 
 }
 
 func CThostFtdcTradingNoticeInfoFieldCValue(s *CThostFtdcTradingNoticeInfoField) *C.CThostFtdcTradingNoticeInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingNoticeInfoField)(C.calloc(1, C.sizeof_CThostFtdcTradingNoticeInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11905,6 +12649,9 @@ func NewCThostFtdcTradingNoticeField(p *C.CThostFtdcTradingNoticeField) *CThostF
 }
 
 func CThostFtdcTradingNoticeFieldCValue(s *CThostFtdcTradingNoticeField) *C.CThostFtdcTradingNoticeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingNoticeField)(C.calloc(1, C.sizeof_CThostFtdcTradingNoticeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -11936,6 +12683,9 @@ func NewCThostFtdcQryTradingNoticeField(p *C.CThostFtdcQryTradingNoticeField) *C
 }
 
 func CThostFtdcQryTradingNoticeFieldCValue(s *CThostFtdcQryTradingNoticeField) *C.CThostFtdcQryTradingNoticeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTradingNoticeField)(C.calloc(1, C.sizeof_CThostFtdcQryTradingNoticeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -11959,6 +12709,9 @@ func NewCThostFtdcQryErrOrderField(p *C.CThostFtdcQryErrOrderField) *CThostFtdcQ
 }
 
 func CThostFtdcQryErrOrderFieldCValue(s *CThostFtdcQryErrOrderField) *C.CThostFtdcQryErrOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryErrOrderField)(C.calloc(1, C.sizeof_CThostFtdcQryErrOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12049,6 +12802,9 @@ func NewCThostFtdcErrOrderField(p *C.CThostFtdcErrOrderField) *CThostFtdcErrOrde
 }
 
 func CThostFtdcErrOrderFieldCValue(s *CThostFtdcErrOrderField) *C.CThostFtdcErrOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcErrOrderField)(C.calloc(1, C.sizeof_CThostFtdcErrOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12237,6 +12993,9 @@ func NewCThostFtdcErrorConditionalOrderField(p *C.CThostFtdcErrorConditionalOrde
 }
 
 func CThostFtdcErrorConditionalOrderFieldCValue(s *CThostFtdcErrorConditionalOrderField) *C.CThostFtdcErrorConditionalOrderField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcErrorConditionalOrderField)(C.calloc(1, C.sizeof_CThostFtdcErrorConditionalOrderField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12325,6 +13084,9 @@ func NewCThostFtdcQryErrOrderActionField(p *C.CThostFtdcQryErrOrderActionField) 
 }
 
 func CThostFtdcQryErrOrderActionFieldCValue(s *CThostFtdcQryErrOrderActionField) *C.CThostFtdcQryErrOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryErrOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcQryErrOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12413,6 +13175,9 @@ func NewCThostFtdcErrOrderActionField(p *C.CThostFtdcErrOrderActionField) *CThos
 }
 
 func CThostFtdcErrOrderActionFieldCValue(s *CThostFtdcErrOrderActionField) *C.CThostFtdcErrOrderActionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcErrOrderActionField)(C.calloc(1, C.sizeof_CThostFtdcErrOrderActionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12466,6 +13231,9 @@ func NewCThostFtdcQryExchangeSequenceField(p *C.CThostFtdcQryExchangeSequenceFie
 }
 
 func CThostFtdcQryExchangeSequenceFieldCValue(s *CThostFtdcQryExchangeSequenceField) *C.CThostFtdcQryExchangeSequenceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryExchangeSequenceField)(C.calloc(1, C.sizeof_CThostFtdcQryExchangeSequenceField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	return ptr
@@ -12489,6 +13257,9 @@ func NewCThostFtdcExchangeSequenceField(p *C.CThostFtdcExchangeSequenceField) *C
 }
 
 func CThostFtdcExchangeSequenceFieldCValue(s *CThostFtdcExchangeSequenceField) *C.CThostFtdcExchangeSequenceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExchangeSequenceField)(C.calloc(1, C.sizeof_CThostFtdcExchangeSequenceField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	ptr.SequenceNo = C.int(s.SequenceNo)
@@ -12530,6 +13301,9 @@ func NewCThostFtdcQryMaxOrderVolumeWithPriceField(p *C.CThostFtdcQryMaxOrderVolu
 }
 
 func CThostFtdcQryMaxOrderVolumeWithPriceFieldCValue(s *CThostFtdcQryMaxOrderVolumeWithPriceField) *C.CThostFtdcQryMaxOrderVolumeWithPriceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMaxOrderVolumeWithPriceField)(C.calloc(1, C.sizeof_CThostFtdcQryMaxOrderVolumeWithPriceField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12565,6 +13339,9 @@ func NewCThostFtdcQryBrokerTradingParamsField(p *C.CThostFtdcQryBrokerTradingPar
 }
 
 func CThostFtdcQryBrokerTradingParamsFieldCValue(s *CThostFtdcQryBrokerTradingParamsField) *C.CThostFtdcQryBrokerTradingParamsField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBrokerTradingParamsField)(C.calloc(1, C.sizeof_CThostFtdcQryBrokerTradingParamsField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12601,6 +13378,9 @@ func NewCThostFtdcBrokerTradingParamsField(p *C.CThostFtdcBrokerTradingParamsFie
 }
 
 func CThostFtdcBrokerTradingParamsFieldCValue(s *CThostFtdcBrokerTradingParamsField) *C.CThostFtdcBrokerTradingParamsField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerTradingParamsField)(C.calloc(1, C.sizeof_CThostFtdcBrokerTradingParamsField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12633,6 +13413,9 @@ func NewCThostFtdcQryBrokerTradingAlgosField(p *C.CThostFtdcQryBrokerTradingAlgo
 }
 
 func CThostFtdcQryBrokerTradingAlgosFieldCValue(s *CThostFtdcQryBrokerTradingAlgosField) *C.CThostFtdcQryBrokerTradingAlgosField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBrokerTradingAlgosField)(C.calloc(1, C.sizeof_CThostFtdcQryBrokerTradingAlgosField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -12667,6 +13450,9 @@ func NewCThostFtdcBrokerTradingAlgosField(p *C.CThostFtdcBrokerTradingAlgosField
 }
 
 func CThostFtdcBrokerTradingAlgosFieldCValue(s *CThostFtdcBrokerTradingAlgosField) *C.CThostFtdcBrokerTradingAlgosField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerTradingAlgosField)(C.calloc(1, C.sizeof_CThostFtdcBrokerTradingAlgosField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -12694,6 +13480,9 @@ func NewCThostFtdcQueryBrokerDepositField(p *C.CThostFtdcQueryBrokerDepositField
 }
 
 func CThostFtdcQueryBrokerDepositFieldCValue(s *CThostFtdcQueryBrokerDepositField) *C.CThostFtdcQueryBrokerDepositField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQueryBrokerDepositField)(C.calloc(1, C.sizeof_CThostFtdcQueryBrokerDepositField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -12738,6 +13527,9 @@ func NewCThostFtdcBrokerDepositField(p *C.CThostFtdcBrokerDepositField) *CThostF
 }
 
 func CThostFtdcBrokerDepositFieldCValue(s *CThostFtdcBrokerDepositField) *C.CThostFtdcBrokerDepositField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerDepositField)(C.calloc(1, C.sizeof_CThostFtdcBrokerDepositField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -12769,6 +13561,9 @@ func NewCThostFtdcQryCFMMCBrokerKeyField(p *C.CThostFtdcQryCFMMCBrokerKeyField) 
 }
 
 func CThostFtdcQryCFMMCBrokerKeyFieldCValue(s *CThostFtdcQryCFMMCBrokerKeyField) *C.CThostFtdcQryCFMMCBrokerKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCFMMCBrokerKeyField)(C.calloc(1, C.sizeof_CThostFtdcQryCFMMCBrokerKeyField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -12800,6 +13595,9 @@ func NewCThostFtdcCFMMCBrokerKeyField(p *C.CThostFtdcCFMMCBrokerKeyField) *CThos
 }
 
 func CThostFtdcCFMMCBrokerKeyFieldCValue(s *CThostFtdcCFMMCBrokerKeyField) *C.CThostFtdcCFMMCBrokerKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCFMMCBrokerKeyField)(C.calloc(1, C.sizeof_CThostFtdcCFMMCBrokerKeyField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -12833,6 +13631,9 @@ func NewCThostFtdcCFMMCTradingAccountKeyField(p *C.CThostFtdcCFMMCTradingAccount
 }
 
 func CThostFtdcCFMMCTradingAccountKeyFieldCValue(s *CThostFtdcCFMMCTradingAccountKeyField) *C.CThostFtdcCFMMCTradingAccountKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCFMMCTradingAccountKeyField)(C.calloc(1, C.sizeof_CThostFtdcCFMMCTradingAccountKeyField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -12858,6 +13659,9 @@ func NewCThostFtdcQryCFMMCTradingAccountKeyField(p *C.CThostFtdcQryCFMMCTradingA
 }
 
 func CThostFtdcQryCFMMCTradingAccountKeyFieldCValue(s *CThostFtdcQryCFMMCTradingAccountKeyField) *C.CThostFtdcQryCFMMCTradingAccountKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCFMMCTradingAccountKeyField)(C.calloc(1, C.sizeof_CThostFtdcQryCFMMCTradingAccountKeyField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -12892,6 +13696,9 @@ func NewCThostFtdcBrokerUserOTPParamField(p *C.CThostFtdcBrokerUserOTPParamField
 }
 
 func CThostFtdcBrokerUserOTPParamFieldCValue(s *CThostFtdcBrokerUserOTPParamField) *C.CThostFtdcBrokerUserOTPParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerUserOTPParamField)(C.calloc(1, C.sizeof_CThostFtdcBrokerUserOTPParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -12926,6 +13733,9 @@ func NewCThostFtdcManualSyncBrokerUserOTPField(p *C.CThostFtdcManualSyncBrokerUs
 }
 
 func CThostFtdcManualSyncBrokerUserOTPFieldCValue(s *CThostFtdcManualSyncBrokerUserOTPField) *C.CThostFtdcManualSyncBrokerUserOTPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcManualSyncBrokerUserOTPField)(C.calloc(1, C.sizeof_CThostFtdcManualSyncBrokerUserOTPField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -12953,6 +13763,9 @@ func NewCThostFtdcCommRateModelField(p *C.CThostFtdcCommRateModelField) *CThostF
 }
 
 func CThostFtdcCommRateModelFieldCValue(s *CThostFtdcCommRateModelField) *C.CThostFtdcCommRateModelField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCommRateModelField)(C.calloc(1, C.sizeof_CThostFtdcCommRateModelField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.CommModelID, &ptr.CommModelID[0], 13)
@@ -12976,6 +13789,9 @@ func NewCThostFtdcQryCommRateModelField(p *C.CThostFtdcQryCommRateModelField) *C
 }
 
 func CThostFtdcQryCommRateModelFieldCValue(s *CThostFtdcQryCommRateModelField) *C.CThostFtdcQryCommRateModelField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCommRateModelField)(C.calloc(1, C.sizeof_CThostFtdcQryCommRateModelField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.CommModelID, &ptr.CommModelID[0], 13)
@@ -13000,6 +13816,9 @@ func NewCThostFtdcMarginModelField(p *C.CThostFtdcMarginModelField) *CThostFtdcM
 }
 
 func CThostFtdcMarginModelFieldCValue(s *CThostFtdcMarginModelField) *C.CThostFtdcMarginModelField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMarginModelField)(C.calloc(1, C.sizeof_CThostFtdcMarginModelField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.MarginModelID, &ptr.MarginModelID[0], 13)
@@ -13023,6 +13842,9 @@ func NewCThostFtdcQryMarginModelField(p *C.CThostFtdcQryMarginModelField) *CThos
 }
 
 func CThostFtdcQryMarginModelFieldCValue(s *CThostFtdcQryMarginModelField) *C.CThostFtdcQryMarginModelField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMarginModelField)(C.calloc(1, C.sizeof_CThostFtdcQryMarginModelField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.MarginModelID, &ptr.MarginModelID[0], 13)
@@ -13061,6 +13883,9 @@ func NewCThostFtdcEWarrantOffsetField(p *C.CThostFtdcEWarrantOffsetField) *CThos
 }
 
 func CThostFtdcEWarrantOffsetFieldCValue(s *CThostFtdcEWarrantOffsetField) *C.CThostFtdcEWarrantOffsetField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcEWarrantOffsetField)(C.calloc(1, C.sizeof_CThostFtdcEWarrantOffsetField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -13099,6 +13924,9 @@ func NewCThostFtdcQryEWarrantOffsetField(p *C.CThostFtdcQryEWarrantOffsetField) 
 }
 
 func CThostFtdcQryEWarrantOffsetFieldCValue(s *CThostFtdcQryEWarrantOffsetField) *C.CThostFtdcQryEWarrantOffsetField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryEWarrantOffsetField)(C.calloc(1, C.sizeof_CThostFtdcQryEWarrantOffsetField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -13135,6 +13963,9 @@ func NewCThostFtdcQryInvestorProductGroupMarginField(p *C.CThostFtdcQryInvestorP
 }
 
 func CThostFtdcQryInvestorProductGroupMarginFieldCValue(s *CThostFtdcQryInvestorProductGroupMarginField) *C.CThostFtdcQryInvestorProductGroupMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorProductGroupMarginField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorProductGroupMarginField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -13218,6 +14049,9 @@ func NewCThostFtdcInvestorProductGroupMarginField(p *C.CThostFtdcInvestorProduct
 }
 
 func CThostFtdcInvestorProductGroupMarginFieldCValue(s *CThostFtdcInvestorProductGroupMarginField) *C.CThostFtdcInvestorProductGroupMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorProductGroupMarginField)(C.calloc(1, C.sizeof_CThostFtdcInvestorProductGroupMarginField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -13270,6 +14104,9 @@ func NewCThostFtdcQueryCFMMCTradingAccountTokenField(p *C.CThostFtdcQueryCFMMCTr
 }
 
 func CThostFtdcQueryCFMMCTradingAccountTokenFieldCValue(s *CThostFtdcQueryCFMMCTradingAccountTokenField) *C.CThostFtdcQueryCFMMCTradingAccountTokenField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQueryCFMMCTradingAccountTokenField)(C.calloc(1, C.sizeof_CThostFtdcQueryCFMMCTradingAccountTokenField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -13299,6 +14136,9 @@ func NewCThostFtdcCFMMCTradingAccountTokenField(p *C.CThostFtdcCFMMCTradingAccou
 }
 
 func CThostFtdcCFMMCTradingAccountTokenFieldCValue(s *CThostFtdcCFMMCTradingAccountTokenField) *C.CThostFtdcCFMMCTradingAccountTokenField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCFMMCTradingAccountTokenField)(C.calloc(1, C.sizeof_CThostFtdcCFMMCTradingAccountTokenField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
@@ -13326,6 +14166,9 @@ func NewCThostFtdcQryProductGroupField(p *C.CThostFtdcQryProductGroupField) *CTh
 }
 
 func CThostFtdcQryProductGroupFieldCValue(s *CThostFtdcQryProductGroupField) *C.CThostFtdcQryProductGroupField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryProductGroupField)(C.calloc(1, C.sizeof_CThostFtdcQryProductGroupField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -13355,6 +14198,9 @@ func NewCThostFtdcProductGroupField(p *C.CThostFtdcProductGroupField) *CThostFtd
 }
 
 func CThostFtdcProductGroupFieldCValue(s *CThostFtdcProductGroupField) *C.CThostFtdcProductGroupField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcProductGroupField)(C.calloc(1, C.sizeof_CThostFtdcProductGroupField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -13400,6 +14246,9 @@ func NewCThostFtdcBulletinField(p *C.CThostFtdcBulletinField) *CThostFtdcBulleti
 }
 
 func CThostFtdcBulletinFieldCValue(s *CThostFtdcBulletinField) *C.CThostFtdcBulletinField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBulletinField)(C.calloc(1, C.sizeof_CThostFtdcBulletinField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
@@ -13438,6 +14287,9 @@ func NewCThostFtdcQryBulletinField(p *C.CThostFtdcQryBulletinField) *CThostFtdcQ
 }
 
 func CThostFtdcQryBulletinFieldCValue(s *CThostFtdcQryBulletinField) *C.CThostFtdcQryBulletinField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryBulletinField)(C.calloc(1, C.sizeof_CThostFtdcQryBulletinField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	ptr.BulletinID = C.int(s.BulletinID)
@@ -13473,6 +14325,9 @@ func NewCThostFtdcMulticastInstrumentField(p *C.CThostFtdcMulticastInstrumentFie
 }
 
 func CThostFtdcMulticastInstrumentFieldCValue(s *CThostFtdcMulticastInstrumentField) *C.CThostFtdcMulticastInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMulticastInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcMulticastInstrumentField))
 	ptr.TopicID = C.int(s.TopicID)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -13502,6 +14357,9 @@ func NewCThostFtdcQryMulticastInstrumentField(p *C.CThostFtdcQryMulticastInstrum
 }
 
 func CThostFtdcQryMulticastInstrumentFieldCValue(s *CThostFtdcQryMulticastInstrumentField) *C.CThostFtdcQryMulticastInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryMulticastInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcQryMulticastInstrumentField))
 	ptr.TopicID = C.int(s.TopicID)
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 31)
@@ -13527,6 +14385,9 @@ func NewCThostFtdcAppIDAuthAssignField(p *C.CThostFtdcAppIDAuthAssignField) *CTh
 }
 
 func CThostFtdcAppIDAuthAssignFieldCValue(s *CThostFtdcAppIDAuthAssignField) *C.CThostFtdcAppIDAuthAssignField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAppIDAuthAssignField)(C.calloc(1, C.sizeof_CThostFtdcAppIDAuthAssignField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AppID, &ptr.AppID[0], 33)
@@ -13636,6 +14497,9 @@ func NewCThostFtdcReqOpenAccountField(p *C.CThostFtdcReqOpenAccountField) *CThos
 }
 
 func CThostFtdcReqOpenAccountFieldCValue(s *CThostFtdcReqOpenAccountField) *C.CThostFtdcReqOpenAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqOpenAccountField)(C.calloc(1, C.sizeof_CThostFtdcReqOpenAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -13787,6 +14651,9 @@ func NewCThostFtdcReqCancelAccountField(p *C.CThostFtdcReqCancelAccountField) *C
 }
 
 func CThostFtdcReqCancelAccountFieldCValue(s *CThostFtdcReqCancelAccountField) *C.CThostFtdcReqCancelAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqCancelAccountField)(C.calloc(1, C.sizeof_CThostFtdcReqCancelAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -13930,6 +14797,9 @@ func NewCThostFtdcReqChangeAccountField(p *C.CThostFtdcReqChangeAccountField) *C
 }
 
 func CThostFtdcReqChangeAccountFieldCValue(s *CThostFtdcReqChangeAccountField) *C.CThostFtdcReqChangeAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqChangeAccountField)(C.calloc(1, C.sizeof_CThostFtdcReqChangeAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -14075,6 +14945,9 @@ func NewCThostFtdcReqTransferField(p *C.CThostFtdcReqTransferField) *CThostFtdcR
 }
 
 func CThostFtdcReqTransferFieldCValue(s *CThostFtdcReqTransferField) *C.CThostFtdcReqTransferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqTransferField)(C.calloc(1, C.sizeof_CThostFtdcReqTransferField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -14227,6 +15100,9 @@ func NewCThostFtdcRspTransferField(p *C.CThostFtdcRspTransferField) *CThostFtdcR
 }
 
 func CThostFtdcRspTransferFieldCValue(s *CThostFtdcRspTransferField) *C.CThostFtdcRspTransferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspTransferField)(C.calloc(1, C.sizeof_CThostFtdcRspTransferField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -14391,6 +15267,9 @@ func NewCThostFtdcReqRepealField(p *C.CThostFtdcReqRepealField) *CThostFtdcReqRe
 }
 
 func CThostFtdcReqRepealFieldCValue(s *CThostFtdcReqRepealField) *C.CThostFtdcReqRepealField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqRepealField)(C.calloc(1, C.sizeof_CThostFtdcReqRepealField))
 	ptr.RepealTimeInterval = C.int(s.RepealTimeInterval)
 	ptr.RepealedTimes = C.int(s.RepealedTimes)
@@ -14564,6 +15443,9 @@ func NewCThostFtdcRspRepealField(p *C.CThostFtdcRspRepealField) *CThostFtdcRspRe
 }
 
 func CThostFtdcRspRepealFieldCValue(s *CThostFtdcRspRepealField) *C.CThostFtdcRspRepealField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspRepealField)(C.calloc(1, C.sizeof_CThostFtdcRspRepealField))
 	ptr.RepealTimeInterval = C.int(s.RepealTimeInterval)
 	ptr.RepealedTimes = C.int(s.RepealedTimes)
@@ -14707,6 +15589,9 @@ func NewCThostFtdcReqQueryAccountField(p *C.CThostFtdcReqQueryAccountField) *CTh
 }
 
 func CThostFtdcReqQueryAccountFieldCValue(s *CThostFtdcReqQueryAccountField) *C.CThostFtdcReqQueryAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqQueryAccountField)(C.calloc(1, C.sizeof_CThostFtdcReqQueryAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -14838,6 +15723,9 @@ func NewCThostFtdcRspQueryAccountField(p *C.CThostFtdcRspQueryAccountField) *CTh
 }
 
 func CThostFtdcRspQueryAccountFieldCValue(s *CThostFtdcRspQueryAccountField) *C.CThostFtdcRspQueryAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspQueryAccountField)(C.calloc(1, C.sizeof_CThostFtdcRspQueryAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -14935,6 +15823,9 @@ func NewCThostFtdcFutureSignIOField(p *C.CThostFtdcFutureSignIOField) *CThostFtd
 }
 
 func CThostFtdcFutureSignIOFieldCValue(s *CThostFtdcFutureSignIOField) *C.CThostFtdcFutureSignIOField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcFutureSignIOField)(C.calloc(1, C.sizeof_CThostFtdcFutureSignIOField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15022,6 +15913,9 @@ func NewCThostFtdcRspFutureSignInField(p *C.CThostFtdcRspFutureSignInField) *CTh
 }
 
 func CThostFtdcRspFutureSignInFieldCValue(s *CThostFtdcRspFutureSignInField) *C.CThostFtdcRspFutureSignInField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspFutureSignInField)(C.calloc(1, C.sizeof_CThostFtdcRspFutureSignInField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15105,6 +15999,9 @@ func NewCThostFtdcReqFutureSignOutField(p *C.CThostFtdcReqFutureSignOutField) *C
 }
 
 func CThostFtdcReqFutureSignOutFieldCValue(s *CThostFtdcReqFutureSignOutField) *C.CThostFtdcReqFutureSignOutField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqFutureSignOutField)(C.calloc(1, C.sizeof_CThostFtdcReqFutureSignOutField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15188,6 +16085,9 @@ func NewCThostFtdcRspFutureSignOutField(p *C.CThostFtdcRspFutureSignOutField) *C
 }
 
 func CThostFtdcRspFutureSignOutFieldCValue(s *CThostFtdcRspFutureSignOutField) *C.CThostFtdcRspFutureSignOutField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspFutureSignOutField)(C.calloc(1, C.sizeof_CThostFtdcRspFutureSignOutField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15281,6 +16181,9 @@ func NewCThostFtdcReqQueryTradeResultBySerialField(p *C.CThostFtdcReqQueryTradeR
 }
 
 func CThostFtdcReqQueryTradeResultBySerialFieldCValue(s *CThostFtdcReqQueryTradeResultBySerialField) *C.CThostFtdcReqQueryTradeResultBySerialField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqQueryTradeResultBySerialField)(C.calloc(1, C.sizeof_CThostFtdcReqQueryTradeResultBySerialField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15376,6 +16279,9 @@ func NewCThostFtdcRspQueryTradeResultBySerialField(p *C.CThostFtdcRspQueryTradeR
 }
 
 func CThostFtdcRspQueryTradeResultBySerialFieldCValue(s *CThostFtdcRspQueryTradeResultBySerialField) *C.CThostFtdcRspQueryTradeResultBySerialField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspQueryTradeResultBySerialField)(C.calloc(1, C.sizeof_CThostFtdcRspQueryTradeResultBySerialField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15446,6 +16352,9 @@ func NewCThostFtdcReqDayEndFileReadyField(p *C.CThostFtdcReqDayEndFileReadyField
 }
 
 func CThostFtdcReqDayEndFileReadyFieldCValue(s *CThostFtdcReqDayEndFileReadyField) *C.CThostFtdcReqDayEndFileReadyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqDayEndFileReadyField)(C.calloc(1, C.sizeof_CThostFtdcReqDayEndFileReadyField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15480,6 +16389,9 @@ func NewCThostFtdcReturnResultField(p *C.CThostFtdcReturnResultField) *CThostFtd
 }
 
 func CThostFtdcReturnResultFieldCValue(s *CThostFtdcReturnResultField) *C.CThostFtdcReturnResultField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReturnResultField)(C.calloc(1, C.sizeof_CThostFtdcReturnResultField))
 	go2cStr(s.ReturnCode, &ptr.ReturnCode[0], 7)
 	go2cStr(s.DescrInfoForReturnCode, &ptr.DescrInfoForReturnCode[0], 129)
@@ -15536,6 +16448,9 @@ func NewCThostFtdcVerifyFuturePasswordField(p *C.CThostFtdcVerifyFuturePasswordF
 }
 
 func CThostFtdcVerifyFuturePasswordFieldCValue(s *CThostFtdcVerifyFuturePasswordField) *C.CThostFtdcVerifyFuturePasswordField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcVerifyFuturePasswordField)(C.calloc(1, C.sizeof_CThostFtdcVerifyFuturePasswordField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15581,6 +16496,9 @@ func NewCThostFtdcVerifyCustInfoField(p *C.CThostFtdcVerifyCustInfoField) *CThos
 }
 
 func CThostFtdcVerifyCustInfoFieldCValue(s *CThostFtdcVerifyCustInfoField) *C.CThostFtdcVerifyCustInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcVerifyCustInfoField)(C.calloc(1, C.sizeof_CThostFtdcVerifyCustInfoField))
 	go2cStr(s.CustomerName, &ptr.CustomerName[0], 51)
 	ptr.IdCardType = C.char(s.IdCardType)
@@ -15618,6 +16536,9 @@ func NewCThostFtdcVerifyFuturePasswordAndCustInfoField(p *C.CThostFtdcVerifyFutu
 }
 
 func CThostFtdcVerifyFuturePasswordAndCustInfoFieldCValue(s *CThostFtdcVerifyFuturePasswordAndCustInfoField) *C.CThostFtdcVerifyFuturePasswordAndCustInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcVerifyFuturePasswordAndCustInfoField)(C.calloc(1, C.sizeof_CThostFtdcVerifyFuturePasswordAndCustInfoField))
 	go2cStr(s.CustomerName, &ptr.CustomerName[0], 51)
 	ptr.IdCardType = C.char(s.IdCardType)
@@ -15656,6 +16577,9 @@ func NewCThostFtdcDepositResultInformField(p *C.CThostFtdcDepositResultInformFie
 }
 
 func CThostFtdcDepositResultInformFieldCValue(s *CThostFtdcDepositResultInformField) *C.CThostFtdcDepositResultInformField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcDepositResultInformField)(C.calloc(1, C.sizeof_CThostFtdcDepositResultInformField))
 	go2cStr(s.DepositSeqNo, &ptr.DepositSeqNo[0], 15)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -15719,6 +16643,9 @@ func NewCThostFtdcReqSyncKeyField(p *C.CThostFtdcReqSyncKeyField) *CThostFtdcReq
 }
 
 func CThostFtdcReqSyncKeyFieldCValue(s *CThostFtdcReqSyncKeyField) *C.CThostFtdcReqSyncKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqSyncKeyField)(C.calloc(1, C.sizeof_CThostFtdcReqSyncKeyField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15799,6 +16726,9 @@ func NewCThostFtdcRspSyncKeyField(p *C.CThostFtdcRspSyncKeyField) *CThostFtdcRsp
 }
 
 func CThostFtdcRspSyncKeyFieldCValue(s *CThostFtdcRspSyncKeyField) *C.CThostFtdcRspSyncKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspSyncKeyField)(C.calloc(1, C.sizeof_CThostFtdcRspSyncKeyField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -15919,6 +16849,9 @@ func NewCThostFtdcNotifyQueryAccountField(p *C.CThostFtdcNotifyQueryAccountField
 }
 
 func CThostFtdcNotifyQueryAccountFieldCValue(s *CThostFtdcNotifyQueryAccountField) *C.CThostFtdcNotifyQueryAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcNotifyQueryAccountField)(C.calloc(1, C.sizeof_CThostFtdcNotifyQueryAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16032,6 +16965,9 @@ func NewCThostFtdcTransferSerialField(p *C.CThostFtdcTransferSerialField) *CThos
 }
 
 func CThostFtdcTransferSerialFieldCValue(s *CThostFtdcTransferSerialField) *C.CThostFtdcTransferSerialField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTransferSerialField)(C.calloc(1, C.sizeof_CThostFtdcTransferSerialField))
 	ptr.PlateSerial = C.int(s.PlateSerial)
 	go2cStr(s.TradeDate, &ptr.TradeDate[0], 9)
@@ -16084,6 +17020,9 @@ func NewCThostFtdcQryTransferSerialField(p *C.CThostFtdcQryTransferSerialField) 
 }
 
 func CThostFtdcQryTransferSerialFieldCValue(s *CThostFtdcQryTransferSerialField) *C.CThostFtdcQryTransferSerialField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTransferSerialField)(C.calloc(1, C.sizeof_CThostFtdcQryTransferSerialField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -16154,6 +17093,9 @@ func NewCThostFtdcNotifyFutureSignInField(p *C.CThostFtdcNotifyFutureSignInField
 }
 
 func CThostFtdcNotifyFutureSignInFieldCValue(s *CThostFtdcNotifyFutureSignInField) *C.CThostFtdcNotifyFutureSignInField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcNotifyFutureSignInField)(C.calloc(1, C.sizeof_CThostFtdcNotifyFutureSignInField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16241,6 +17183,9 @@ func NewCThostFtdcNotifyFutureSignOutField(p *C.CThostFtdcNotifyFutureSignOutFie
 }
 
 func CThostFtdcNotifyFutureSignOutFieldCValue(s *CThostFtdcNotifyFutureSignOutField) *C.CThostFtdcNotifyFutureSignOutField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcNotifyFutureSignOutField)(C.calloc(1, C.sizeof_CThostFtdcNotifyFutureSignOutField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16324,6 +17269,9 @@ func NewCThostFtdcNotifySyncKeyField(p *C.CThostFtdcNotifySyncKeyField) *CThostF
 }
 
 func CThostFtdcNotifySyncKeyFieldCValue(s *CThostFtdcNotifySyncKeyField) *C.CThostFtdcNotifySyncKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcNotifySyncKeyField)(C.calloc(1, C.sizeof_CThostFtdcNotifySyncKeyField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16372,6 +17320,9 @@ func NewCThostFtdcQryAccountregisterField(p *C.CThostFtdcQryAccountregisterField
 }
 
 func CThostFtdcQryAccountregisterFieldCValue(s *CThostFtdcQryAccountregisterField) *C.CThostFtdcQryAccountregisterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryAccountregisterField)(C.calloc(1, C.sizeof_CThostFtdcQryAccountregisterField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -16429,6 +17380,9 @@ func NewCThostFtdcAccountregisterField(p *C.CThostFtdcAccountregisterField) *CTh
 }
 
 func CThostFtdcAccountregisterFieldCValue(s *CThostFtdcAccountregisterField) *C.CThostFtdcAccountregisterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAccountregisterField)(C.calloc(1, C.sizeof_CThostFtdcAccountregisterField))
 	go2cStr(s.TradeDay, &ptr.TradeDay[0], 9)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16557,6 +17511,9 @@ func NewCThostFtdcOpenAccountField(p *C.CThostFtdcOpenAccountField) *CThostFtdcO
 }
 
 func CThostFtdcOpenAccountFieldCValue(s *CThostFtdcOpenAccountField) *C.CThostFtdcOpenAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOpenAccountField)(C.calloc(1, C.sizeof_CThostFtdcOpenAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16714,6 +17671,9 @@ func NewCThostFtdcCancelAccountField(p *C.CThostFtdcCancelAccountField) *CThostF
 }
 
 func CThostFtdcCancelAccountFieldCValue(s *CThostFtdcCancelAccountField) *C.CThostFtdcCancelAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCancelAccountField)(C.calloc(1, C.sizeof_CThostFtdcCancelAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16863,6 +17823,9 @@ func NewCThostFtdcChangeAccountField(p *C.CThostFtdcChangeAccountField) *CThostF
 }
 
 func CThostFtdcChangeAccountFieldCValue(s *CThostFtdcChangeAccountField) *C.CThostFtdcChangeAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcChangeAccountField)(C.calloc(1, C.sizeof_CThostFtdcChangeAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -16932,6 +17895,9 @@ func NewCThostFtdcSecAgentACIDMapField(p *C.CThostFtdcSecAgentACIDMapField) *CTh
 }
 
 func CThostFtdcSecAgentACIDMapFieldCValue(s *CThostFtdcSecAgentACIDMapField) *C.CThostFtdcSecAgentACIDMapField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSecAgentACIDMapField)(C.calloc(1, C.sizeof_CThostFtdcSecAgentACIDMapField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -16961,6 +17927,9 @@ func NewCThostFtdcQrySecAgentACIDMapField(p *C.CThostFtdcQrySecAgentACIDMapField
 }
 
 func CThostFtdcQrySecAgentACIDMapFieldCValue(s *CThostFtdcQrySecAgentACIDMapField) *C.CThostFtdcQrySecAgentACIDMapField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySecAgentACIDMapField)(C.calloc(1, C.sizeof_CThostFtdcQrySecAgentACIDMapField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -16987,6 +17956,9 @@ func NewCThostFtdcUserRightsAssignField(p *C.CThostFtdcUserRightsAssignField) *C
 }
 
 func CThostFtdcUserRightsAssignFieldCValue(s *CThostFtdcUserRightsAssignField) *C.CThostFtdcUserRightsAssignField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserRightsAssignField)(C.calloc(1, C.sizeof_CThostFtdcUserRightsAssignField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -17012,6 +17984,9 @@ func NewCThostFtdcBrokerUserRightAssignField(p *C.CThostFtdcBrokerUserRightAssig
 }
 
 func CThostFtdcBrokerUserRightAssignFieldCValue(s *CThostFtdcBrokerUserRightAssignField) *C.CThostFtdcBrokerUserRightAssignField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcBrokerUserRightAssignField)(C.calloc(1, C.sizeof_CThostFtdcBrokerUserRightAssignField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	ptr.DRIdentityID = C.int(s.DRIdentityID)
@@ -17039,6 +18014,9 @@ func NewCThostFtdcDRTransferField(p *C.CThostFtdcDRTransferField) *CThostFtdcDRT
 }
 
 func CThostFtdcDRTransferFieldCValue(s *CThostFtdcDRTransferField) *C.CThostFtdcDRTransferField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcDRTransferField)(C.calloc(1, C.sizeof_CThostFtdcDRTransferField))
 	ptr.OrigDRIdentityID = C.int(s.OrigDRIdentityID)
 	ptr.DestDRIdentityID = C.int(s.DestDRIdentityID)
@@ -17065,6 +18043,9 @@ func NewCThostFtdcFensUserInfoField(p *C.CThostFtdcFensUserInfoField) *CThostFtd
 }
 
 func CThostFtdcFensUserInfoFieldCValue(s *CThostFtdcFensUserInfoField) *C.CThostFtdcFensUserInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcFensUserInfoField)(C.calloc(1, C.sizeof_CThostFtdcFensUserInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -17086,6 +18067,9 @@ func NewCThostFtdcCurrTransferIdentityField(p *C.CThostFtdcCurrTransferIdentityF
 }
 
 func CThostFtdcCurrTransferIdentityFieldCValue(s *CThostFtdcCurrTransferIdentityField) *C.CThostFtdcCurrTransferIdentityField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCurrTransferIdentityField)(C.calloc(1, C.sizeof_CThostFtdcCurrTransferIdentityField))
 	ptr.IdentityID = C.int(s.IdentityID)
 	return ptr
@@ -17111,6 +18095,9 @@ func NewCThostFtdcLoginForbiddenUserField(p *C.CThostFtdcLoginForbiddenUserField
 }
 
 func CThostFtdcLoginForbiddenUserFieldCValue(s *CThostFtdcLoginForbiddenUserField) *C.CThostFtdcLoginForbiddenUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLoginForbiddenUserField)(C.calloc(1, C.sizeof_CThostFtdcLoginForbiddenUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -17135,6 +18122,9 @@ func NewCThostFtdcQryLoginForbiddenUserField(p *C.CThostFtdcQryLoginForbiddenUse
 }
 
 func CThostFtdcQryLoginForbiddenUserFieldCValue(s *CThostFtdcQryLoginForbiddenUserField) *C.CThostFtdcQryLoginForbiddenUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryLoginForbiddenUserField)(C.calloc(1, C.sizeof_CThostFtdcQryLoginForbiddenUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -17161,6 +18151,9 @@ func NewCThostFtdcTradingAccountReserveField(p *C.CThostFtdcTradingAccountReserv
 }
 
 func CThostFtdcTradingAccountReserveFieldCValue(s *CThostFtdcTradingAccountReserveField) *C.CThostFtdcTradingAccountReserveField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingAccountReserveField)(C.calloc(1, C.sizeof_CThostFtdcTradingAccountReserveField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -17185,6 +18178,9 @@ func NewCThostFtdcQryLoginForbiddenIPField(p *C.CThostFtdcQryLoginForbiddenIPFie
 }
 
 func CThostFtdcQryLoginForbiddenIPFieldCValue(s *CThostFtdcQryLoginForbiddenIPField) *C.CThostFtdcQryLoginForbiddenIPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryLoginForbiddenIPField)(C.calloc(1, C.sizeof_CThostFtdcQryLoginForbiddenIPField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 16)
 	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
@@ -17207,6 +18203,9 @@ func NewCThostFtdcQryIPListField(p *C.CThostFtdcQryIPListField) *CThostFtdcQryIP
 }
 
 func CThostFtdcQryIPListFieldCValue(s *CThostFtdcQryIPListField) *C.CThostFtdcQryIPListField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryIPListField)(C.calloc(1, C.sizeof_CThostFtdcQryIPListField))
 	go2cStr(s.Reserve1, &ptr.reserve1[0], 16)
 	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
@@ -17229,6 +18228,9 @@ func NewCThostFtdcQryUserRightsAssignField(p *C.CThostFtdcQryUserRightsAssignFie
 }
 
 func CThostFtdcQryUserRightsAssignFieldCValue(s *CThostFtdcQryUserRightsAssignField) *C.CThostFtdcQryUserRightsAssignField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryUserRightsAssignField)(C.calloc(1, C.sizeof_CThostFtdcQryUserRightsAssignField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -17329,6 +18331,9 @@ func NewCThostFtdcReserveOpenAccountConfirmField(p *C.CThostFtdcReserveOpenAccou
 }
 
 func CThostFtdcReserveOpenAccountConfirmFieldCValue(s *CThostFtdcReserveOpenAccountConfirmField) *C.CThostFtdcReserveOpenAccountConfirmField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReserveOpenAccountConfirmField)(C.calloc(1, C.sizeof_CThostFtdcReserveOpenAccountConfirmField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -17460,6 +18465,9 @@ func NewCThostFtdcReserveOpenAccountField(p *C.CThostFtdcReserveOpenAccountField
 }
 
 func CThostFtdcReserveOpenAccountFieldCValue(s *CThostFtdcReserveOpenAccountField) *C.CThostFtdcReserveOpenAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReserveOpenAccountField)(C.calloc(1, C.sizeof_CThostFtdcReserveOpenAccountField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -17541,6 +18549,9 @@ func NewCThostFtdcAccountPropertyField(p *C.CThostFtdcAccountPropertyField) *CTh
 }
 
 func CThostFtdcAccountPropertyFieldCValue(s *CThostFtdcAccountPropertyField) *C.CThostFtdcAccountPropertyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAccountPropertyField)(C.calloc(1, C.sizeof_CThostFtdcAccountPropertyField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -17573,6 +18584,9 @@ func NewCThostFtdcQryCurrDRIdentityField(p *C.CThostFtdcQryCurrDRIdentityField) 
 }
 
 func CThostFtdcQryCurrDRIdentityFieldCValue(s *CThostFtdcQryCurrDRIdentityField) *C.CThostFtdcQryCurrDRIdentityField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCurrDRIdentityField)(C.calloc(1, C.sizeof_CThostFtdcQryCurrDRIdentityField))
 	ptr.DRIdentityID = C.int(s.DRIdentityID)
 	return ptr
@@ -17592,6 +18606,9 @@ func NewCThostFtdcCurrDRIdentityField(p *C.CThostFtdcCurrDRIdentityField) *CThos
 }
 
 func CThostFtdcCurrDRIdentityFieldCValue(s *CThostFtdcCurrDRIdentityField) *C.CThostFtdcCurrDRIdentityField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCurrDRIdentityField)(C.calloc(1, C.sizeof_CThostFtdcCurrDRIdentityField))
 	ptr.DRIdentityID = C.int(s.DRIdentityID)
 	return ptr
@@ -17613,6 +18630,9 @@ func NewCThostFtdcQrySecAgentCheckModeField(p *C.CThostFtdcQrySecAgentCheckModeF
 }
 
 func CThostFtdcQrySecAgentCheckModeFieldCValue(s *CThostFtdcQrySecAgentCheckModeField) *C.CThostFtdcQrySecAgentCheckModeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySecAgentCheckModeField)(C.calloc(1, C.sizeof_CThostFtdcQrySecAgentCheckModeField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -17635,6 +18655,9 @@ func NewCThostFtdcQrySecAgentTradeInfoField(p *C.CThostFtdcQrySecAgentTradeInfoF
 }
 
 func CThostFtdcQrySecAgentTradeInfoFieldCValue(s *CThostFtdcQrySecAgentTradeInfoField) *C.CThostFtdcQrySecAgentTradeInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySecAgentTradeInfoField)(C.calloc(1, C.sizeof_CThostFtdcQrySecAgentTradeInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.BrokerSecAgentID, &ptr.BrokerSecAgentID[0], 13)
@@ -17659,6 +18682,9 @@ func NewCThostFtdcReqUserAuthMethodField(p *C.CThostFtdcReqUserAuthMethodField) 
 }
 
 func CThostFtdcReqUserAuthMethodFieldCValue(s *CThostFtdcReqUserAuthMethodField) *C.CThostFtdcReqUserAuthMethodField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqUserAuthMethodField)(C.calloc(1, C.sizeof_CThostFtdcReqUserAuthMethodField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -17680,6 +18706,9 @@ func NewCThostFtdcRspUserAuthMethodField(p *C.CThostFtdcRspUserAuthMethodField) 
 }
 
 func CThostFtdcRspUserAuthMethodFieldCValue(s *CThostFtdcRspUserAuthMethodField) *C.CThostFtdcRspUserAuthMethodField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspUserAuthMethodField)(C.calloc(1, C.sizeof_CThostFtdcRspUserAuthMethodField))
 	ptr.UsableAuthMethod = C.int(s.UsableAuthMethod)
 	return ptr
@@ -17703,6 +18732,9 @@ func NewCThostFtdcReqGenUserCaptchaField(p *C.CThostFtdcReqGenUserCaptchaField) 
 }
 
 func CThostFtdcReqGenUserCaptchaFieldCValue(s *CThostFtdcReqGenUserCaptchaField) *C.CThostFtdcReqGenUserCaptchaField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqGenUserCaptchaField)(C.calloc(1, C.sizeof_CThostFtdcReqGenUserCaptchaField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -17730,6 +18762,9 @@ func NewCThostFtdcRspGenUserCaptchaField(p *C.CThostFtdcRspGenUserCaptchaField) 
 }
 
 func CThostFtdcRspGenUserCaptchaFieldCValue(s *CThostFtdcRspGenUserCaptchaField) *C.CThostFtdcRspGenUserCaptchaField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspGenUserCaptchaField)(C.calloc(1, C.sizeof_CThostFtdcRspGenUserCaptchaField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -17756,6 +18791,9 @@ func NewCThostFtdcReqGenUserTextField(p *C.CThostFtdcReqGenUserTextField) *CThos
 }
 
 func CThostFtdcReqGenUserTextFieldCValue(s *CThostFtdcReqGenUserTextField) *C.CThostFtdcReqGenUserTextField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqGenUserTextField)(C.calloc(1, C.sizeof_CThostFtdcReqGenUserTextField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -17777,6 +18815,9 @@ func NewCThostFtdcRspGenUserTextField(p *C.CThostFtdcRspGenUserTextField) *CThos
 }
 
 func CThostFtdcRspGenUserTextFieldCValue(s *CThostFtdcRspGenUserTextField) *C.CThostFtdcRspGenUserTextField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspGenUserTextField)(C.calloc(1, C.sizeof_CThostFtdcRspGenUserTextField))
 	ptr.UserTextSeq = C.int(s.UserTextSeq)
 	return ptr
@@ -17820,6 +18861,9 @@ func NewCThostFtdcReqUserLoginWithCaptchaField(p *C.CThostFtdcReqUserLoginWithCa
 }
 
 func CThostFtdcReqUserLoginWithCaptchaFieldCValue(s *CThostFtdcReqUserLoginWithCaptchaField) *C.CThostFtdcReqUserLoginWithCaptchaField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqUserLoginWithCaptchaField)(C.calloc(1, C.sizeof_CThostFtdcReqUserLoginWithCaptchaField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -17875,6 +18919,9 @@ func NewCThostFtdcReqUserLoginWithTextField(p *C.CThostFtdcReqUserLoginWithTextF
 }
 
 func CThostFtdcReqUserLoginWithTextFieldCValue(s *CThostFtdcReqUserLoginWithTextField) *C.CThostFtdcReqUserLoginWithTextField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqUserLoginWithTextField)(C.calloc(1, C.sizeof_CThostFtdcReqUserLoginWithTextField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -17930,6 +18977,9 @@ func NewCThostFtdcReqUserLoginWithOTPField(p *C.CThostFtdcReqUserLoginWithOTPFie
 }
 
 func CThostFtdcReqUserLoginWithOTPFieldCValue(s *CThostFtdcReqUserLoginWithOTPField) *C.CThostFtdcReqUserLoginWithOTPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqUserLoginWithOTPField)(C.calloc(1, C.sizeof_CThostFtdcReqUserLoginWithOTPField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -17961,6 +19011,9 @@ func NewCThostFtdcReqApiHandshakeField(p *C.CThostFtdcReqApiHandshakeField) *CTh
 }
 
 func CThostFtdcReqApiHandshakeFieldCValue(s *CThostFtdcReqApiHandshakeField) *C.CThostFtdcReqApiHandshakeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqApiHandshakeField)(C.calloc(1, C.sizeof_CThostFtdcReqApiHandshakeField))
 	go2cStr(s.CryptoKeyVersion, &ptr.CryptoKeyVersion[0], 31)
 	return ptr
@@ -17984,6 +19037,9 @@ func NewCThostFtdcRspApiHandshakeField(p *C.CThostFtdcRspApiHandshakeField) *CTh
 }
 
 func CThostFtdcRspApiHandshakeFieldCValue(s *CThostFtdcRspApiHandshakeField) *C.CThostFtdcRspApiHandshakeField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspApiHandshakeField)(C.calloc(1, C.sizeof_CThostFtdcRspApiHandshakeField))
 	ptr.FrontHandshakeDataLen = C.int(s.FrontHandshakeDataLen)
 	go2cStr(s.FrontHandshakeData, &ptr.FrontHandshakeData[0], 301)
@@ -18007,6 +19063,9 @@ func NewCThostFtdcReqVerifyApiKeyField(p *C.CThostFtdcReqVerifyApiKeyField) *CTh
 }
 
 func CThostFtdcReqVerifyApiKeyFieldCValue(s *CThostFtdcReqVerifyApiKeyField) *C.CThostFtdcReqVerifyApiKeyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqVerifyApiKeyField)(C.calloc(1, C.sizeof_CThostFtdcReqVerifyApiKeyField))
 	ptr.ApiHandshakeDataLen = C.int(s.ApiHandshakeDataLen)
 	go2cStr(s.ApiHandshakeData, &ptr.ApiHandshakeData[0], 301)
@@ -18033,6 +19092,9 @@ func NewCThostFtdcDepartmentUserField(p *C.CThostFtdcDepartmentUserField) *CThos
 }
 
 func CThostFtdcDepartmentUserFieldCValue(s *CThostFtdcDepartmentUserField) *C.CThostFtdcDepartmentUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcDepartmentUserField)(C.calloc(1, C.sizeof_CThostFtdcDepartmentUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -18057,6 +19119,9 @@ func NewCThostFtdcQueryFreqField(p *C.CThostFtdcQueryFreqField) *CThostFtdcQuery
 }
 
 func CThostFtdcQueryFreqFieldCValue(s *CThostFtdcQueryFreqField) *C.CThostFtdcQueryFreqField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQueryFreqField)(C.calloc(1, C.sizeof_CThostFtdcQueryFreqField))
 	ptr.QueryFreq = C.int(s.QueryFreq)
 	ptr.FTDPkgFreq = C.int(s.FTDPkgFreq)
@@ -18077,6 +19142,9 @@ func NewCThostFtdcAuthForbiddenIPField(p *C.CThostFtdcAuthForbiddenIPField) *CTh
 }
 
 func CThostFtdcAuthForbiddenIPFieldCValue(s *CThostFtdcAuthForbiddenIPField) *C.CThostFtdcAuthForbiddenIPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAuthForbiddenIPField)(C.calloc(1, C.sizeof_CThostFtdcAuthForbiddenIPField))
 	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
 	return ptr
@@ -18096,6 +19164,9 @@ func NewCThostFtdcQryAuthForbiddenIPField(p *C.CThostFtdcQryAuthForbiddenIPField
 }
 
 func CThostFtdcQryAuthForbiddenIPFieldCValue(s *CThostFtdcQryAuthForbiddenIPField) *C.CThostFtdcQryAuthForbiddenIPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryAuthForbiddenIPField)(C.calloc(1, C.sizeof_CThostFtdcQryAuthForbiddenIPField))
 	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
 	return ptr
@@ -18125,6 +19196,9 @@ func NewCThostFtdcSyncDelaySwapFrozenField(p *C.CThostFtdcSyncDelaySwapFrozenFie
 }
 
 func CThostFtdcSyncDelaySwapFrozenFieldCValue(s *CThostFtdcSyncDelaySwapFrozenField) *C.CThostFtdcSyncDelaySwapFrozenField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDelaySwapFrozenField)(C.calloc(1, C.sizeof_CThostFtdcSyncDelaySwapFrozenField))
 	go2cStr(s.DelaySwapSeqNo, &ptr.DelaySwapSeqNo[0], 15)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -18167,6 +19241,9 @@ func NewCThostFtdcUserSystemInfoField(p *C.CThostFtdcUserSystemInfoField) *CThos
 }
 
 func CThostFtdcUserSystemInfoFieldCValue(s *CThostFtdcUserSystemInfoField) *C.CThostFtdcUserSystemInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserSystemInfoField)(C.calloc(1, C.sizeof_CThostFtdcUserSystemInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -18201,6 +19278,9 @@ func NewCThostFtdcAuthUserIDField(p *C.CThostFtdcAuthUserIDField) *CThostFtdcAut
 }
 
 func CThostFtdcAuthUserIDFieldCValue(s *CThostFtdcAuthUserIDField) *C.CThostFtdcAuthUserIDField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAuthUserIDField)(C.calloc(1, C.sizeof_CThostFtdcAuthUserIDField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AppID, &ptr.AppID[0], 33)
@@ -18227,6 +19307,9 @@ func NewCThostFtdcAuthIPField(p *C.CThostFtdcAuthIPField) *CThostFtdcAuthIPField
 }
 
 func CThostFtdcAuthIPFieldCValue(s *CThostFtdcAuthIPField) *C.CThostFtdcAuthIPField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAuthIPField)(C.calloc(1, C.sizeof_CThostFtdcAuthIPField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AppID, &ptr.AppID[0], 33)
@@ -18258,6 +19341,9 @@ func NewCThostFtdcQryClassifiedInstrumentField(p *C.CThostFtdcQryClassifiedInstr
 }
 
 func CThostFtdcQryClassifiedInstrumentFieldCValue(s *CThostFtdcQryClassifiedInstrumentField) *C.CThostFtdcQryClassifiedInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryClassifiedInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcQryClassifiedInstrumentField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -18284,6 +19370,9 @@ func NewCThostFtdcQryCombPromotionParamField(p *C.CThostFtdcQryCombPromotionPara
 }
 
 func CThostFtdcQryCombPromotionParamFieldCValue(s *CThostFtdcQryCombPromotionParamField) *C.CThostFtdcQryCombPromotionParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCombPromotionParamField)(C.calloc(1, C.sizeof_CThostFtdcQryCombPromotionParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -18310,6 +19399,9 @@ func NewCThostFtdcCombPromotionParamField(p *C.CThostFtdcCombPromotionParamField
 }
 
 func CThostFtdcCombPromotionParamFieldCValue(s *CThostFtdcCombPromotionParamField) *C.CThostFtdcCombPromotionParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCombPromotionParamField)(C.calloc(1, C.sizeof_CThostFtdcCombPromotionParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -18364,6 +19456,9 @@ func NewCThostFtdcReqUserLoginSMField(p *C.CThostFtdcReqUserLoginSMField) *CThos
 }
 
 func CThostFtdcReqUserLoginSMFieldCValue(s *CThostFtdcReqUserLoginSMField) *C.CThostFtdcReqUserLoginSMField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqUserLoginSMField)(C.calloc(1, C.sizeof_CThostFtdcReqUserLoginSMField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -18403,6 +19498,9 @@ func NewCThostFtdcQryRiskSettleInvstPositionField(p *C.CThostFtdcQryRiskSettleIn
 }
 
 func CThostFtdcQryRiskSettleInvstPositionFieldCValue(s *CThostFtdcQryRiskSettleInvstPositionField) *C.CThostFtdcQryRiskSettleInvstPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRiskSettleInvstPositionField)(C.calloc(1, C.sizeof_CThostFtdcQryRiskSettleInvstPositionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -18424,6 +19522,9 @@ func NewCThostFtdcQryRiskSettleProductStatusField(p *C.CThostFtdcQryRiskSettlePr
 }
 
 func CThostFtdcQryRiskSettleProductStatusFieldCValue(s *CThostFtdcQryRiskSettleProductStatusField) *C.CThostFtdcQryRiskSettleProductStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRiskSettleProductStatusField)(C.calloc(1, C.sizeof_CThostFtdcQryRiskSettleProductStatusField))
 	go2cStr(s.ProductID, &ptr.ProductID[0], 81)
 	return ptr
@@ -18539,6 +19640,9 @@ func NewCThostFtdcRiskSettleInvstPositionField(p *C.CThostFtdcRiskSettleInvstPos
 }
 
 func CThostFtdcRiskSettleInvstPositionFieldCValue(s *CThostFtdcRiskSettleInvstPositionField) *C.CThostFtdcRiskSettleInvstPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRiskSettleInvstPositionField)(C.calloc(1, C.sizeof_CThostFtdcRiskSettleInvstPositionField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -18610,6 +19714,9 @@ func NewCThostFtdcRiskSettleProductStatusField(p *C.CThostFtdcRiskSettleProductS
 }
 
 func CThostFtdcRiskSettleProductStatusFieldCValue(s *CThostFtdcRiskSettleProductStatusField) *C.CThostFtdcRiskSettleProductStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRiskSettleProductStatusField)(C.calloc(1, C.sizeof_CThostFtdcRiskSettleProductStatusField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ProductID, &ptr.ProductID[0], 81)
@@ -18637,6 +19744,9 @@ func NewCThostFtdcSyncDeltaInfoField(p *C.CThostFtdcSyncDeltaInfoField) *CThostF
 }
 
 func CThostFtdcSyncDeltaInfoFieldCValue(s *CThostFtdcSyncDeltaInfoField) *C.CThostFtdcSyncDeltaInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInfoField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInfoField))
 	ptr.SyncDeltaSequenceNo = C.int(s.SyncDeltaSequenceNo)
 	ptr.SyncDeltaStatus = C.char(s.SyncDeltaStatus)
@@ -18665,6 +19775,9 @@ func NewCThostFtdcSyncDeltaProductStatusField(p *C.CThostFtdcSyncDeltaProductSta
 }
 
 func CThostFtdcSyncDeltaProductStatusFieldCValue(s *CThostFtdcSyncDeltaProductStatusField) *C.CThostFtdcSyncDeltaProductStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaProductStatusField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaProductStatusField))
 	ptr.SyncDeltaSequenceNo = C.int(s.SyncDeltaSequenceNo)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -18745,6 +19858,9 @@ func NewCThostFtdcSyncDeltaInvstPosDtlField(p *C.CThostFtdcSyncDeltaInvstPosDtlF
 }
 
 func CThostFtdcSyncDeltaInvstPosDtlFieldCValue(s *CThostFtdcSyncDeltaInvstPosDtlField) *C.CThostFtdcSyncDeltaInvstPosDtlField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInvstPosDtlField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInvstPosDtlField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -18833,6 +19949,9 @@ func NewCThostFtdcSyncDeltaInvstPosCombDtlField(p *C.CThostFtdcSyncDeltaInvstPos
 }
 
 func CThostFtdcSyncDeltaInvstPosCombDtlFieldCValue(s *CThostFtdcSyncDeltaInvstPosCombDtlField) *C.CThostFtdcSyncDeltaInvstPosCombDtlField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInvstPosCombDtlField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInvstPosCombDtlField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.OpenDate, &ptr.OpenDate[0], 9)
@@ -18970,6 +20089,9 @@ func NewCThostFtdcSyncDeltaTradingAccountField(p *C.CThostFtdcSyncDeltaTradingAc
 }
 
 func CThostFtdcSyncDeltaTradingAccountFieldCValue(s *CThostFtdcSyncDeltaTradingAccountField) *C.CThostFtdcSyncDeltaTradingAccountField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaTradingAccountField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaTradingAccountField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -19066,6 +20188,9 @@ func NewCThostFtdcSyncDeltaInitInvstMarginField(p *C.CThostFtdcSyncDeltaInitInvs
 }
 
 func CThostFtdcSyncDeltaInitInvstMarginFieldCValue(s *CThostFtdcSyncDeltaInitInvstMarginField) *C.CThostFtdcSyncDeltaInitInvstMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInitInvstMarginField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInitInvstMarginField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -19119,6 +20244,9 @@ func NewCThostFtdcSyncDeltaDceCombInstrumentField(p *C.CThostFtdcSyncDeltaDceCom
 }
 
 func CThostFtdcSyncDeltaDceCombInstrumentFieldCValue(s *CThostFtdcSyncDeltaDceCombInstrumentField) *C.CThostFtdcSyncDeltaDceCombInstrumentField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaDceCombInstrumentField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaDceCombInstrumentField))
 	go2cStr(s.CombInstrumentID, &ptr.CombInstrumentID[0], 81)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -19170,6 +20298,9 @@ func NewCThostFtdcSyncDeltaInvstMarginRateField(p *C.CThostFtdcSyncDeltaInvstMar
 }
 
 func CThostFtdcSyncDeltaInvstMarginRateFieldCValue(s *CThostFtdcSyncDeltaInvstMarginRateField) *C.CThostFtdcSyncDeltaInvstMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInvstMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInvstMarginRateField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -19216,6 +20347,9 @@ func NewCThostFtdcSyncDeltaExchMarginRateField(p *C.CThostFtdcSyncDeltaExchMargi
 }
 
 func CThostFtdcSyncDeltaExchMarginRateFieldCValue(s *CThostFtdcSyncDeltaExchMarginRateField) *C.CThostFtdcSyncDeltaExchMarginRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaExchMarginRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaExchMarginRateField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -19265,6 +20399,9 @@ func NewCThostFtdcSyncDeltaOptExchMarginField(p *C.CThostFtdcSyncDeltaOptExchMar
 }
 
 func CThostFtdcSyncDeltaOptExchMarginFieldCValue(s *CThostFtdcSyncDeltaOptExchMarginField) *C.CThostFtdcSyncDeltaOptExchMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaOptExchMarginField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaOptExchMarginField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -19323,6 +20460,9 @@ func NewCThostFtdcSyncDeltaOptInvstMarginField(p *C.CThostFtdcSyncDeltaOptInvstM
 }
 
 func CThostFtdcSyncDeltaOptInvstMarginFieldCValue(s *CThostFtdcSyncDeltaOptInvstMarginField) *C.CThostFtdcSyncDeltaOptInvstMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaOptInvstMarginField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaOptInvstMarginField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -19376,6 +20516,9 @@ func NewCThostFtdcSyncDeltaInvstMarginRateULField(p *C.CThostFtdcSyncDeltaInvstM
 }
 
 func CThostFtdcSyncDeltaInvstMarginRateULFieldCValue(s *CThostFtdcSyncDeltaInvstMarginRateULField) *C.CThostFtdcSyncDeltaInvstMarginRateULField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInvstMarginRateULField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInvstMarginRateULField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -19431,6 +20574,9 @@ func NewCThostFtdcSyncDeltaOptInvstCommRateField(p *C.CThostFtdcSyncDeltaOptInvs
 }
 
 func CThostFtdcSyncDeltaOptInvstCommRateFieldCValue(s *CThostFtdcSyncDeltaOptInvstCommRateField) *C.CThostFtdcSyncDeltaOptInvstCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaOptInvstCommRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaOptInvstCommRateField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -19485,6 +20631,9 @@ func NewCThostFtdcSyncDeltaInvstCommRateField(p *C.CThostFtdcSyncDeltaInvstCommR
 }
 
 func CThostFtdcSyncDeltaInvstCommRateFieldCValue(s *CThostFtdcSyncDeltaInvstCommRateField) *C.CThostFtdcSyncDeltaInvstCommRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInvstCommRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInvstCommRateField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	ptr.InvestorRange = C.char(s.InvestorRange)
@@ -19523,6 +20672,9 @@ func NewCThostFtdcSyncDeltaProductExchRateField(p *C.CThostFtdcSyncDeltaProductE
 }
 
 func CThostFtdcSyncDeltaProductExchRateFieldCValue(s *CThostFtdcSyncDeltaProductExchRateField) *C.CThostFtdcSyncDeltaProductExchRateField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaProductExchRateField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaProductExchRateField))
 	go2cStr(s.ProductID, &ptr.ProductID[0], 81)
 	go2cStr(s.QuoteCurrencyID, &ptr.QuoteCurrencyID[0], 4)
@@ -19640,6 +20792,9 @@ func NewCThostFtdcSyncDeltaDepthMarketDataField(p *C.CThostFtdcSyncDeltaDepthMar
 }
 
 func CThostFtdcSyncDeltaDepthMarketDataFieldCValue(s *CThostFtdcSyncDeltaDepthMarketDataField) *C.CThostFtdcSyncDeltaDepthMarketDataField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaDepthMarketDataField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaDepthMarketDataField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -19714,6 +20869,9 @@ func NewCThostFtdcSyncDeltaIndexPriceField(p *C.CThostFtdcSyncDeltaIndexPriceFie
 }
 
 func CThostFtdcSyncDeltaIndexPriceFieldCValue(s *CThostFtdcSyncDeltaIndexPriceField) *C.CThostFtdcSyncDeltaIndexPriceField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaIndexPriceField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaIndexPriceField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -19755,6 +20913,9 @@ func NewCThostFtdcSyncDeltaEWarrantOffsetField(p *C.CThostFtdcSyncDeltaEWarrantO
 }
 
 func CThostFtdcSyncDeltaEWarrantOffsetFieldCValue(s *CThostFtdcSyncDeltaEWarrantOffsetField) *C.CThostFtdcSyncDeltaEWarrantOffsetField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaEWarrantOffsetField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaEWarrantOffsetField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -19803,6 +20964,9 @@ func NewCThostFtdcSPBMFutureParameterField(p *C.CThostFtdcSPBMFutureParameterFie
 }
 
 func CThostFtdcSPBMFutureParameterFieldCValue(s *CThostFtdcSPBMFutureParameterField) *C.CThostFtdcSPBMFutureParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMFutureParameterField)(C.calloc(1, C.sizeof_CThostFtdcSPBMFutureParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -19848,6 +21012,9 @@ func NewCThostFtdcSPBMOptionParameterField(p *C.CThostFtdcSPBMOptionParameterFie
 }
 
 func CThostFtdcSPBMOptionParameterFieldCValue(s *CThostFtdcSPBMOptionParameterField) *C.CThostFtdcSPBMOptionParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMOptionParameterField)(C.calloc(1, C.sizeof_CThostFtdcSPBMOptionParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -19883,6 +21050,9 @@ func NewCThostFtdcSPBMIntraParameterField(p *C.CThostFtdcSPBMIntraParameterField
 }
 
 func CThostFtdcSPBMIntraParameterFieldCValue(s *CThostFtdcSPBMIntraParameterField) *C.CThostFtdcSPBMIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcSPBMIntraParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -19916,6 +21086,9 @@ func NewCThostFtdcSPBMInterParameterField(p *C.CThostFtdcSPBMInterParameterField
 }
 
 func CThostFtdcSPBMInterParameterFieldCValue(s *CThostFtdcSPBMInterParameterField) *C.CThostFtdcSPBMInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcSPBMInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -19940,6 +21113,9 @@ func NewCThostFtdcSyncSPBMParameterEndField(p *C.CThostFtdcSyncSPBMParameterEndF
 }
 
 func CThostFtdcSyncSPBMParameterEndFieldCValue(s *CThostFtdcSyncSPBMParameterEndField) *C.CThostFtdcSyncSPBMParameterEndField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncSPBMParameterEndField)(C.calloc(1, C.sizeof_CThostFtdcSyncSPBMParameterEndField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	return ptr
@@ -19963,6 +21139,9 @@ func NewCThostFtdcQrySPBMFutureParameterField(p *C.CThostFtdcQrySPBMFutureParame
 }
 
 func CThostFtdcQrySPBMFutureParameterFieldCValue(s *CThostFtdcQrySPBMFutureParameterField) *C.CThostFtdcQrySPBMFutureParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMFutureParameterField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMFutureParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -19988,6 +21167,9 @@ func NewCThostFtdcQrySPBMOptionParameterField(p *C.CThostFtdcQrySPBMOptionParame
 }
 
 func CThostFtdcQrySPBMOptionParameterFieldCValue(s *CThostFtdcQrySPBMOptionParameterField) *C.CThostFtdcQrySPBMOptionParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMOptionParameterField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMOptionParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -20011,6 +21193,9 @@ func NewCThostFtdcQrySPBMIntraParameterField(p *C.CThostFtdcQrySPBMIntraParamete
 }
 
 func CThostFtdcQrySPBMIntraParameterFieldCValue(s *CThostFtdcQrySPBMIntraParameterField) *C.CThostFtdcQrySPBMIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMIntraParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ProdFamilyCode, &ptr.ProdFamilyCode[0], 81)
@@ -20035,6 +21220,9 @@ func NewCThostFtdcQrySPBMInterParameterField(p *C.CThostFtdcQrySPBMInterParamete
 }
 
 func CThostFtdcQrySPBMInterParameterFieldCValue(s *CThostFtdcQrySPBMInterParameterField) *C.CThostFtdcQrySPBMInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMInterParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.Leg1ProdFamilyCode, &ptr.Leg1ProdFamilyCode[0], 81)
@@ -20062,6 +21250,9 @@ func NewCThostFtdcSPBMPortfDefinitionField(p *C.CThostFtdcSPBMPortfDefinitionFie
 }
 
 func CThostFtdcSPBMPortfDefinitionFieldCValue(s *CThostFtdcSPBMPortfDefinitionField) *C.CThostFtdcSPBMPortfDefinitionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMPortfDefinitionField)(C.calloc(1, C.sizeof_CThostFtdcSPBMPortfDefinitionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	ptr.PortfolioDefID = C.int(s.PortfolioDefID)
@@ -20090,6 +21281,9 @@ func NewCThostFtdcSPBMInvestorPortfDefField(p *C.CThostFtdcSPBMInvestorPortfDefF
 }
 
 func CThostFtdcSPBMInvestorPortfDefFieldCValue(s *CThostFtdcSPBMInvestorPortfDefField) *C.CThostFtdcSPBMInvestorPortfDefField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMInvestorPortfDefField)(C.calloc(1, C.sizeof_CThostFtdcSPBMInvestorPortfDefField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20122,6 +21316,9 @@ func NewCThostFtdcInvestorPortfMarginRatioField(p *C.CThostFtdcInvestorPortfMarg
 }
 
 func CThostFtdcInvestorPortfMarginRatioFieldCValue(s *CThostFtdcInvestorPortfMarginRatioField) *C.CThostFtdcInvestorPortfMarginRatioField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorPortfMarginRatioField)(C.calloc(1, C.sizeof_CThostFtdcInvestorPortfMarginRatioField))
 	ptr.InvestorRange = C.char(s.InvestorRange)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20150,6 +21347,9 @@ func NewCThostFtdcQrySPBMPortfDefinitionField(p *C.CThostFtdcQrySPBMPortfDefinit
 }
 
 func CThostFtdcQrySPBMPortfDefinitionFieldCValue(s *CThostFtdcQrySPBMPortfDefinitionField) *C.CThostFtdcQrySPBMPortfDefinitionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMPortfDefinitionField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMPortfDefinitionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	ptr.PortfolioDefID = C.int(s.PortfolioDefID)
@@ -20175,6 +21375,9 @@ func NewCThostFtdcQrySPBMInvestorPortfDefField(p *C.CThostFtdcQrySPBMInvestorPor
 }
 
 func CThostFtdcQrySPBMInvestorPortfDefFieldCValue(s *CThostFtdcQrySPBMInvestorPortfDefField) *C.CThostFtdcQrySPBMInvestorPortfDefField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMInvestorPortfDefField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMInvestorPortfDefField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20202,6 +21405,9 @@ func NewCThostFtdcQryInvestorPortfMarginRatioField(p *C.CThostFtdcQryInvestorPor
 }
 
 func CThostFtdcQryInvestorPortfMarginRatioFieldCValue(s *CThostFtdcQryInvestorPortfMarginRatioField) *C.CThostFtdcQryInvestorPortfMarginRatioField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorPortfMarginRatioField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorPortfMarginRatioField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -20264,6 +21470,9 @@ func NewCThostFtdcInvestorProdSPBMDetailField(p *C.CThostFtdcInvestorProdSPBMDet
 }
 
 func CThostFtdcInvestorProdSPBMDetailFieldCValue(s *CThostFtdcInvestorProdSPBMDetailField) *C.CThostFtdcInvestorProdSPBMDetailField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorProdSPBMDetailField)(C.calloc(1, C.sizeof_CThostFtdcInvestorProdSPBMDetailField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20309,6 +21518,9 @@ func NewCThostFtdcQryInvestorProdSPBMDetailField(p *C.CThostFtdcQryInvestorProdS
 }
 
 func CThostFtdcQryInvestorProdSPBMDetailFieldCValue(s *CThostFtdcQryInvestorProdSPBMDetailField) *C.CThostFtdcQryInvestorProdSPBMDetailField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorProdSPBMDetailField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorProdSPBMDetailField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20341,6 +21553,9 @@ func NewCThostFtdcPortfTradeParamSettingField(p *C.CThostFtdcPortfTradeParamSett
 }
 
 func CThostFtdcPortfTradeParamSettingFieldCValue(s *CThostFtdcPortfTradeParamSettingField) *C.CThostFtdcPortfTradeParamSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcPortfTradeParamSettingField)(C.calloc(1, C.sizeof_CThostFtdcPortfTradeParamSettingField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20369,6 +21584,9 @@ func NewCThostFtdcInvestorTradingRightField(p *C.CThostFtdcInvestorTradingRightF
 }
 
 func CThostFtdcInvestorTradingRightFieldCValue(s *CThostFtdcInvestorTradingRightField) *C.CThostFtdcInvestorTradingRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorTradingRightField)(C.calloc(1, C.sizeof_CThostFtdcInvestorTradingRightField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -20396,6 +21614,9 @@ func NewCThostFtdcMortgageParamField(p *C.CThostFtdcMortgageParamField) *CThostF
 }
 
 func CThostFtdcMortgageParamFieldCValue(s *CThostFtdcMortgageParamField) *C.CThostFtdcMortgageParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcMortgageParamField)(C.calloc(1, C.sizeof_CThostFtdcMortgageParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -20424,6 +21645,9 @@ func NewCThostFtdcWithDrawParamField(p *C.CThostFtdcWithDrawParamField) *CThostF
 }
 
 func CThostFtdcWithDrawParamFieldCValue(s *CThostFtdcWithDrawParamField) *C.CThostFtdcWithDrawParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcWithDrawParamField)(C.calloc(1, C.sizeof_CThostFtdcWithDrawParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -20450,6 +21674,9 @@ func NewCThostFtdcThostUserFunctionField(p *C.CThostFtdcThostUserFunctionField) 
 }
 
 func CThostFtdcThostUserFunctionFieldCValue(s *CThostFtdcThostUserFunctionField) *C.CThostFtdcThostUserFunctionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcThostUserFunctionField)(C.calloc(1, C.sizeof_CThostFtdcThostUserFunctionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -20473,6 +21700,9 @@ func NewCThostFtdcQryThostUserFunctionField(p *C.CThostFtdcQryThostUserFunctionF
 }
 
 func CThostFtdcQryThostUserFunctionFieldCValue(s *CThostFtdcQryThostUserFunctionField) *C.CThostFtdcQryThostUserFunctionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryThostUserFunctionField)(C.calloc(1, C.sizeof_CThostFtdcQryThostUserFunctionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -20503,6 +21733,9 @@ func NewCThostFtdcSPBMAddOnInterParameterField(p *C.CThostFtdcSPBMAddOnInterPara
 }
 
 func CThostFtdcSPBMAddOnInterParameterFieldCValue(s *CThostFtdcSPBMAddOnInterParameterField) *C.CThostFtdcSPBMAddOnInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPBMAddOnInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcSPBMAddOnInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -20531,6 +21764,9 @@ func NewCThostFtdcQrySPBMAddOnInterParameterField(p *C.CThostFtdcQrySPBMAddOnInt
 }
 
 func CThostFtdcQrySPBMAddOnInterParameterFieldCValue(s *CThostFtdcQrySPBMAddOnInterParameterField) *C.CThostFtdcQrySPBMAddOnInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPBMAddOnInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcQrySPBMAddOnInterParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.Leg1ProdFamilyCode, &ptr.Leg1ProdFamilyCode[0], 81)
@@ -20556,6 +21792,9 @@ func NewCThostFtdcQryInvestorCommoditySPMMMarginField(p *C.CThostFtdcQryInvestor
 }
 
 func CThostFtdcQryInvestorCommoditySPMMMarginFieldCValue(s *CThostFtdcQryInvestorCommoditySPMMMarginField) *C.CThostFtdcQryInvestorCommoditySPMMMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorCommoditySPMMMarginField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorCommoditySPMMMarginField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -20581,6 +21820,9 @@ func NewCThostFtdcQryInvestorCommodityGroupSPMMMarginField(p *C.CThostFtdcQryInv
 }
 
 func CThostFtdcQryInvestorCommodityGroupSPMMMarginFieldCValue(s *CThostFtdcQryInvestorCommodityGroupSPMMMarginField) *C.CThostFtdcQryInvestorCommodityGroupSPMMMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorCommodityGroupSPMMMarginField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorCommodityGroupSPMMMarginField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -20602,6 +21844,9 @@ func NewCThostFtdcQrySPMMInstParamField(p *C.CThostFtdcQrySPMMInstParamField) *C
 }
 
 func CThostFtdcQrySPMMInstParamFieldCValue(s *CThostFtdcQrySPMMInstParamField) *C.CThostFtdcQrySPMMInstParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPMMInstParamField)(C.calloc(1, C.sizeof_CThostFtdcQrySPMMInstParamField))
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
 	return ptr
@@ -20621,6 +21866,9 @@ func NewCThostFtdcQrySPMMProductParamField(p *C.CThostFtdcQrySPMMProductParamFie
 }
 
 func CThostFtdcQrySPMMProductParamFieldCValue(s *CThostFtdcQrySPMMProductParamField) *C.CThostFtdcQrySPMMProductParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQrySPMMProductParamField)(C.calloc(1, C.sizeof_CThostFtdcQrySPMMProductParamField))
 	go2cStr(s.ProductID, &ptr.ProductID[0], 41)
 	return ptr
@@ -20684,6 +21932,9 @@ func NewCThostFtdcInvestorCommoditySPMMMarginField(p *C.CThostFtdcInvestorCommod
 }
 
 func CThostFtdcInvestorCommoditySPMMMarginFieldCValue(s *CThostFtdcInvestorCommoditySPMMMarginField) *C.CThostFtdcInvestorCommoditySPMMMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorCommoditySPMMMarginField)(C.calloc(1, C.sizeof_CThostFtdcInvestorCommoditySPMMMarginField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20765,6 +22016,9 @@ func NewCThostFtdcInvestorCommodityGroupSPMMMarginField(p *C.CThostFtdcInvestorC
 }
 
 func CThostFtdcInvestorCommodityGroupSPMMMarginFieldCValue(s *CThostFtdcInvestorCommodityGroupSPMMMarginField) *C.CThostFtdcInvestorCommodityGroupSPMMMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorCommodityGroupSPMMMarginField)(C.calloc(1, C.sizeof_CThostFtdcInvestorCommodityGroupSPMMMarginField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20812,6 +22066,9 @@ func NewCThostFtdcSPMMInstParamField(p *C.CThostFtdcSPMMInstParamField) *CThostF
 }
 
 func CThostFtdcSPMMInstParamFieldCValue(s *CThostFtdcSPMMInstParamField) *C.CThostFtdcSPMMInstParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPMMInstParamField)(C.calloc(1, C.sizeof_CThostFtdcSPMMInstParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -20841,6 +22098,9 @@ func NewCThostFtdcSPMMProductParamField(p *C.CThostFtdcSPMMProductParamField) *C
 }
 
 func CThostFtdcSPMMProductParamFieldCValue(s *CThostFtdcSPMMProductParamField) *C.CThostFtdcSPMMProductParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSPMMProductParamField)(C.calloc(1, C.sizeof_CThostFtdcSPMMProductParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ProductID, &ptr.ProductID[0], 41)
@@ -20863,6 +22123,9 @@ func NewCThostFtdcQryTraderAssignField(p *C.CThostFtdcQryTraderAssignField) *CTh
 }
 
 func CThostFtdcQryTraderAssignFieldCValue(s *CThostFtdcQryTraderAssignField) *C.CThostFtdcQryTraderAssignField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTraderAssignField)(C.calloc(1, C.sizeof_CThostFtdcQryTraderAssignField))
 	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
 	return ptr
@@ -20890,6 +22153,9 @@ func NewCThostFtdcTraderAssignField(p *C.CThostFtdcTraderAssignField) *CThostFtd
 }
 
 func CThostFtdcTraderAssignFieldCValue(s *CThostFtdcTraderAssignField) *C.CThostFtdcTraderAssignField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTraderAssignField)(C.calloc(1, C.sizeof_CThostFtdcTraderAssignField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -20925,6 +22191,9 @@ func NewCThostFtdcInvestorInfoCntSettingField(p *C.CThostFtdcInvestorInfoCntSett
 }
 
 func CThostFtdcInvestorInfoCntSettingFieldCValue(s *CThostFtdcInvestorInfoCntSettingField) *C.CThostFtdcInvestorInfoCntSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorInfoCntSettingField)(C.calloc(1, C.sizeof_CThostFtdcInvestorInfoCntSettingField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -20958,6 +22227,9 @@ func NewCThostFtdcRCAMSCombProductInfoField(p *C.CThostFtdcRCAMSCombProductInfoF
 }
 
 func CThostFtdcRCAMSCombProductInfoFieldCValue(s *CThostFtdcRCAMSCombProductInfoField) *C.CThostFtdcRCAMSCombProductInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRCAMSCombProductInfoField)(C.calloc(1, C.sizeof_CThostFtdcRCAMSCombProductInfoField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -20987,6 +22259,9 @@ func NewCThostFtdcRCAMSInstrParameterField(p *C.CThostFtdcRCAMSInstrParameterFie
 }
 
 func CThostFtdcRCAMSInstrParameterFieldCValue(s *CThostFtdcRCAMSInstrParameterField) *C.CThostFtdcRCAMSInstrParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRCAMSInstrParameterField)(C.calloc(1, C.sizeof_CThostFtdcRCAMSInstrParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21015,6 +22290,9 @@ func NewCThostFtdcRCAMSIntraParameterField(p *C.CThostFtdcRCAMSIntraParameterFie
 }
 
 func CThostFtdcRCAMSIntraParameterFieldCValue(s *CThostFtdcRCAMSIntraParameterField) *C.CThostFtdcRCAMSIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRCAMSIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcRCAMSIntraParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21049,6 +22327,9 @@ func NewCThostFtdcRCAMSInterParameterField(p *C.CThostFtdcRCAMSInterParameterFie
 }
 
 func CThostFtdcRCAMSInterParameterFieldCValue(s *CThostFtdcRCAMSInterParameterField) *C.CThostFtdcRCAMSInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRCAMSInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcRCAMSInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21082,6 +22363,9 @@ func NewCThostFtdcRCAMSShortOptAdjustParamField(p *C.CThostFtdcRCAMSShortOptAdju
 }
 
 func CThostFtdcRCAMSShortOptAdjustParamFieldCValue(s *CThostFtdcRCAMSShortOptAdjustParamField) *C.CThostFtdcRCAMSShortOptAdjustParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRCAMSShortOptAdjustParamField)(C.calloc(1, C.sizeof_CThostFtdcRCAMSShortOptAdjustParamField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21127,6 +22411,9 @@ func NewCThostFtdcRCAMSInvestorCombPositionField(p *C.CThostFtdcRCAMSInvestorCom
 }
 
 func CThostFtdcRCAMSInvestorCombPositionFieldCValue(s *CThostFtdcRCAMSInvestorCombPositionField) *C.CThostFtdcRCAMSInvestorCombPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRCAMSInvestorCombPositionField)(C.calloc(1, C.sizeof_CThostFtdcRCAMSInvestorCombPositionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -21209,6 +22496,9 @@ func NewCThostFtdcInvestorProdRCAMSMarginField(p *C.CThostFtdcInvestorProdRCAMSM
 }
 
 func CThostFtdcInvestorProdRCAMSMarginFieldCValue(s *CThostFtdcInvestorProdRCAMSMarginField) *C.CThostFtdcInvestorProdRCAMSMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorProdRCAMSMarginField)(C.calloc(1, C.sizeof_CThostFtdcInvestorProdRCAMSMarginField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -21258,6 +22548,9 @@ func NewCThostFtdcQryRCAMSCombProductInfoField(p *C.CThostFtdcQryRCAMSCombProduc
 }
 
 func CThostFtdcQryRCAMSCombProductInfoFieldCValue(s *CThostFtdcQryRCAMSCombProductInfoField) *C.CThostFtdcQryRCAMSCombProductInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRCAMSCombProductInfoField)(C.calloc(1, C.sizeof_CThostFtdcQryRCAMSCombProductInfoField))
 	go2cStr(s.ProductID, &ptr.ProductID[0], 41)
 	go2cStr(s.CombProductID, &ptr.CombProductID[0], 41)
@@ -21279,6 +22572,9 @@ func NewCThostFtdcQryRCAMSInstrParameterField(p *C.CThostFtdcQryRCAMSInstrParame
 }
 
 func CThostFtdcQryRCAMSInstrParameterFieldCValue(s *CThostFtdcQryRCAMSInstrParameterField) *C.CThostFtdcQryRCAMSInstrParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRCAMSInstrParameterField)(C.calloc(1, C.sizeof_CThostFtdcQryRCAMSInstrParameterField))
 	go2cStr(s.ProductID, &ptr.ProductID[0], 41)
 	return ptr
@@ -21298,6 +22594,9 @@ func NewCThostFtdcQryRCAMSIntraParameterField(p *C.CThostFtdcQryRCAMSIntraParame
 }
 
 func CThostFtdcQryRCAMSIntraParameterFieldCValue(s *CThostFtdcQryRCAMSIntraParameterField) *C.CThostFtdcQryRCAMSIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRCAMSIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcQryRCAMSIntraParameterField))
 	go2cStr(s.CombProductID, &ptr.CombProductID[0], 41)
 	return ptr
@@ -21321,6 +22620,9 @@ func NewCThostFtdcQryRCAMSInterParameterField(p *C.CThostFtdcQryRCAMSInterParame
 }
 
 func CThostFtdcQryRCAMSInterParameterFieldCValue(s *CThostFtdcQryRCAMSInterParameterField) *C.CThostFtdcQryRCAMSInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRCAMSInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcQryRCAMSInterParameterField))
 	go2cStr(s.ProductGroupID, &ptr.ProductGroupID[0], 41)
 	go2cStr(s.CombProduct1, &ptr.CombProduct1[0], 41)
@@ -21342,6 +22644,9 @@ func NewCThostFtdcQryRCAMSShortOptAdjustParamField(p *C.CThostFtdcQryRCAMSShortO
 }
 
 func CThostFtdcQryRCAMSShortOptAdjustParamFieldCValue(s *CThostFtdcQryRCAMSShortOptAdjustParamField) *C.CThostFtdcQryRCAMSShortOptAdjustParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRCAMSShortOptAdjustParamField)(C.calloc(1, C.sizeof_CThostFtdcQryRCAMSShortOptAdjustParamField))
 	go2cStr(s.CombProductID, &ptr.CombProductID[0], 41)
 	return ptr
@@ -21367,6 +22672,9 @@ func NewCThostFtdcQryRCAMSInvestorCombPositionField(p *C.CThostFtdcQryRCAMSInves
 }
 
 func CThostFtdcQryRCAMSInvestorCombPositionFieldCValue(s *CThostFtdcQryRCAMSInvestorCombPositionField) *C.CThostFtdcQryRCAMSInvestorCombPositionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRCAMSInvestorCombPositionField)(C.calloc(1, C.sizeof_CThostFtdcQryRCAMSInvestorCombPositionField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -21395,6 +22703,9 @@ func NewCThostFtdcQryInvestorProdRCAMSMarginField(p *C.CThostFtdcQryInvestorProd
 }
 
 func CThostFtdcQryInvestorProdRCAMSMarginFieldCValue(s *CThostFtdcQryInvestorProdRCAMSMarginField) *C.CThostFtdcQryInvestorProdRCAMSMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorProdRCAMSMarginField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorProdRCAMSMarginField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -21439,6 +22750,9 @@ func NewCThostFtdcRULEInstrParameterField(p *C.CThostFtdcRULEInstrParameterField
 }
 
 func CThostFtdcRULEInstrParameterFieldCValue(s *CThostFtdcRULEInstrParameterField) *C.CThostFtdcRULEInstrParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRULEInstrParameterField)(C.calloc(1, C.sizeof_CThostFtdcRULEInstrParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21481,6 +22795,9 @@ func NewCThostFtdcRULEIntraParameterField(p *C.CThostFtdcRULEIntraParameterField
 }
 
 func CThostFtdcRULEIntraParameterFieldCValue(s *CThostFtdcRULEIntraParameterField) *C.CThostFtdcRULEIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRULEIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcRULEIntraParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21524,6 +22841,9 @@ func NewCThostFtdcRULEInterParameterField(p *C.CThostFtdcRULEInterParameterField
 }
 
 func CThostFtdcRULEInterParameterFieldCValue(s *CThostFtdcRULEInterParameterField) *C.CThostFtdcRULEInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRULEInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcRULEInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21554,6 +22874,9 @@ func NewCThostFtdcQryRULEInstrParameterField(p *C.CThostFtdcQryRULEInstrParamete
 }
 
 func CThostFtdcQryRULEInstrParameterFieldCValue(s *CThostFtdcQryRULEInstrParameterField) *C.CThostFtdcQryRULEInstrParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRULEInstrParameterField)(C.calloc(1, C.sizeof_CThostFtdcQryRULEInstrParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -21576,6 +22899,9 @@ func NewCThostFtdcQryRULEIntraParameterField(p *C.CThostFtdcQryRULEIntraParamete
 }
 
 func CThostFtdcQryRULEIntraParameterFieldCValue(s *CThostFtdcQryRULEIntraParameterField) *C.CThostFtdcQryRULEIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRULEIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcQryRULEIntraParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ProdFamilyCode, &ptr.ProdFamilyCode[0], 81)
@@ -21602,6 +22928,9 @@ func NewCThostFtdcQryRULEInterParameterField(p *C.CThostFtdcQryRULEInterParamete
 }
 
 func CThostFtdcQryRULEInterParameterFieldCValue(s *CThostFtdcQryRULEInterParameterField) *C.CThostFtdcQryRULEInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryRULEInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcQryRULEInterParameterField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.Leg1ProdFamilyCode, &ptr.Leg1ProdFamilyCode[0], 81)
@@ -21676,6 +23005,9 @@ func NewCThostFtdcInvestorProdRULEMarginField(p *C.CThostFtdcInvestorProdRULEMar
 }
 
 func CThostFtdcInvestorProdRULEMarginFieldCValue(s *CThostFtdcInvestorProdRULEMarginField) *C.CThostFtdcInvestorProdRULEMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorProdRULEMarginField)(C.calloc(1, C.sizeof_CThostFtdcInvestorProdRULEMarginField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -21729,6 +23061,9 @@ func NewCThostFtdcQryInvestorProdRULEMarginField(p *C.CThostFtdcQryInvestorProdR
 }
 
 func CThostFtdcQryInvestorProdRULEMarginFieldCValue(s *CThostFtdcQryInvestorProdRULEMarginField) *C.CThostFtdcQryInvestorProdRULEMarginField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorProdRULEMarginField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorProdRULEMarginField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -21762,6 +23097,9 @@ func NewCThostFtdcSyncDeltaSPBMPortfDefinitionField(p *C.CThostFtdcSyncDeltaSPBM
 }
 
 func CThostFtdcSyncDeltaSPBMPortfDefinitionFieldCValue(s *CThostFtdcSyncDeltaSPBMPortfDefinitionField) *C.CThostFtdcSyncDeltaSPBMPortfDefinitionField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMPortfDefinitionField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMPortfDefinitionField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	ptr.PortfolioDefID = C.int(s.PortfolioDefID)
@@ -21796,6 +23134,9 @@ func NewCThostFtdcSyncDeltaSPBMInvstPortfDefField(p *C.CThostFtdcSyncDeltaSPBMIn
 }
 
 func CThostFtdcSyncDeltaSPBMInvstPortfDefFieldCValue(s *CThostFtdcSyncDeltaSPBMInvstPortfDefField) *C.CThostFtdcSyncDeltaSPBMInvstPortfDefField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMInvstPortfDefField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMInvstPortfDefField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -21844,6 +23185,9 @@ func NewCThostFtdcSyncDeltaSPBMFutureParameterField(p *C.CThostFtdcSyncDeltaSPBM
 }
 
 func CThostFtdcSyncDeltaSPBMFutureParameterFieldCValue(s *CThostFtdcSyncDeltaSPBMFutureParameterField) *C.CThostFtdcSyncDeltaSPBMFutureParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMFutureParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMFutureParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21895,6 +23239,9 @@ func NewCThostFtdcSyncDeltaSPBMOptionParameterField(p *C.CThostFtdcSyncDeltaSPBM
 }
 
 func CThostFtdcSyncDeltaSPBMOptionParameterFieldCValue(s *CThostFtdcSyncDeltaSPBMOptionParameterField) *C.CThostFtdcSyncDeltaSPBMOptionParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMOptionParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMOptionParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21936,6 +23283,9 @@ func NewCThostFtdcSyncDeltaSPBMIntraParameterField(p *C.CThostFtdcSyncDeltaSPBMI
 }
 
 func CThostFtdcSyncDeltaSPBMIntraParameterFieldCValue(s *CThostFtdcSyncDeltaSPBMIntraParameterField) *C.CThostFtdcSyncDeltaSPBMIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMIntraParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -21975,6 +23325,9 @@ func NewCThostFtdcSyncDeltaSPBMInterParameterField(p *C.CThostFtdcSyncDeltaSPBMI
 }
 
 func CThostFtdcSyncDeltaSPBMInterParameterFieldCValue(s *CThostFtdcSyncDeltaSPBMInterParameterField) *C.CThostFtdcSyncDeltaSPBMInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22015,6 +23368,9 @@ func NewCThostFtdcSyncDeltaSPBMAddOnInterParamField(p *C.CThostFtdcSyncDeltaSPBM
 }
 
 func CThostFtdcSyncDeltaSPBMAddOnInterParamFieldCValue(s *CThostFtdcSyncDeltaSPBMAddOnInterParamField) *C.CThostFtdcSyncDeltaSPBMAddOnInterParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPBMAddOnInterParamField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPBMAddOnInterParamField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22053,6 +23409,9 @@ func NewCThostFtdcSyncDeltaSPMMInstParamField(p *C.CThostFtdcSyncDeltaSPMMInstPa
 }
 
 func CThostFtdcSyncDeltaSPMMInstParamFieldCValue(s *CThostFtdcSyncDeltaSPMMInstParamField) *C.CThostFtdcSyncDeltaSPMMInstParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPMMInstParamField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPMMInstParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -22088,6 +23447,9 @@ func NewCThostFtdcSyncDeltaSPMMProductParamField(p *C.CThostFtdcSyncDeltaSPMMPro
 }
 
 func CThostFtdcSyncDeltaSPMMProductParamFieldCValue(s *CThostFtdcSyncDeltaSPMMProductParamField) *C.CThostFtdcSyncDeltaSPMMProductParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPMMProductParamField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPMMProductParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.ProductID, &ptr.ProductID[0], 41)
@@ -22122,6 +23484,9 @@ func NewCThostFtdcSyncDeltaInvestorSPMMModelField(p *C.CThostFtdcSyncDeltaInvest
 }
 
 func CThostFtdcSyncDeltaInvestorSPMMModelFieldCValue(s *CThostFtdcSyncDeltaInvestorSPMMModelField) *C.CThostFtdcSyncDeltaInvestorSPMMModelField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaInvestorSPMMModelField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaInvestorSPMMModelField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -22162,6 +23527,9 @@ func NewCThostFtdcSyncDeltaSPMMModelParamField(p *C.CThostFtdcSyncDeltaSPMMModel
 }
 
 func CThostFtdcSyncDeltaSPMMModelParamFieldCValue(s *CThostFtdcSyncDeltaSPMMModelParamField) *C.CThostFtdcSyncDeltaSPMMModelParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaSPMMModelParamField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaSPMMModelParamField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.SPMMModelID, &ptr.SPMMModelID[0], 33)
@@ -22201,6 +23569,9 @@ func NewCThostFtdcSyncDeltaRCAMSCombProdInfoField(p *C.CThostFtdcSyncDeltaRCAMSC
 }
 
 func CThostFtdcSyncDeltaRCAMSCombProdInfoFieldCValue(s *CThostFtdcSyncDeltaRCAMSCombProdInfoField) *C.CThostFtdcSyncDeltaRCAMSCombProdInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSCombProdInfoField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSCombProdInfoField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22236,6 +23607,9 @@ func NewCThostFtdcSyncDeltaRCAMSInstrParameterField(p *C.CThostFtdcSyncDeltaRCAM
 }
 
 func CThostFtdcSyncDeltaRCAMSInstrParameterFieldCValue(s *CThostFtdcSyncDeltaRCAMSInstrParameterField) *C.CThostFtdcSyncDeltaRCAMSInstrParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSInstrParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSInstrParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22270,6 +23644,9 @@ func NewCThostFtdcSyncDeltaRCAMSIntraParameterField(p *C.CThostFtdcSyncDeltaRCAM
 }
 
 func CThostFtdcSyncDeltaRCAMSIntraParameterFieldCValue(s *CThostFtdcSyncDeltaRCAMSIntraParameterField) *C.CThostFtdcSyncDeltaRCAMSIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSIntraParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22310,6 +23687,9 @@ func NewCThostFtdcSyncDeltaRCAMSInterParameterField(p *C.CThostFtdcSyncDeltaRCAM
 }
 
 func CThostFtdcSyncDeltaRCAMSInterParameterFieldCValue(s *CThostFtdcSyncDeltaRCAMSInterParameterField) *C.CThostFtdcSyncDeltaRCAMSInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22349,6 +23729,9 @@ func NewCThostFtdcSyncDeltaRCAMSSOptAdjParamField(p *C.CThostFtdcSyncDeltaRCAMSS
 }
 
 func CThostFtdcSyncDeltaRCAMSSOptAdjParamFieldCValue(s *CThostFtdcSyncDeltaRCAMSSOptAdjParamField) *C.CThostFtdcSyncDeltaRCAMSSOptAdjParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSSOptAdjParamField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSSOptAdjParamField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22400,6 +23783,9 @@ func NewCThostFtdcSyncDeltaRCAMSCombRuleDtlField(p *C.CThostFtdcSyncDeltaRCAMSCo
 }
 
 func CThostFtdcSyncDeltaRCAMSCombRuleDtlFieldCValue(s *CThostFtdcSyncDeltaRCAMSCombRuleDtlField) *C.CThostFtdcSyncDeltaRCAMSCombRuleDtlField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSCombRuleDtlField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSCombRuleDtlField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22458,6 +23844,9 @@ func NewCThostFtdcSyncDeltaRCAMSInvstCombPosField(p *C.CThostFtdcSyncDeltaRCAMSI
 }
 
 func CThostFtdcSyncDeltaRCAMSInvstCombPosFieldCValue(s *CThostFtdcSyncDeltaRCAMSInvstCombPosField) *C.CThostFtdcSyncDeltaRCAMSInvstCombPosField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRCAMSInvstCombPosField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRCAMSInvstCombPosField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -22516,6 +23905,9 @@ func NewCThostFtdcSyncDeltaRULEInstrParameterField(p *C.CThostFtdcSyncDeltaRULEI
 }
 
 func CThostFtdcSyncDeltaRULEInstrParameterFieldCValue(s *CThostFtdcSyncDeltaRULEInstrParameterField) *C.CThostFtdcSyncDeltaRULEInstrParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRULEInstrParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRULEInstrParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22564,6 +23956,9 @@ func NewCThostFtdcSyncDeltaRULEIntraParameterField(p *C.CThostFtdcSyncDeltaRULEI
 }
 
 func CThostFtdcSyncDeltaRULEIntraParameterFieldCValue(s *CThostFtdcSyncDeltaRULEIntraParameterField) *C.CThostFtdcSyncDeltaRULEIntraParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRULEIntraParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRULEIntraParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22613,6 +24008,9 @@ func NewCThostFtdcSyncDeltaRULEInterParameterField(p *C.CThostFtdcSyncDeltaRULEI
 }
 
 func CThostFtdcSyncDeltaRULEInterParameterFieldCValue(s *CThostFtdcSyncDeltaRULEInterParameterField) *C.CThostFtdcSyncDeltaRULEInterParameterField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSyncDeltaRULEInterParameterField)(C.calloc(1, C.sizeof_CThostFtdcSyncDeltaRULEInterParameterField))
 	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
@@ -22667,6 +24065,9 @@ func NewCThostFtdcIpAddrParamField(p *C.CThostFtdcIpAddrParamField) *CThostFtdcI
 }
 
 func CThostFtdcIpAddrParamFieldCValue(s *CThostFtdcIpAddrParamField) *C.CThostFtdcIpAddrParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcIpAddrParamField)(C.calloc(1, C.sizeof_CThostFtdcIpAddrParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Address, &ptr.Address[0], 129)
@@ -22698,6 +24099,9 @@ func NewCThostFtdcQryIpAddrParamField(p *C.CThostFtdcQryIpAddrParamField) *CThos
 }
 
 func CThostFtdcQryIpAddrParamFieldCValue(s *CThostFtdcQryIpAddrParamField) *C.CThostFtdcQryIpAddrParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryIpAddrParamField)(C.calloc(1, C.sizeof_CThostFtdcQryIpAddrParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -22743,6 +24147,9 @@ func NewCThostFtdcTGIpAddrParamField(p *C.CThostFtdcTGIpAddrParamField) *CThostF
 }
 
 func CThostFtdcTGIpAddrParamFieldCValue(s *CThostFtdcTGIpAddrParamField) *C.CThostFtdcTGIpAddrParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTGIpAddrParamField)(C.calloc(1, C.sizeof_CThostFtdcTGIpAddrParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -22779,6 +24186,9 @@ func NewCThostFtdcQryTGIpAddrParamField(p *C.CThostFtdcQryTGIpAddrParamField) *C
 }
 
 func CThostFtdcQryTGIpAddrParamFieldCValue(s *CThostFtdcQryTGIpAddrParamField) *C.CThostFtdcQryTGIpAddrParamField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryTGIpAddrParamField)(C.calloc(1, C.sizeof_CThostFtdcQryTGIpAddrParamField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -22802,6 +24212,9 @@ func NewCThostFtdcTGSessionQryStatusField(p *C.CThostFtdcTGSessionQryStatusField
 }
 
 func CThostFtdcTGSessionQryStatusFieldCValue(s *CThostFtdcTGSessionQryStatusField) *C.CThostFtdcTGSessionQryStatusField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTGSessionQryStatusField)(C.calloc(1, C.sizeof_CThostFtdcTGSessionQryStatusField))
 	ptr.LastQryFreq = C.int(s.LastQryFreq)
 	ptr.QryStatus = C.char(s.QryStatus)
@@ -22830,6 +24243,9 @@ func NewCThostFtdcLocalAddrConfigField(p *C.CThostFtdcLocalAddrConfigField) *CTh
 }
 
 func CThostFtdcLocalAddrConfigFieldCValue(s *CThostFtdcLocalAddrConfigField) *C.CThostFtdcLocalAddrConfigField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcLocalAddrConfigField)(C.calloc(1, C.sizeof_CThostFtdcLocalAddrConfigField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.PeerAddr, &ptr.PeerAddr[0], 129)
@@ -22853,6 +24269,9 @@ func NewCThostFtdcQryLocalAddrConfigField(p *C.CThostFtdcQryLocalAddrConfigField
 }
 
 func CThostFtdcQryLocalAddrConfigFieldCValue(s *CThostFtdcQryLocalAddrConfigField) *C.CThostFtdcQryLocalAddrConfigField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryLocalAddrConfigField)(C.calloc(1, C.sizeof_CThostFtdcQryLocalAddrConfigField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -22948,6 +24367,9 @@ func NewCThostFtdcReqQueryBankAccountBySecField(p *C.CThostFtdcReqQueryBankAccou
 }
 
 func CThostFtdcReqQueryBankAccountBySecFieldCValue(s *CThostFtdcReqQueryBankAccountBySecField) *C.CThostFtdcReqQueryBankAccountBySecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqQueryBankAccountBySecField)(C.calloc(1, C.sizeof_CThostFtdcReqQueryBankAccountBySecField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -23085,6 +24507,9 @@ func NewCThostFtdcRspQueryBankAccountBySecField(p *C.CThostFtdcRspQueryBankAccou
 }
 
 func CThostFtdcRspQueryBankAccountBySecFieldCValue(s *CThostFtdcRspQueryBankAccountBySecField) *C.CThostFtdcRspQueryBankAccountBySecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspQueryBankAccountBySecField)(C.calloc(1, C.sizeof_CThostFtdcRspQueryBankAccountBySecField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -23234,6 +24659,9 @@ func NewCThostFtdcReqTransferBySecField(p *C.CThostFtdcReqTransferBySecField) *C
 }
 
 func CThostFtdcReqTransferBySecFieldCValue(s *CThostFtdcReqTransferBySecField) *C.CThostFtdcReqTransferBySecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcReqTransferBySecField)(C.calloc(1, C.sizeof_CThostFtdcReqTransferBySecField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -23392,6 +24820,9 @@ func NewCThostFtdcRspTransferBySecField(p *C.CThostFtdcRspTransferBySecField) *C
 }
 
 func CThostFtdcRspTransferBySecFieldCValue(s *CThostFtdcRspTransferBySecField) *C.CThostFtdcRspTransferBySecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRspTransferBySecField)(C.calloc(1, C.sizeof_CThostFtdcRspTransferBySecField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -23542,6 +24973,9 @@ func NewCThostFtdcNotifyQueryFutureAccountBySecField(p *C.CThostFtdcNotifyQueryF
 }
 
 func CThostFtdcNotifyQueryFutureAccountBySecFieldCValue(s *CThostFtdcNotifyQueryFutureAccountBySecField) *C.CThostFtdcNotifyQueryFutureAccountBySecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcNotifyQueryFutureAccountBySecField)(C.calloc(1, C.sizeof_CThostFtdcNotifyQueryFutureAccountBySecField))
 	go2cStr(s.TradeCode, &ptr.TradeCode[0], 7)
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
@@ -23603,6 +25037,9 @@ func NewCThostFtdcExitEmergencyField(p *C.CThostFtdcExitEmergencyField) *CThostF
 }
 
 func CThostFtdcExitEmergencyFieldCValue(s *CThostFtdcExitEmergencyField) *C.CThostFtdcExitEmergencyField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcExitEmergencyField)(C.calloc(1, C.sizeof_CThostFtdcExitEmergencyField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -23626,6 +25063,9 @@ func NewCThostFtdcInvestorPortfMarginModelField(p *C.CThostFtdcInvestorPortfMarg
 }
 
 func CThostFtdcInvestorPortfMarginModelFieldCValue(s *CThostFtdcInvestorPortfMarginModelField) *C.CThostFtdcInvestorPortfMarginModelField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorPortfMarginModelField)(C.calloc(1, C.sizeof_CThostFtdcInvestorPortfMarginModelField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -23655,6 +25095,9 @@ func NewCThostFtdcInvestorPortfSettingField(p *C.CThostFtdcInvestorPortfSettingF
 }
 
 func CThostFtdcInvestorPortfSettingFieldCValue(s *CThostFtdcInvestorPortfSettingField) *C.CThostFtdcInvestorPortfSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorPortfSettingField)(C.calloc(1, C.sizeof_CThostFtdcInvestorPortfSettingField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -23682,6 +25125,9 @@ func NewCThostFtdcQryInvestorPortfSettingField(p *C.CThostFtdcQryInvestorPortfSe
 }
 
 func CThostFtdcQryInvestorPortfSettingFieldCValue(s *CThostFtdcQryInvestorPortfSettingField) *C.CThostFtdcQryInvestorPortfSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorPortfSettingField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorPortfSettingField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -23711,6 +25157,9 @@ func NewCThostFtdcUserPasswordUpdateFromSecField(p *C.CThostFtdcUserPasswordUpda
 }
 
 func CThostFtdcUserPasswordUpdateFromSecFieldCValue(s *CThostFtdcUserPasswordUpdateFromSecField) *C.CThostFtdcUserPasswordUpdateFromSecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcUserPasswordUpdateFromSecField)(C.calloc(1, C.sizeof_CThostFtdcUserPasswordUpdateFromSecField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -23742,6 +25191,9 @@ func NewCThostFtdcSettlementInfoConfirmFromSecField(p *C.CThostFtdcSettlementInf
 }
 
 func CThostFtdcSettlementInfoConfirmFromSecFieldCValue(s *CThostFtdcSettlementInfoConfirmFromSecField) *C.CThostFtdcSettlementInfoConfirmFromSecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcSettlementInfoConfirmFromSecField)(C.calloc(1, C.sizeof_CThostFtdcSettlementInfoConfirmFromSecField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -23775,6 +25227,9 @@ func NewCThostFtdcTradingAccountPasswordUpdateFromSecField(p *C.CThostFtdcTradin
 }
 
 func CThostFtdcTradingAccountPasswordUpdateFromSecFieldCValue(s *CThostFtdcTradingAccountPasswordUpdateFromSecField) *C.CThostFtdcTradingAccountPasswordUpdateFromSecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcTradingAccountPasswordUpdateFromSecField)(C.calloc(1, C.sizeof_CThostFtdcTradingAccountPasswordUpdateFromSecField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.AccountID, &ptr.AccountID[0], 13)
@@ -23805,6 +25260,9 @@ func NewCThostFtdcRiskForbiddenRightField(p *C.CThostFtdcRiskForbiddenRightField
 }
 
 func CThostFtdcRiskForbiddenRightFieldCValue(s *CThostFtdcRiskForbiddenRightField) *C.CThostFtdcRiskForbiddenRightField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcRiskForbiddenRightField)(C.calloc(1, C.sizeof_CThostFtdcRiskForbiddenRightField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -23847,6 +25305,9 @@ func NewCThostFtdcInvestorInfoCommRecField(p *C.CThostFtdcInvestorInfoCommRecFie
 }
 
 func CThostFtdcInvestorInfoCommRecFieldCValue(s *CThostFtdcInvestorInfoCommRecField) *C.CThostFtdcInvestorInfoCommRecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorInfoCommRecField)(C.calloc(1, C.sizeof_CThostFtdcInvestorInfoCommRecField))
 	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
@@ -23880,6 +25341,9 @@ func NewCThostFtdcQryInvestorInfoCommRecField(p *C.CThostFtdcQryInvestorInfoComm
 }
 
 func CThostFtdcQryInvestorInfoCommRecFieldCValue(s *CThostFtdcQryInvestorInfoCommRecField) *C.CThostFtdcQryInvestorInfoCommRecField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorInfoCommRecField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorInfoCommRecField))
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
 	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
@@ -23911,6 +25375,9 @@ func NewCThostFtdcCombLegField(p *C.CThostFtdcCombLegField) *CThostFtdcCombLegFi
 }
 
 func CThostFtdcCombLegFieldCValue(s *CThostFtdcCombLegField) *C.CThostFtdcCombLegField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCombLegField)(C.calloc(1, C.sizeof_CThostFtdcCombLegField))
 	go2cStr(s.CombInstrumentID, &ptr.CombInstrumentID[0], 81)
 	ptr.LegID = C.int(s.LegID)
@@ -23935,6 +25402,9 @@ func NewCThostFtdcQryCombLegField(p *C.CThostFtdcQryCombLegField) *CThostFtdcQry
 }
 
 func CThostFtdcQryCombLegFieldCValue(s *CThostFtdcQryCombLegField) *C.CThostFtdcQryCombLegField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryCombLegField)(C.calloc(1, C.sizeof_CThostFtdcQryCombLegField))
 	go2cStr(s.LegInstrumentID, &ptr.LegInstrumentID[0], 81)
 	return ptr
@@ -23978,6 +25448,9 @@ func NewCThostFtdcInputOffsetSettingField(p *C.CThostFtdcInputOffsetSettingField
 }
 
 func CThostFtdcInputOffsetSettingFieldCValue(s *CThostFtdcInputOffsetSettingField) *C.CThostFtdcInputOffsetSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInputOffsetSettingField)(C.calloc(1, C.sizeof_CThostFtdcInputOffsetSettingField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -24075,6 +25548,9 @@ func NewCThostFtdcOffsetSettingField(p *C.CThostFtdcOffsetSettingField) *CThostF
 }
 
 func CThostFtdcOffsetSettingFieldCValue(s *CThostFtdcOffsetSettingField) *C.CThostFtdcOffsetSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcOffsetSettingField)(C.calloc(1, C.sizeof_CThostFtdcOffsetSettingField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -24175,6 +25651,9 @@ func NewCThostFtdcCancelOffsetSettingField(p *C.CThostFtdcCancelOffsetSettingFie
 }
 
 func CThostFtdcCancelOffsetSettingFieldCValue(s *CThostFtdcCancelOffsetSettingField) *C.CThostFtdcCancelOffsetSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcCancelOffsetSettingField)(C.calloc(1, C.sizeof_CThostFtdcCancelOffsetSettingField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -24224,6 +25703,9 @@ func NewCThostFtdcQryOffsetSettingField(p *C.CThostFtdcQryOffsetSettingField) *C
 }
 
 func CThostFtdcQryOffsetSettingFieldCValue(s *CThostFtdcQryOffsetSettingField) *C.CThostFtdcQryOffsetSettingField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryOffsetSettingField)(C.calloc(1, C.sizeof_CThostFtdcQryOffsetSettingField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -24252,6 +25734,9 @@ func NewCThostFtdcAddrAppIDRelationField(p *C.CThostFtdcAddrAppIDRelationField) 
 }
 
 func CThostFtdcAddrAppIDRelationFieldCValue(s *CThostFtdcAddrAppIDRelationField) *C.CThostFtdcAddrAppIDRelationField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcAddrAppIDRelationField)(C.calloc(1, C.sizeof_CThostFtdcAddrAppIDRelationField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.Address, &ptr.Address[0], 129)
@@ -24274,6 +25759,9 @@ func NewCThostFtdcQryAddrAppIDRelationField(p *C.CThostFtdcQryAddrAppIDRelationF
 }
 
 func CThostFtdcQryAddrAppIDRelationFieldCValue(s *CThostFtdcQryAddrAppIDRelationField) *C.CThostFtdcQryAddrAppIDRelationField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryAddrAppIDRelationField)(C.calloc(1, C.sizeof_CThostFtdcQryAddrAppIDRelationField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -24309,6 +25797,9 @@ func NewCThostFtdcWechatUserSystemInfoField(p *C.CThostFtdcWechatUserSystemInfoF
 }
 
 func CThostFtdcWechatUserSystemInfoFieldCValue(s *CThostFtdcWechatUserSystemInfoField) *C.CThostFtdcWechatUserSystemInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcWechatUserSystemInfoField)(C.calloc(1, C.sizeof_CThostFtdcWechatUserSystemInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -24340,6 +25831,9 @@ func NewCThostFtdcInvestorReserveInfoField(p *C.CThostFtdcInvestorReserveInfoFie
 }
 
 func CThostFtdcInvestorReserveInfoFieldCValue(s *CThostFtdcInvestorReserveInfoField) *C.CThostFtdcInvestorReserveInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorReserveInfoField)(C.calloc(1, C.sizeof_CThostFtdcInvestorReserveInfoField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.UserID, &ptr.UserID[0], 16)
@@ -24361,6 +25855,9 @@ func NewCThostFtdcQryInvestorDepartmentFlatField(p *C.CThostFtdcQryInvestorDepar
 }
 
 func CThostFtdcQryInvestorDepartmentFlatFieldCValue(s *CThostFtdcQryInvestorDepartmentFlatField) *C.CThostFtdcQryInvestorDepartmentFlatField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryInvestorDepartmentFlatField)(C.calloc(1, C.sizeof_CThostFtdcQryInvestorDepartmentFlatField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -24384,6 +25881,9 @@ func NewCThostFtdcInvestorDepartmentFlatField(p *C.CThostFtdcInvestorDepartmentF
 }
 
 func CThostFtdcInvestorDepartmentFlatFieldCValue(s *CThostFtdcInvestorDepartmentFlatField) *C.CThostFtdcInvestorDepartmentFlatField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcInvestorDepartmentFlatField)(C.calloc(1, C.sizeof_CThostFtdcInvestorDepartmentFlatField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
@@ -24405,6 +25905,9 @@ func NewCThostFtdcQryDepartmentUserField(p *C.CThostFtdcQryDepartmentUserField) 
 }
 
 func CThostFtdcQryDepartmentUserFieldCValue(s *CThostFtdcQryDepartmentUserField) *C.CThostFtdcQryDepartmentUserField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcQryDepartmentUserField)(C.calloc(1, C.sizeof_CThostFtdcQryDepartmentUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
 	return ptr
@@ -24428,6 +25931,9 @@ func NewCThostFtdcFrontInfoField(p *C.CThostFtdcFrontInfoField) *CThostFtdcFront
 }
 
 func CThostFtdcFrontInfoFieldCValue(s *CThostFtdcFrontInfoField) *C.CThostFtdcFrontInfoField {
+	if s == nil {
+		return nil
+	}
 	ptr := (*C.CThostFtdcFrontInfoField)(C.calloc(1, C.sizeof_CThostFtdcFrontInfoField))
 	go2cStr(s.FrontAddr, &ptr.FrontAddr[0], 101)
 	ptr.QryFreq = C.int(s.QryFreq)
