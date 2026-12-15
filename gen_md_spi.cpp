@@ -9,21 +9,21 @@ extern "C"{
 
   void mdOnHeartBeatWarning(uint64_t ptr,int nTimeLapse);
 
-  void mdOnRspUserLogin(uint64_t ptr,CThostFtdcRspUserLoginField * pRspUserLogin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspUserLogin(uint64_t ptr,CThostFtdcRspUserLoginField * pRspUserLogin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspUserLogout(uint64_t ptr,CThostFtdcUserLogoutField * pUserLogout,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspUserLogout(uint64_t ptr,CThostFtdcUserLogoutField * pUserLogout,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspQryMulticastInstrument(uint64_t ptr,CThostFtdcMulticastInstrumentField * pMulticastInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspQryMulticastInstrument(uint64_t ptr,CThostFtdcMulticastInstrumentField * pMulticastInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspError(uint64_t ptr,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspError(uint64_t ptr,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspSubMarketData(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspSubMarketData(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspUnSubMarketData(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspUnSubMarketData(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspSubForQuoteRsp(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspSubForQuoteRsp(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void mdOnRspUnSubForQuoteRsp(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void mdOnRspUnSubForQuoteRsp(uint64_t ptr,CThostFtdcSpecificInstrumentField * pSpecificInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void mdOnRtnDepthMarketData(uint64_t ptr,CThostFtdcDepthMarketDataField * pDepthMarketData);
 

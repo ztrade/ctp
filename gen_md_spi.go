@@ -77,16 +77,16 @@ func getCThostFtdcMdSpi(ptr uint64) CThostFtdcMdSpi {
 }
 
 //export mdOnFrontConnected
-func mdOnFrontConnected(ptr uint64) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnFrontConnected(ptr C.uint64_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		p.OnFrontConnected()
 	}
 }
 
 //export mdOnFrontDisconnected
-func mdOnFrontDisconnected(ptr uint64, nReason int) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnFrontDisconnected(ptr C.uint64_t, nReason C.int) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gonReason := int(nReason)
 		p.OnFrontDisconnected(gonReason)
@@ -94,8 +94,8 @@ func mdOnFrontDisconnected(ptr uint64, nReason int) {
 }
 
 //export mdOnHeartBeatWarning
-func mdOnHeartBeatWarning(ptr uint64, nTimeLapse int) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnHeartBeatWarning(ptr C.uint64_t, nTimeLapse C.int) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gonTimeLapse := int(nTimeLapse)
 		p.OnHeartBeatWarning(gonTimeLapse)
@@ -103,8 +103,8 @@ func mdOnHeartBeatWarning(ptr uint64, nTimeLapse int) {
 }
 
 //export mdOnRspUserLogin
-func mdOnRspUserLogin(ptr uint64, pRspUserLogin *C.CThostFtdcRspUserLoginField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspUserLogin(ptr C.uint64_t, pRspUserLogin *C.CThostFtdcRspUserLoginField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopRspUserLogin := NewCThostFtdcRspUserLoginField(pRspUserLogin)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -115,8 +115,8 @@ func mdOnRspUserLogin(ptr uint64, pRspUserLogin *C.CThostFtdcRspUserLoginField, 
 }
 
 //export mdOnRspUserLogout
-func mdOnRspUserLogout(ptr uint64, pUserLogout *C.CThostFtdcUserLogoutField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspUserLogout(ptr C.uint64_t, pUserLogout *C.CThostFtdcUserLogoutField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopUserLogout := NewCThostFtdcUserLogoutField(pUserLogout)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -127,8 +127,8 @@ func mdOnRspUserLogout(ptr uint64, pUserLogout *C.CThostFtdcUserLogoutField, pRs
 }
 
 //export mdOnRspQryMulticastInstrument
-func mdOnRspQryMulticastInstrument(ptr uint64, pMulticastInstrument *C.CThostFtdcMulticastInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspQryMulticastInstrument(ptr C.uint64_t, pMulticastInstrument *C.CThostFtdcMulticastInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopMulticastInstrument := NewCThostFtdcMulticastInstrumentField(pMulticastInstrument)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -139,8 +139,8 @@ func mdOnRspQryMulticastInstrument(ptr uint64, pMulticastInstrument *C.CThostFtd
 }
 
 //export mdOnRspError
-func mdOnRspError(ptr uint64, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspError(ptr C.uint64_t, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
 		gonRequestID := int(nRequestID)
@@ -150,8 +150,8 @@ func mdOnRspError(ptr uint64, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int
 }
 
 //export mdOnRspSubMarketData
-func mdOnRspSubMarketData(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspSubMarketData(ptr C.uint64_t, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopSpecificInstrument := NewCThostFtdcSpecificInstrumentField(pSpecificInstrument)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -162,8 +162,8 @@ func mdOnRspSubMarketData(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecificI
 }
 
 //export mdOnRspUnSubMarketData
-func mdOnRspUnSubMarketData(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspUnSubMarketData(ptr C.uint64_t, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopSpecificInstrument := NewCThostFtdcSpecificInstrumentField(pSpecificInstrument)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -174,8 +174,8 @@ func mdOnRspUnSubMarketData(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecifi
 }
 
 //export mdOnRspSubForQuoteRsp
-func mdOnRspSubForQuoteRsp(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspSubForQuoteRsp(ptr C.uint64_t, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopSpecificInstrument := NewCThostFtdcSpecificInstrumentField(pSpecificInstrument)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -186,8 +186,8 @@ func mdOnRspSubForQuoteRsp(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecific
 }
 
 //export mdOnRspUnSubForQuoteRsp
-func mdOnRspUnSubForQuoteRsp(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID int, bIsLast C.int8_t) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRspUnSubForQuoteRsp(ptr C.uint64_t, pSpecificInstrument *C.CThostFtdcSpecificInstrumentField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopSpecificInstrument := NewCThostFtdcSpecificInstrumentField(pSpecificInstrument)
 		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
@@ -198,8 +198,8 @@ func mdOnRspUnSubForQuoteRsp(ptr uint64, pSpecificInstrument *C.CThostFtdcSpecif
 }
 
 //export mdOnRtnDepthMarketData
-func mdOnRtnDepthMarketData(ptr uint64, pDepthMarketData *C.CThostFtdcDepthMarketDataField) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRtnDepthMarketData(ptr C.uint64_t, pDepthMarketData *C.CThostFtdcDepthMarketDataField) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopDepthMarketData := NewCThostFtdcDepthMarketDataField(pDepthMarketData)
 		p.OnRtnDepthMarketData(gopDepthMarketData)
@@ -207,8 +207,8 @@ func mdOnRtnDepthMarketData(ptr uint64, pDepthMarketData *C.CThostFtdcDepthMarke
 }
 
 //export mdOnRtnForQuoteRsp
-func mdOnRtnForQuoteRsp(ptr uint64, pForQuoteRsp *C.CThostFtdcForQuoteRspField) {
-	p := getCThostFtdcMdSpi(ptr)
+func mdOnRtnForQuoteRsp(ptr C.uint64_t, pForQuoteRsp *C.CThostFtdcForQuoteRspField) {
+	p := getCThostFtdcMdSpi(uint64(ptr))
 	if p != nil {
 		gopForQuoteRsp := NewCThostFtdcForQuoteRspField(pForQuoteRsp)
 		p.OnRtnForQuoteRsp(gopForQuoteRsp)

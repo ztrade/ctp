@@ -6,14 +6,21 @@ import "C"
 import "unsafe"
 
 func CThostFtdcTraderSpiCValue(ptr CThostFtdcTraderSpi) C.tdSpi {
-	v := storeGoPtr(ptr)
-	p := C.td_new_spi(C.uint64_t(v))
+	p, _ := newCThostFtdcTraderSpi(ptr)
 	return p
 }
 
+func newCThostFtdcTraderSpi(ptr CThostFtdcTraderSpi) (C.tdSpi, uint64) {
+	v := storeGoPtr(ptr)
+	p := C.td_new_spi(C.uint64_t(v))
+	return p, v
+}
+
 type CThostFtdcTraderApi struct {
-	p   C.tdApi
-	spi C.tdSpi
+	p        C.tdApi
+	spi      C.tdSpi
+	spiID    uint64
+	flowPath *C.char
 }
 
 func TdCreateFtdcTraderApi(pszFlowPath string, bIsProductionMode bool) *CThostFtdcTraderApi {
@@ -22,6 +29,7 @@ func TdCreateFtdcTraderApi(pszFlowPath string, bIsProductionMode bool) *CThostFt
 	cRet := C.td_create_ftdc_trader_api(cpszFlowPath, cbIsProductionMode)
 	ret := new(CThostFtdcTraderApi)
 	ret.p = cRet
+	ret.flowPath = cpszFlowPath
 	return ret
 }
 
@@ -32,20 +40,36 @@ func TdGetApiVersion() string {
 }
 
 func (a *CThostFtdcTraderApi) Release() {
+	if a.p == nil {
+		return
+	}
 	C.td_release(a.p)
 
 	if a.spi != nil {
 		C.td_spi_free(a.spi)
+		deleteGoPtr(a.spiID)
 		a.spi = nil
+		a.spiID = 0
 	}
+	if a.flowPath != nil {
+		freeCStr(a.flowPath)
+		a.flowPath = nil
+	}
+	a.p = nil
 }
 
 func (a *CThostFtdcTraderApi) Init() {
+	if a.p == nil {
+		return
+	}
 	C.td_init(a.p)
 
 }
 
 func (a *CThostFtdcTraderApi) Join() int {
+	if a.p == nil {
+		return 0
+	}
 
 	ret := C.td_join(a.p)
 
@@ -53,6 +77,9 @@ func (a *CThostFtdcTraderApi) Join() int {
 }
 
 func (a *CThostFtdcTraderApi) GetTradingDay() string {
+	if a.p == nil {
+		return ""
+	}
 
 	ret := C.td_get_trading_day(a.p)
 
@@ -60,15 +87,25 @@ func (a *CThostFtdcTraderApi) GetTradingDay() string {
 }
 
 func (a *CThostFtdcTraderApi) GetFrontInfo(pFrontInfo *CThostFtdcFrontInfoField) {
+	if a.p == nil {
+		return
+	}
 	cpFrontInfo := CThostFtdcFrontInfoFieldCValue(pFrontInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpFrontInfo))
 	}()
 	C.td_get_front_info(a.p, cpFrontInfo)
-
+	if pFrontInfo != nil {
+		if frontInfo := NewCThostFtdcFrontInfoField(cpFrontInfo); frontInfo != nil {
+			*pFrontInfo = *frontInfo
+		}
+	}
 }
 
 func (a *CThostFtdcTraderApi) RegisterFront(pszFrontAddress string) {
+	if a.p == nil {
+		return
+	}
 	cpszFrontAddress := go2cStrPtr(pszFrontAddress)
 	defer func() {
 		freeCStr(cpszFrontAddress)
@@ -78,6 +115,9 @@ func (a *CThostFtdcTraderApi) RegisterFront(pszFrontAddress string) {
 }
 
 func (a *CThostFtdcTraderApi) RegisterNameServer(pszNsAddress string) {
+	if a.p == nil {
+		return
+	}
 	cpszNsAddress := go2cStrPtr(pszNsAddress)
 	defer func() {
 		freeCStr(cpszNsAddress)
@@ -87,6 +127,9 @@ func (a *CThostFtdcTraderApi) RegisterNameServer(pszNsAddress string) {
 }
 
 func (a *CThostFtdcTraderApi) RegisterFensUserInfo(pFensUserInfo *CThostFtdcFensUserInfoField) {
+	if a.p == nil {
+		return
+	}
 	cpFensUserInfo := CThostFtdcFensUserInfoFieldCValue(pFensUserInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpFensUserInfo))
@@ -96,28 +139,42 @@ func (a *CThostFtdcTraderApi) RegisterFensUserInfo(pFensUserInfo *CThostFtdcFens
 }
 
 func (a *CThostFtdcTraderApi) RegisterSpi(pSpi CThostFtdcTraderSpi) {
-	cpSpi := CThostFtdcTraderSpiCValue(pSpi)
+	if a.p == nil {
+		return
+	}
+	cpSpi, spiID := newCThostFtdcTraderSpi(pSpi)
 	C.td_register_spi(a.p, cpSpi)
 
 	if a.spi != nil {
 		C.td_spi_free(a.spi)
+		deleteGoPtr(a.spiID)
 	}
 	a.spi = cpSpi
+	a.spiID = spiID
 }
 
 func (a *CThostFtdcTraderApi) SubscribePrivateTopic(nResumeType THOST_TE_RESUME_TYPE) {
+	if a.p == nil {
+		return
+	}
 	cnResumeType := C.THOST_TE_RESUME_TYPE(nResumeType)
 	C.td_subscribe_private_topic(a.p, cnResumeType)
 
 }
 
 func (a *CThostFtdcTraderApi) SubscribePublicTopic(nResumeType THOST_TE_RESUME_TYPE) {
+	if a.p == nil {
+		return
+	}
 	cnResumeType := C.THOST_TE_RESUME_TYPE(nResumeType)
 	C.td_subscribe_public_topic(a.p, cnResumeType)
 
 }
 
 func (a *CThostFtdcTraderApi) ReqAuthenticate(pReqAuthenticateField *CThostFtdcReqAuthenticateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqAuthenticateField := CThostFtdcReqAuthenticateFieldCValue(pReqAuthenticateField)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqAuthenticateField))
@@ -130,6 +187,9 @@ func (a *CThostFtdcTraderApi) ReqAuthenticate(pReqAuthenticateField *CThostFtdcR
 }
 
 func (a *CThostFtdcTraderApi) RegisterUserSystemInfo(pUserSystemInfo *CThostFtdcUserSystemInfoField) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserSystemInfo := CThostFtdcUserSystemInfoFieldCValue(pUserSystemInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserSystemInfo))
@@ -141,6 +201,9 @@ func (a *CThostFtdcTraderApi) RegisterUserSystemInfo(pUserSystemInfo *CThostFtdc
 }
 
 func (a *CThostFtdcTraderApi) SubmitUserSystemInfo(pUserSystemInfo *CThostFtdcUserSystemInfoField) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserSystemInfo := CThostFtdcUserSystemInfoFieldCValue(pUserSystemInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserSystemInfo))
@@ -152,6 +215,9 @@ func (a *CThostFtdcTraderApi) SubmitUserSystemInfo(pUserSystemInfo *CThostFtdcUs
 }
 
 func (a *CThostFtdcTraderApi) RegisterWechatUserSystemInfo(pUserSystemInfo *CThostFtdcWechatUserSystemInfoField) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserSystemInfo := CThostFtdcWechatUserSystemInfoFieldCValue(pUserSystemInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserSystemInfo))
@@ -163,6 +229,9 @@ func (a *CThostFtdcTraderApi) RegisterWechatUserSystemInfo(pUserSystemInfo *CTho
 }
 
 func (a *CThostFtdcTraderApi) SubmitWechatUserSystemInfo(pUserSystemInfo *CThostFtdcWechatUserSystemInfoField) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserSystemInfo := CThostFtdcWechatUserSystemInfoFieldCValue(pUserSystemInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserSystemInfo))
@@ -174,6 +243,9 @@ func (a *CThostFtdcTraderApi) SubmitWechatUserSystemInfo(pUserSystemInfo *CThost
 }
 
 func (a *CThostFtdcTraderApi) ReqUserLogin(pReqUserLoginField *CThostFtdcReqUserLoginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqUserLoginField := CThostFtdcReqUserLoginFieldCValue(pReqUserLoginField)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserLoginField))
@@ -186,6 +258,9 @@ func (a *CThostFtdcTraderApi) ReqUserLogin(pReqUserLoginField *CThostFtdcReqUser
 }
 
 func (a *CThostFtdcTraderApi) ReqUserLogout(pUserLogout *CThostFtdcUserLogoutField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserLogout := CThostFtdcUserLogoutFieldCValue(pUserLogout)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserLogout))
@@ -198,6 +273,9 @@ func (a *CThostFtdcTraderApi) ReqUserLogout(pUserLogout *CThostFtdcUserLogoutFie
 }
 
 func (a *CThostFtdcTraderApi) ReqUserPasswordUpdate(pUserPasswordUpdate *CThostFtdcUserPasswordUpdateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserPasswordUpdate := CThostFtdcUserPasswordUpdateFieldCValue(pUserPasswordUpdate)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserPasswordUpdate))
@@ -210,6 +288,9 @@ func (a *CThostFtdcTraderApi) ReqUserPasswordUpdate(pUserPasswordUpdate *CThostF
 }
 
 func (a *CThostFtdcTraderApi) ReqTradingAccountPasswordUpdate(pTradingAccountPasswordUpdate *CThostFtdcTradingAccountPasswordUpdateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpTradingAccountPasswordUpdate := CThostFtdcTradingAccountPasswordUpdateFieldCValue(pTradingAccountPasswordUpdate)
 	defer func() {
 		C.free(unsafe.Pointer(cpTradingAccountPasswordUpdate))
@@ -222,6 +303,9 @@ func (a *CThostFtdcTraderApi) ReqTradingAccountPasswordUpdate(pTradingAccountPas
 }
 
 func (a *CThostFtdcTraderApi) ReqUserAuthMethod(pReqUserAuthMethod *CThostFtdcReqUserAuthMethodField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqUserAuthMethod := CThostFtdcReqUserAuthMethodFieldCValue(pReqUserAuthMethod)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserAuthMethod))
@@ -234,6 +318,9 @@ func (a *CThostFtdcTraderApi) ReqUserAuthMethod(pReqUserAuthMethod *CThostFtdcRe
 }
 
 func (a *CThostFtdcTraderApi) ReqGenUserCaptcha(pReqGenUserCaptcha *CThostFtdcReqGenUserCaptchaField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqGenUserCaptcha := CThostFtdcReqGenUserCaptchaFieldCValue(pReqGenUserCaptcha)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqGenUserCaptcha))
@@ -246,6 +333,9 @@ func (a *CThostFtdcTraderApi) ReqGenUserCaptcha(pReqGenUserCaptcha *CThostFtdcRe
 }
 
 func (a *CThostFtdcTraderApi) ReqGenUserText(pReqGenUserText *CThostFtdcReqGenUserTextField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqGenUserText := CThostFtdcReqGenUserTextFieldCValue(pReqGenUserText)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqGenUserText))
@@ -258,6 +348,9 @@ func (a *CThostFtdcTraderApi) ReqGenUserText(pReqGenUserText *CThostFtdcReqGenUs
 }
 
 func (a *CThostFtdcTraderApi) ReqUserLoginWithCaptcha(pReqUserLoginWithCaptcha *CThostFtdcReqUserLoginWithCaptchaField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqUserLoginWithCaptcha := CThostFtdcReqUserLoginWithCaptchaFieldCValue(pReqUserLoginWithCaptcha)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserLoginWithCaptcha))
@@ -270,6 +363,9 @@ func (a *CThostFtdcTraderApi) ReqUserLoginWithCaptcha(pReqUserLoginWithCaptcha *
 }
 
 func (a *CThostFtdcTraderApi) ReqUserLoginWithText(pReqUserLoginWithText *CThostFtdcReqUserLoginWithTextField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqUserLoginWithText := CThostFtdcReqUserLoginWithTextFieldCValue(pReqUserLoginWithText)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserLoginWithText))
@@ -282,6 +378,9 @@ func (a *CThostFtdcTraderApi) ReqUserLoginWithText(pReqUserLoginWithText *CThost
 }
 
 func (a *CThostFtdcTraderApi) ReqUserLoginWithOTP(pReqUserLoginWithOTP *CThostFtdcReqUserLoginWithOTPField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqUserLoginWithOTP := CThostFtdcReqUserLoginWithOTPFieldCValue(pReqUserLoginWithOTP)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserLoginWithOTP))
@@ -294,6 +393,9 @@ func (a *CThostFtdcTraderApi) ReqUserLoginWithOTP(pReqUserLoginWithOTP *CThostFt
 }
 
 func (a *CThostFtdcTraderApi) ReqOrderInsert(pInputOrder *CThostFtdcInputOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputOrder := CThostFtdcInputOrderFieldCValue(pInputOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputOrder))
@@ -306,6 +408,9 @@ func (a *CThostFtdcTraderApi) ReqOrderInsert(pInputOrder *CThostFtdcInputOrderFi
 }
 
 func (a *CThostFtdcTraderApi) ReqParkedOrderInsert(pParkedOrder *CThostFtdcParkedOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpParkedOrder := CThostFtdcParkedOrderFieldCValue(pParkedOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpParkedOrder))
@@ -318,6 +423,9 @@ func (a *CThostFtdcTraderApi) ReqParkedOrderInsert(pParkedOrder *CThostFtdcParke
 }
 
 func (a *CThostFtdcTraderApi) ReqParkedOrderAction(pParkedOrderAction *CThostFtdcParkedOrderActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpParkedOrderAction := CThostFtdcParkedOrderActionFieldCValue(pParkedOrderAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpParkedOrderAction))
@@ -330,6 +438,9 @@ func (a *CThostFtdcTraderApi) ReqParkedOrderAction(pParkedOrderAction *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqOrderAction(pInputOrderAction *CThostFtdcInputOrderActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputOrderAction := CThostFtdcInputOrderActionFieldCValue(pInputOrderAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputOrderAction))
@@ -342,6 +453,9 @@ func (a *CThostFtdcTraderApi) ReqOrderAction(pInputOrderAction *CThostFtdcInputO
 }
 
 func (a *CThostFtdcTraderApi) ReqQryMaxOrderVolume(pQryMaxOrderVolume *CThostFtdcQryMaxOrderVolumeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryMaxOrderVolume := CThostFtdcQryMaxOrderVolumeFieldCValue(pQryMaxOrderVolume)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryMaxOrderVolume))
@@ -354,6 +468,9 @@ func (a *CThostFtdcTraderApi) ReqQryMaxOrderVolume(pQryMaxOrderVolume *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqSettlementInfoConfirm(pSettlementInfoConfirm *CThostFtdcSettlementInfoConfirmField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpSettlementInfoConfirm := CThostFtdcSettlementInfoConfirmFieldCValue(pSettlementInfoConfirm)
 	defer func() {
 		C.free(unsafe.Pointer(cpSettlementInfoConfirm))
@@ -366,6 +483,9 @@ func (a *CThostFtdcTraderApi) ReqSettlementInfoConfirm(pSettlementInfoConfirm *C
 }
 
 func (a *CThostFtdcTraderApi) ReqRemoveParkedOrder(pRemoveParkedOrder *CThostFtdcRemoveParkedOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpRemoveParkedOrder := CThostFtdcRemoveParkedOrderFieldCValue(pRemoveParkedOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpRemoveParkedOrder))
@@ -378,6 +498,9 @@ func (a *CThostFtdcTraderApi) ReqRemoveParkedOrder(pRemoveParkedOrder *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqRemoveParkedOrderAction(pRemoveParkedOrderAction *CThostFtdcRemoveParkedOrderActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpRemoveParkedOrderAction := CThostFtdcRemoveParkedOrderActionFieldCValue(pRemoveParkedOrderAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpRemoveParkedOrderAction))
@@ -390,6 +513,9 @@ func (a *CThostFtdcTraderApi) ReqRemoveParkedOrderAction(pRemoveParkedOrderActio
 }
 
 func (a *CThostFtdcTraderApi) ReqExecOrderInsert(pInputExecOrder *CThostFtdcInputExecOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputExecOrder := CThostFtdcInputExecOrderFieldCValue(pInputExecOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputExecOrder))
@@ -402,6 +528,9 @@ func (a *CThostFtdcTraderApi) ReqExecOrderInsert(pInputExecOrder *CThostFtdcInpu
 }
 
 func (a *CThostFtdcTraderApi) ReqExecOrderAction(pInputExecOrderAction *CThostFtdcInputExecOrderActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputExecOrderAction := CThostFtdcInputExecOrderActionFieldCValue(pInputExecOrderAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputExecOrderAction))
@@ -414,6 +543,9 @@ func (a *CThostFtdcTraderApi) ReqExecOrderAction(pInputExecOrderAction *CThostFt
 }
 
 func (a *CThostFtdcTraderApi) ReqForQuoteInsert(pInputForQuote *CThostFtdcInputForQuoteField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputForQuote := CThostFtdcInputForQuoteFieldCValue(pInputForQuote)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputForQuote))
@@ -426,6 +558,9 @@ func (a *CThostFtdcTraderApi) ReqForQuoteInsert(pInputForQuote *CThostFtdcInputF
 }
 
 func (a *CThostFtdcTraderApi) ReqQuoteInsert(pInputQuote *CThostFtdcInputQuoteField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputQuote := CThostFtdcInputQuoteFieldCValue(pInputQuote)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputQuote))
@@ -438,6 +573,9 @@ func (a *CThostFtdcTraderApi) ReqQuoteInsert(pInputQuote *CThostFtdcInputQuoteFi
 }
 
 func (a *CThostFtdcTraderApi) ReqQuoteAction(pInputQuoteAction *CThostFtdcInputQuoteActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputQuoteAction := CThostFtdcInputQuoteActionFieldCValue(pInputQuoteAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputQuoteAction))
@@ -450,6 +588,9 @@ func (a *CThostFtdcTraderApi) ReqQuoteAction(pInputQuoteAction *CThostFtdcInputQ
 }
 
 func (a *CThostFtdcTraderApi) ReqBatchOrderAction(pInputBatchOrderAction *CThostFtdcInputBatchOrderActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputBatchOrderAction := CThostFtdcInputBatchOrderActionFieldCValue(pInputBatchOrderAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputBatchOrderAction))
@@ -462,6 +603,9 @@ func (a *CThostFtdcTraderApi) ReqBatchOrderAction(pInputBatchOrderAction *CThost
 }
 
 func (a *CThostFtdcTraderApi) ReqOptionSelfCloseInsert(pInputOptionSelfClose *CThostFtdcInputOptionSelfCloseField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputOptionSelfClose := CThostFtdcInputOptionSelfCloseFieldCValue(pInputOptionSelfClose)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputOptionSelfClose))
@@ -474,6 +618,9 @@ func (a *CThostFtdcTraderApi) ReqOptionSelfCloseInsert(pInputOptionSelfClose *CT
 }
 
 func (a *CThostFtdcTraderApi) ReqOptionSelfCloseAction(pInputOptionSelfCloseAction *CThostFtdcInputOptionSelfCloseActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputOptionSelfCloseAction := CThostFtdcInputOptionSelfCloseActionFieldCValue(pInputOptionSelfCloseAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputOptionSelfCloseAction))
@@ -486,6 +633,9 @@ func (a *CThostFtdcTraderApi) ReqOptionSelfCloseAction(pInputOptionSelfCloseActi
 }
 
 func (a *CThostFtdcTraderApi) ReqCombActionInsert(pInputCombAction *CThostFtdcInputCombActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputCombAction := CThostFtdcInputCombActionFieldCValue(pInputCombAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputCombAction))
@@ -498,6 +648,9 @@ func (a *CThostFtdcTraderApi) ReqCombActionInsert(pInputCombAction *CThostFtdcIn
 }
 
 func (a *CThostFtdcTraderApi) ReqQryOrder(pQryOrder *CThostFtdcQryOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryOrder := CThostFtdcQryOrderFieldCValue(pQryOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryOrder))
@@ -510,6 +663,9 @@ func (a *CThostFtdcTraderApi) ReqQryOrder(pQryOrder *CThostFtdcQryOrderField, nR
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTrade(pQryTrade *CThostFtdcQryTradeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTrade := CThostFtdcQryTradeFieldCValue(pQryTrade)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTrade))
@@ -522,6 +678,9 @@ func (a *CThostFtdcTraderApi) ReqQryTrade(pQryTrade *CThostFtdcQryTradeField, nR
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorPosition(pQryInvestorPosition *CThostFtdcQryInvestorPositionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorPosition := CThostFtdcQryInvestorPositionFieldCValue(pQryInvestorPosition)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorPosition))
@@ -534,6 +693,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorPosition(pQryInvestorPosition *CThos
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTradingAccount(pQryTradingAccount *CThostFtdcQryTradingAccountField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTradingAccount := CThostFtdcQryTradingAccountFieldCValue(pQryTradingAccount)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTradingAccount))
@@ -546,6 +708,9 @@ func (a *CThostFtdcTraderApi) ReqQryTradingAccount(pQryTradingAccount *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestor(pQryInvestor *CThostFtdcQryInvestorField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestor := CThostFtdcQryInvestorFieldCValue(pQryInvestor)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestor))
@@ -558,6 +723,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestor(pQryInvestor *CThostFtdcQryInvestor
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTradingCode(pQryTradingCode *CThostFtdcQryTradingCodeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTradingCode := CThostFtdcQryTradingCodeFieldCValue(pQryTradingCode)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTradingCode))
@@ -570,6 +738,9 @@ func (a *CThostFtdcTraderApi) ReqQryTradingCode(pQryTradingCode *CThostFtdcQryTr
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInstrumentMarginRate(pQryInstrumentMarginRate *CThostFtdcQryInstrumentMarginRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInstrumentMarginRate := CThostFtdcQryInstrumentMarginRateFieldCValue(pQryInstrumentMarginRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInstrumentMarginRate))
@@ -582,6 +753,9 @@ func (a *CThostFtdcTraderApi) ReqQryInstrumentMarginRate(pQryInstrumentMarginRat
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInstrumentCommissionRate(pQryInstrumentCommissionRate *CThostFtdcQryInstrumentCommissionRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInstrumentCommissionRate := CThostFtdcQryInstrumentCommissionRateFieldCValue(pQryInstrumentCommissionRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInstrumentCommissionRate))
@@ -594,6 +768,9 @@ func (a *CThostFtdcTraderApi) ReqQryInstrumentCommissionRate(pQryInstrumentCommi
 }
 
 func (a *CThostFtdcTraderApi) ReqQryUserSession(pQryUserSession *CThostFtdcQryUserSessionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryUserSession := CThostFtdcQryUserSessionFieldCValue(pQryUserSession)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryUserSession))
@@ -606,6 +783,9 @@ func (a *CThostFtdcTraderApi) ReqQryUserSession(pQryUserSession *CThostFtdcQryUs
 }
 
 func (a *CThostFtdcTraderApi) ReqQryExchange(pQryExchange *CThostFtdcQryExchangeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryExchange := CThostFtdcQryExchangeFieldCValue(pQryExchange)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryExchange))
@@ -618,6 +798,9 @@ func (a *CThostFtdcTraderApi) ReqQryExchange(pQryExchange *CThostFtdcQryExchange
 }
 
 func (a *CThostFtdcTraderApi) ReqQryProduct(pQryProduct *CThostFtdcQryProductField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryProduct := CThostFtdcQryProductFieldCValue(pQryProduct)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryProduct))
@@ -630,6 +813,9 @@ func (a *CThostFtdcTraderApi) ReqQryProduct(pQryProduct *CThostFtdcQryProductFie
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInstrument(pQryInstrument *CThostFtdcQryInstrumentField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInstrument := CThostFtdcQryInstrumentFieldCValue(pQryInstrument)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInstrument))
@@ -642,6 +828,9 @@ func (a *CThostFtdcTraderApi) ReqQryInstrument(pQryInstrument *CThostFtdcQryInst
 }
 
 func (a *CThostFtdcTraderApi) ReqQryDepthMarketData(pQryDepthMarketData *CThostFtdcQryDepthMarketDataField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryDepthMarketData := CThostFtdcQryDepthMarketDataFieldCValue(pQryDepthMarketData)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryDepthMarketData))
@@ -654,6 +843,9 @@ func (a *CThostFtdcTraderApi) ReqQryDepthMarketData(pQryDepthMarketData *CThostF
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTraderOffer(pQryTraderOffer *CThostFtdcQryTraderOfferField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTraderOffer := CThostFtdcQryTraderOfferFieldCValue(pQryTraderOffer)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTraderOffer))
@@ -666,6 +858,9 @@ func (a *CThostFtdcTraderApi) ReqQryTraderOffer(pQryTraderOffer *CThostFtdcQryTr
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySettlementInfo(pQrySettlementInfo *CThostFtdcQrySettlementInfoField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySettlementInfo := CThostFtdcQrySettlementInfoFieldCValue(pQrySettlementInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySettlementInfo))
@@ -678,6 +873,9 @@ func (a *CThostFtdcTraderApi) ReqQrySettlementInfo(pQrySettlementInfo *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTransferBank(pQryTransferBank *CThostFtdcQryTransferBankField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTransferBank := CThostFtdcQryTransferBankFieldCValue(pQryTransferBank)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTransferBank))
@@ -690,6 +888,9 @@ func (a *CThostFtdcTraderApi) ReqQryTransferBank(pQryTransferBank *CThostFtdcQry
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorPositionDetail(pQryInvestorPositionDetail *CThostFtdcQryInvestorPositionDetailField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorPositionDetail := CThostFtdcQryInvestorPositionDetailFieldCValue(pQryInvestorPositionDetail)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorPositionDetail))
@@ -702,6 +903,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorPositionDetail(pQryInvestorPositionD
 }
 
 func (a *CThostFtdcTraderApi) ReqQryNotice(pQryNotice *CThostFtdcQryNoticeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryNotice := CThostFtdcQryNoticeFieldCValue(pQryNotice)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryNotice))
@@ -714,6 +918,9 @@ func (a *CThostFtdcTraderApi) ReqQryNotice(pQryNotice *CThostFtdcQryNoticeField,
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySettlementInfoConfirm(pQrySettlementInfoConfirm *CThostFtdcQrySettlementInfoConfirmField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySettlementInfoConfirm := CThostFtdcQrySettlementInfoConfirmFieldCValue(pQrySettlementInfoConfirm)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySettlementInfoConfirm))
@@ -726,6 +933,9 @@ func (a *CThostFtdcTraderApi) ReqQrySettlementInfoConfirm(pQrySettlementInfoConf
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorPositionCombineDetail(pQryInvestorPositionCombineDetail *CThostFtdcQryInvestorPositionCombineDetailField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorPositionCombineDetail := CThostFtdcQryInvestorPositionCombineDetailFieldCValue(pQryInvestorPositionCombineDetail)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorPositionCombineDetail))
@@ -738,6 +948,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorPositionCombineDetail(pQryInvestorPo
 }
 
 func (a *CThostFtdcTraderApi) ReqQryCFMMCTradingAccountKey(pQryCFMMCTradingAccountKey *CThostFtdcQryCFMMCTradingAccountKeyField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryCFMMCTradingAccountKey := CThostFtdcQryCFMMCTradingAccountKeyFieldCValue(pQryCFMMCTradingAccountKey)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryCFMMCTradingAccountKey))
@@ -750,6 +963,9 @@ func (a *CThostFtdcTraderApi) ReqQryCFMMCTradingAccountKey(pQryCFMMCTradingAccou
 }
 
 func (a *CThostFtdcTraderApi) ReqQryEWarrantOffset(pQryEWarrantOffset *CThostFtdcQryEWarrantOffsetField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryEWarrantOffset := CThostFtdcQryEWarrantOffsetFieldCValue(pQryEWarrantOffset)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryEWarrantOffset))
@@ -762,6 +978,9 @@ func (a *CThostFtdcTraderApi) ReqQryEWarrantOffset(pQryEWarrantOffset *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorProductGroupMargin(pQryInvestorProductGroupMargin *CThostFtdcQryInvestorProductGroupMarginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorProductGroupMargin := CThostFtdcQryInvestorProductGroupMarginFieldCValue(pQryInvestorProductGroupMargin)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorProductGroupMargin))
@@ -774,6 +993,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorProductGroupMargin(pQryInvestorProdu
 }
 
 func (a *CThostFtdcTraderApi) ReqQryExchangeMarginRate(pQryExchangeMarginRate *CThostFtdcQryExchangeMarginRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryExchangeMarginRate := CThostFtdcQryExchangeMarginRateFieldCValue(pQryExchangeMarginRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryExchangeMarginRate))
@@ -786,6 +1008,9 @@ func (a *CThostFtdcTraderApi) ReqQryExchangeMarginRate(pQryExchangeMarginRate *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQryExchangeMarginRateAdjust(pQryExchangeMarginRateAdjust *CThostFtdcQryExchangeMarginRateAdjustField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryExchangeMarginRateAdjust := CThostFtdcQryExchangeMarginRateAdjustFieldCValue(pQryExchangeMarginRateAdjust)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryExchangeMarginRateAdjust))
@@ -798,6 +1023,9 @@ func (a *CThostFtdcTraderApi) ReqQryExchangeMarginRateAdjust(pQryExchangeMarginR
 }
 
 func (a *CThostFtdcTraderApi) ReqQryExchangeRate(pQryExchangeRate *CThostFtdcQryExchangeRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryExchangeRate := CThostFtdcQryExchangeRateFieldCValue(pQryExchangeRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryExchangeRate))
@@ -810,6 +1038,9 @@ func (a *CThostFtdcTraderApi) ReqQryExchangeRate(pQryExchangeRate *CThostFtdcQry
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySecAgentACIDMap(pQrySecAgentACIDMap *CThostFtdcQrySecAgentACIDMapField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySecAgentACIDMap := CThostFtdcQrySecAgentACIDMapFieldCValue(pQrySecAgentACIDMap)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySecAgentACIDMap))
@@ -822,6 +1053,9 @@ func (a *CThostFtdcTraderApi) ReqQrySecAgentACIDMap(pQrySecAgentACIDMap *CThostF
 }
 
 func (a *CThostFtdcTraderApi) ReqQryProductExchRate(pQryProductExchRate *CThostFtdcQryProductExchRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryProductExchRate := CThostFtdcQryProductExchRateFieldCValue(pQryProductExchRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryProductExchRate))
@@ -834,6 +1068,9 @@ func (a *CThostFtdcTraderApi) ReqQryProductExchRate(pQryProductExchRate *CThostF
 }
 
 func (a *CThostFtdcTraderApi) ReqQryProductGroup(pQryProductGroup *CThostFtdcQryProductGroupField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryProductGroup := CThostFtdcQryProductGroupFieldCValue(pQryProductGroup)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryProductGroup))
@@ -846,6 +1083,9 @@ func (a *CThostFtdcTraderApi) ReqQryProductGroup(pQryProductGroup *CThostFtdcQry
 }
 
 func (a *CThostFtdcTraderApi) ReqQryMMInstrumentCommissionRate(pQryMMInstrumentCommissionRate *CThostFtdcQryMMInstrumentCommissionRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryMMInstrumentCommissionRate := CThostFtdcQryMMInstrumentCommissionRateFieldCValue(pQryMMInstrumentCommissionRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryMMInstrumentCommissionRate))
@@ -858,6 +1098,9 @@ func (a *CThostFtdcTraderApi) ReqQryMMInstrumentCommissionRate(pQryMMInstrumentC
 }
 
 func (a *CThostFtdcTraderApi) ReqQryMMOptionInstrCommRate(pQryMMOptionInstrCommRate *CThostFtdcQryMMOptionInstrCommRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryMMOptionInstrCommRate := CThostFtdcQryMMOptionInstrCommRateFieldCValue(pQryMMOptionInstrCommRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryMMOptionInstrCommRate))
@@ -870,6 +1113,9 @@ func (a *CThostFtdcTraderApi) ReqQryMMOptionInstrCommRate(pQryMMOptionInstrCommR
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInstrumentOrderCommRate(pQryInstrumentOrderCommRate *CThostFtdcQryInstrumentOrderCommRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInstrumentOrderCommRate := CThostFtdcQryInstrumentOrderCommRateFieldCValue(pQryInstrumentOrderCommRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInstrumentOrderCommRate))
@@ -882,6 +1128,9 @@ func (a *CThostFtdcTraderApi) ReqQryInstrumentOrderCommRate(pQryInstrumentOrderC
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySecAgentTradingAccount(pQryTradingAccount *CThostFtdcQryTradingAccountField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTradingAccount := CThostFtdcQryTradingAccountFieldCValue(pQryTradingAccount)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTradingAccount))
@@ -894,6 +1143,9 @@ func (a *CThostFtdcTraderApi) ReqQrySecAgentTradingAccount(pQryTradingAccount *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySecAgentCheckMode(pQrySecAgentCheckMode *CThostFtdcQrySecAgentCheckModeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySecAgentCheckMode := CThostFtdcQrySecAgentCheckModeFieldCValue(pQrySecAgentCheckMode)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySecAgentCheckMode))
@@ -906,6 +1158,9 @@ func (a *CThostFtdcTraderApi) ReqQrySecAgentCheckMode(pQrySecAgentCheckMode *CTh
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySecAgentTradeInfo(pQrySecAgentTradeInfo *CThostFtdcQrySecAgentTradeInfoField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySecAgentTradeInfo := CThostFtdcQrySecAgentTradeInfoFieldCValue(pQrySecAgentTradeInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySecAgentTradeInfo))
@@ -918,6 +1173,9 @@ func (a *CThostFtdcTraderApi) ReqQrySecAgentTradeInfo(pQrySecAgentTradeInfo *CTh
 }
 
 func (a *CThostFtdcTraderApi) ReqQryOptionInstrTradeCost(pQryOptionInstrTradeCost *CThostFtdcQryOptionInstrTradeCostField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryOptionInstrTradeCost := CThostFtdcQryOptionInstrTradeCostFieldCValue(pQryOptionInstrTradeCost)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryOptionInstrTradeCost))
@@ -930,6 +1188,9 @@ func (a *CThostFtdcTraderApi) ReqQryOptionInstrTradeCost(pQryOptionInstrTradeCos
 }
 
 func (a *CThostFtdcTraderApi) ReqQryOptionInstrCommRate(pQryOptionInstrCommRate *CThostFtdcQryOptionInstrCommRateField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryOptionInstrCommRate := CThostFtdcQryOptionInstrCommRateFieldCValue(pQryOptionInstrCommRate)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryOptionInstrCommRate))
@@ -942,6 +1203,9 @@ func (a *CThostFtdcTraderApi) ReqQryOptionInstrCommRate(pQryOptionInstrCommRate 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryExecOrder(pQryExecOrder *CThostFtdcQryExecOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryExecOrder := CThostFtdcQryExecOrderFieldCValue(pQryExecOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryExecOrder))
@@ -954,6 +1218,9 @@ func (a *CThostFtdcTraderApi) ReqQryExecOrder(pQryExecOrder *CThostFtdcQryExecOr
 }
 
 func (a *CThostFtdcTraderApi) ReqQryForQuote(pQryForQuote *CThostFtdcQryForQuoteField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryForQuote := CThostFtdcQryForQuoteFieldCValue(pQryForQuote)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryForQuote))
@@ -966,6 +1233,9 @@ func (a *CThostFtdcTraderApi) ReqQryForQuote(pQryForQuote *CThostFtdcQryForQuote
 }
 
 func (a *CThostFtdcTraderApi) ReqQryQuote(pQryQuote *CThostFtdcQryQuoteField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryQuote := CThostFtdcQryQuoteFieldCValue(pQryQuote)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryQuote))
@@ -978,6 +1248,9 @@ func (a *CThostFtdcTraderApi) ReqQryQuote(pQryQuote *CThostFtdcQryQuoteField, nR
 }
 
 func (a *CThostFtdcTraderApi) ReqQryOptionSelfClose(pQryOptionSelfClose *CThostFtdcQryOptionSelfCloseField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryOptionSelfClose := CThostFtdcQryOptionSelfCloseFieldCValue(pQryOptionSelfClose)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryOptionSelfClose))
@@ -990,6 +1263,9 @@ func (a *CThostFtdcTraderApi) ReqQryOptionSelfClose(pQryOptionSelfClose *CThostF
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestUnit(pQryInvestUnit *CThostFtdcQryInvestUnitField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestUnit := CThostFtdcQryInvestUnitFieldCValue(pQryInvestUnit)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestUnit))
@@ -1002,6 +1278,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestUnit(pQryInvestUnit *CThostFtdcQryInve
 }
 
 func (a *CThostFtdcTraderApi) ReqQryCombInstrumentGuard(pQryCombInstrumentGuard *CThostFtdcQryCombInstrumentGuardField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryCombInstrumentGuard := CThostFtdcQryCombInstrumentGuardFieldCValue(pQryCombInstrumentGuard)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryCombInstrumentGuard))
@@ -1014,6 +1293,9 @@ func (a *CThostFtdcTraderApi) ReqQryCombInstrumentGuard(pQryCombInstrumentGuard 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryCombAction(pQryCombAction *CThostFtdcQryCombActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryCombAction := CThostFtdcQryCombActionFieldCValue(pQryCombAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryCombAction))
@@ -1026,6 +1308,9 @@ func (a *CThostFtdcTraderApi) ReqQryCombAction(pQryCombAction *CThostFtdcQryComb
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTransferSerial(pQryTransferSerial *CThostFtdcQryTransferSerialField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTransferSerial := CThostFtdcQryTransferSerialFieldCValue(pQryTransferSerial)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTransferSerial))
@@ -1038,6 +1323,9 @@ func (a *CThostFtdcTraderApi) ReqQryTransferSerial(pQryTransferSerial *CThostFtd
 }
 
 func (a *CThostFtdcTraderApi) ReqQryAccountregister(pQryAccountregister *CThostFtdcQryAccountregisterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryAccountregister := CThostFtdcQryAccountregisterFieldCValue(pQryAccountregister)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryAccountregister))
@@ -1050,6 +1338,9 @@ func (a *CThostFtdcTraderApi) ReqQryAccountregister(pQryAccountregister *CThostF
 }
 
 func (a *CThostFtdcTraderApi) ReqQryContractBank(pQryContractBank *CThostFtdcQryContractBankField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryContractBank := CThostFtdcQryContractBankFieldCValue(pQryContractBank)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryContractBank))
@@ -1062,6 +1353,9 @@ func (a *CThostFtdcTraderApi) ReqQryContractBank(pQryContractBank *CThostFtdcQry
 }
 
 func (a *CThostFtdcTraderApi) ReqQryParkedOrder(pQryParkedOrder *CThostFtdcQryParkedOrderField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryParkedOrder := CThostFtdcQryParkedOrderFieldCValue(pQryParkedOrder)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryParkedOrder))
@@ -1074,6 +1368,9 @@ func (a *CThostFtdcTraderApi) ReqQryParkedOrder(pQryParkedOrder *CThostFtdcQryPa
 }
 
 func (a *CThostFtdcTraderApi) ReqQryParkedOrderAction(pQryParkedOrderAction *CThostFtdcQryParkedOrderActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryParkedOrderAction := CThostFtdcQryParkedOrderActionFieldCValue(pQryParkedOrderAction)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryParkedOrderAction))
@@ -1086,6 +1383,9 @@ func (a *CThostFtdcTraderApi) ReqQryParkedOrderAction(pQryParkedOrderAction *CTh
 }
 
 func (a *CThostFtdcTraderApi) ReqQryTradingNotice(pQryTradingNotice *CThostFtdcQryTradingNoticeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryTradingNotice := CThostFtdcQryTradingNoticeFieldCValue(pQryTradingNotice)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryTradingNotice))
@@ -1098,6 +1398,9 @@ func (a *CThostFtdcTraderApi) ReqQryTradingNotice(pQryTradingNotice *CThostFtdcQ
 }
 
 func (a *CThostFtdcTraderApi) ReqQryBrokerTradingParams(pQryBrokerTradingParams *CThostFtdcQryBrokerTradingParamsField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryBrokerTradingParams := CThostFtdcQryBrokerTradingParamsFieldCValue(pQryBrokerTradingParams)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryBrokerTradingParams))
@@ -1110,6 +1413,9 @@ func (a *CThostFtdcTraderApi) ReqQryBrokerTradingParams(pQryBrokerTradingParams 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryBrokerTradingAlgos(pQryBrokerTradingAlgos *CThostFtdcQryBrokerTradingAlgosField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryBrokerTradingAlgos := CThostFtdcQryBrokerTradingAlgosFieldCValue(pQryBrokerTradingAlgos)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryBrokerTradingAlgos))
@@ -1122,6 +1428,9 @@ func (a *CThostFtdcTraderApi) ReqQryBrokerTradingAlgos(pQryBrokerTradingAlgos *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQueryCFMMCTradingAccountToken(pQueryCFMMCTradingAccountToken *CThostFtdcQueryCFMMCTradingAccountTokenField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQueryCFMMCTradingAccountToken := CThostFtdcQueryCFMMCTradingAccountTokenFieldCValue(pQueryCFMMCTradingAccountToken)
 	defer func() {
 		C.free(unsafe.Pointer(cpQueryCFMMCTradingAccountToken))
@@ -1134,6 +1443,9 @@ func (a *CThostFtdcTraderApi) ReqQueryCFMMCTradingAccountToken(pQueryCFMMCTradin
 }
 
 func (a *CThostFtdcTraderApi) ReqFromBankToFutureByFuture(pReqTransfer *CThostFtdcReqTransferField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqTransfer := CThostFtdcReqTransferFieldCValue(pReqTransfer)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqTransfer))
@@ -1146,6 +1458,9 @@ func (a *CThostFtdcTraderApi) ReqFromBankToFutureByFuture(pReqTransfer *CThostFt
 }
 
 func (a *CThostFtdcTraderApi) ReqFromFutureToBankByFuture(pReqTransfer *CThostFtdcReqTransferField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqTransfer := CThostFtdcReqTransferFieldCValue(pReqTransfer)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqTransfer))
@@ -1158,6 +1473,9 @@ func (a *CThostFtdcTraderApi) ReqFromFutureToBankByFuture(pReqTransfer *CThostFt
 }
 
 func (a *CThostFtdcTraderApi) ReqQueryBankAccountMoneyByFuture(pReqQueryAccount *CThostFtdcReqQueryAccountField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqQueryAccount := CThostFtdcReqQueryAccountFieldCValue(pReqQueryAccount)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqQueryAccount))
@@ -1170,6 +1488,9 @@ func (a *CThostFtdcTraderApi) ReqQueryBankAccountMoneyByFuture(pReqQueryAccount 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryClassifiedInstrument(pQryClassifiedInstrument *CThostFtdcQryClassifiedInstrumentField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryClassifiedInstrument := CThostFtdcQryClassifiedInstrumentFieldCValue(pQryClassifiedInstrument)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryClassifiedInstrument))
@@ -1182,6 +1503,9 @@ func (a *CThostFtdcTraderApi) ReqQryClassifiedInstrument(pQryClassifiedInstrumen
 }
 
 func (a *CThostFtdcTraderApi) ReqQryCombPromotionParam(pQryCombPromotionParam *CThostFtdcQryCombPromotionParamField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryCombPromotionParam := CThostFtdcQryCombPromotionParamFieldCValue(pQryCombPromotionParam)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryCombPromotionParam))
@@ -1194,6 +1518,9 @@ func (a *CThostFtdcTraderApi) ReqQryCombPromotionParam(pQryCombPromotionParam *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRiskSettleInvstPosition(pQryRiskSettleInvstPosition *CThostFtdcQryRiskSettleInvstPositionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRiskSettleInvstPosition := CThostFtdcQryRiskSettleInvstPositionFieldCValue(pQryRiskSettleInvstPosition)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRiskSettleInvstPosition))
@@ -1206,6 +1533,9 @@ func (a *CThostFtdcTraderApi) ReqQryRiskSettleInvstPosition(pQryRiskSettleInvstP
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRiskSettleProductStatus(pQryRiskSettleProductStatus *CThostFtdcQryRiskSettleProductStatusField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRiskSettleProductStatus := CThostFtdcQryRiskSettleProductStatusFieldCValue(pQryRiskSettleProductStatus)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRiskSettleProductStatus))
@@ -1218,6 +1548,9 @@ func (a *CThostFtdcTraderApi) ReqQryRiskSettleProductStatus(pQryRiskSettleProduc
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMFutureParameter(pQrySPBMFutureParameter *CThostFtdcQrySPBMFutureParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMFutureParameter := CThostFtdcQrySPBMFutureParameterFieldCValue(pQrySPBMFutureParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMFutureParameter))
@@ -1230,6 +1563,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMFutureParameter(pQrySPBMFutureParameter 
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMOptionParameter(pQrySPBMOptionParameter *CThostFtdcQrySPBMOptionParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMOptionParameter := CThostFtdcQrySPBMOptionParameterFieldCValue(pQrySPBMOptionParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMOptionParameter))
@@ -1242,6 +1578,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMOptionParameter(pQrySPBMOptionParameter 
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMIntraParameter(pQrySPBMIntraParameter *CThostFtdcQrySPBMIntraParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMIntraParameter := CThostFtdcQrySPBMIntraParameterFieldCValue(pQrySPBMIntraParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMIntraParameter))
@@ -1254,6 +1593,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMIntraParameter(pQrySPBMIntraParameter *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMInterParameter(pQrySPBMInterParameter *CThostFtdcQrySPBMInterParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMInterParameter := CThostFtdcQrySPBMInterParameterFieldCValue(pQrySPBMInterParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMInterParameter))
@@ -1266,6 +1608,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMInterParameter(pQrySPBMInterParameter *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMPortfDefinition(pQrySPBMPortfDefinition *CThostFtdcQrySPBMPortfDefinitionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMPortfDefinition := CThostFtdcQrySPBMPortfDefinitionFieldCValue(pQrySPBMPortfDefinition)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMPortfDefinition))
@@ -1278,6 +1623,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMPortfDefinition(pQrySPBMPortfDefinition 
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMInvestorPortfDef(pQrySPBMInvestorPortfDef *CThostFtdcQrySPBMInvestorPortfDefField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMInvestorPortfDef := CThostFtdcQrySPBMInvestorPortfDefFieldCValue(pQrySPBMInvestorPortfDef)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMInvestorPortfDef))
@@ -1290,6 +1638,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMInvestorPortfDef(pQrySPBMInvestorPortfDe
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorPortfMarginRatio(pQryInvestorPortfMarginRatio *CThostFtdcQryInvestorPortfMarginRatioField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorPortfMarginRatio := CThostFtdcQryInvestorPortfMarginRatioFieldCValue(pQryInvestorPortfMarginRatio)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorPortfMarginRatio))
@@ -1302,6 +1653,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorPortfMarginRatio(pQryInvestorPortfMa
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorProdSPBMDetail(pQryInvestorProdSPBMDetail *CThostFtdcQryInvestorProdSPBMDetailField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorProdSPBMDetail := CThostFtdcQryInvestorProdSPBMDetailFieldCValue(pQryInvestorProdSPBMDetail)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorProdSPBMDetail))
@@ -1314,6 +1668,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorProdSPBMDetail(pQryInvestorProdSPBMD
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorCommoditySPMMMargin(pQryInvestorCommoditySPMMMargin *CThostFtdcQryInvestorCommoditySPMMMarginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorCommoditySPMMMargin := CThostFtdcQryInvestorCommoditySPMMMarginFieldCValue(pQryInvestorCommoditySPMMMargin)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorCommoditySPMMMargin))
@@ -1326,6 +1683,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorCommoditySPMMMargin(pQryInvestorComm
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorCommodityGroupSPMMMargin(pQryInvestorCommodityGroupSPMMMargin *CThostFtdcQryInvestorCommodityGroupSPMMMarginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorCommodityGroupSPMMMargin := CThostFtdcQryInvestorCommodityGroupSPMMMarginFieldCValue(pQryInvestorCommodityGroupSPMMMargin)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorCommodityGroupSPMMMargin))
@@ -1338,6 +1698,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorCommodityGroupSPMMMargin(pQryInvesto
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPMMInstParam(pQrySPMMInstParam *CThostFtdcQrySPMMInstParamField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPMMInstParam := CThostFtdcQrySPMMInstParamFieldCValue(pQrySPMMInstParam)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPMMInstParam))
@@ -1350,6 +1713,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPMMInstParam(pQrySPMMInstParam *CThostFtdcQ
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPMMProductParam(pQrySPMMProductParam *CThostFtdcQrySPMMProductParamField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPMMProductParam := CThostFtdcQrySPMMProductParamFieldCValue(pQrySPMMProductParam)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPMMProductParam))
@@ -1362,6 +1728,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPMMProductParam(pQrySPMMProductParam *CThos
 }
 
 func (a *CThostFtdcTraderApi) ReqQrySPBMAddOnInterParameter(pQrySPBMAddOnInterParameter *CThostFtdcQrySPBMAddOnInterParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQrySPBMAddOnInterParameter := CThostFtdcQrySPBMAddOnInterParameterFieldCValue(pQrySPBMAddOnInterParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQrySPBMAddOnInterParameter))
@@ -1374,6 +1743,9 @@ func (a *CThostFtdcTraderApi) ReqQrySPBMAddOnInterParameter(pQrySPBMAddOnInterPa
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRCAMSCombProductInfo(pQryRCAMSCombProductInfo *CThostFtdcQryRCAMSCombProductInfoField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRCAMSCombProductInfo := CThostFtdcQryRCAMSCombProductInfoFieldCValue(pQryRCAMSCombProductInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRCAMSCombProductInfo))
@@ -1386,6 +1758,9 @@ func (a *CThostFtdcTraderApi) ReqQryRCAMSCombProductInfo(pQryRCAMSCombProductInf
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRCAMSInstrParameter(pQryRCAMSInstrParameter *CThostFtdcQryRCAMSInstrParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRCAMSInstrParameter := CThostFtdcQryRCAMSInstrParameterFieldCValue(pQryRCAMSInstrParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRCAMSInstrParameter))
@@ -1398,6 +1773,9 @@ func (a *CThostFtdcTraderApi) ReqQryRCAMSInstrParameter(pQryRCAMSInstrParameter 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRCAMSIntraParameter(pQryRCAMSIntraParameter *CThostFtdcQryRCAMSIntraParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRCAMSIntraParameter := CThostFtdcQryRCAMSIntraParameterFieldCValue(pQryRCAMSIntraParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRCAMSIntraParameter))
@@ -1410,6 +1788,9 @@ func (a *CThostFtdcTraderApi) ReqQryRCAMSIntraParameter(pQryRCAMSIntraParameter 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRCAMSInterParameter(pQryRCAMSInterParameter *CThostFtdcQryRCAMSInterParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRCAMSInterParameter := CThostFtdcQryRCAMSInterParameterFieldCValue(pQryRCAMSInterParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRCAMSInterParameter))
@@ -1422,6 +1803,9 @@ func (a *CThostFtdcTraderApi) ReqQryRCAMSInterParameter(pQryRCAMSInterParameter 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRCAMSShortOptAdjustParam(pQryRCAMSShortOptAdjustParam *CThostFtdcQryRCAMSShortOptAdjustParamField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRCAMSShortOptAdjustParam := CThostFtdcQryRCAMSShortOptAdjustParamFieldCValue(pQryRCAMSShortOptAdjustParam)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRCAMSShortOptAdjustParam))
@@ -1434,6 +1818,9 @@ func (a *CThostFtdcTraderApi) ReqQryRCAMSShortOptAdjustParam(pQryRCAMSShortOptAd
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRCAMSInvestorCombPosition(pQryRCAMSInvestorCombPosition *CThostFtdcQryRCAMSInvestorCombPositionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRCAMSInvestorCombPosition := CThostFtdcQryRCAMSInvestorCombPositionFieldCValue(pQryRCAMSInvestorCombPosition)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRCAMSInvestorCombPosition))
@@ -1446,6 +1833,9 @@ func (a *CThostFtdcTraderApi) ReqQryRCAMSInvestorCombPosition(pQryRCAMSInvestorC
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorProdRCAMSMargin(pQryInvestorProdRCAMSMargin *CThostFtdcQryInvestorProdRCAMSMarginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorProdRCAMSMargin := CThostFtdcQryInvestorProdRCAMSMarginFieldCValue(pQryInvestorProdRCAMSMargin)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorProdRCAMSMargin))
@@ -1458,6 +1848,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorProdRCAMSMargin(pQryInvestorProdRCAM
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRULEInstrParameter(pQryRULEInstrParameter *CThostFtdcQryRULEInstrParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRULEInstrParameter := CThostFtdcQryRULEInstrParameterFieldCValue(pQryRULEInstrParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRULEInstrParameter))
@@ -1470,6 +1863,9 @@ func (a *CThostFtdcTraderApi) ReqQryRULEInstrParameter(pQryRULEInstrParameter *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRULEIntraParameter(pQryRULEIntraParameter *CThostFtdcQryRULEIntraParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRULEIntraParameter := CThostFtdcQryRULEIntraParameterFieldCValue(pQryRULEIntraParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRULEIntraParameter))
@@ -1482,6 +1878,9 @@ func (a *CThostFtdcTraderApi) ReqQryRULEIntraParameter(pQryRULEIntraParameter *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQryRULEInterParameter(pQryRULEInterParameter *CThostFtdcQryRULEInterParameterField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryRULEInterParameter := CThostFtdcQryRULEInterParameterFieldCValue(pQryRULEInterParameter)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryRULEInterParameter))
@@ -1494,6 +1893,9 @@ func (a *CThostFtdcTraderApi) ReqQryRULEInterParameter(pQryRULEInterParameter *C
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorProdRULEMargin(pQryInvestorProdRULEMargin *CThostFtdcQryInvestorProdRULEMarginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorProdRULEMargin := CThostFtdcQryInvestorProdRULEMarginFieldCValue(pQryInvestorProdRULEMargin)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorProdRULEMargin))
@@ -1506,6 +1908,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorProdRULEMargin(pQryInvestorProdRULEM
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorPortfSetting(pQryInvestorPortfSetting *CThostFtdcQryInvestorPortfSettingField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorPortfSetting := CThostFtdcQryInvestorPortfSettingFieldCValue(pQryInvestorPortfSetting)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorPortfSetting))
@@ -1518,6 +1923,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorPortfSetting(pQryInvestorPortfSettin
 }
 
 func (a *CThostFtdcTraderApi) ReqQryInvestorInfoCommRec(pQryInvestorInfoCommRec *CThostFtdcQryInvestorInfoCommRecField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryInvestorInfoCommRec := CThostFtdcQryInvestorInfoCommRecFieldCValue(pQryInvestorInfoCommRec)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryInvestorInfoCommRec))
@@ -1530,6 +1938,9 @@ func (a *CThostFtdcTraderApi) ReqQryInvestorInfoCommRec(pQryInvestorInfoCommRec 
 }
 
 func (a *CThostFtdcTraderApi) ReqQryCombLeg(pQryCombLeg *CThostFtdcQryCombLegField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryCombLeg := CThostFtdcQryCombLegFieldCValue(pQryCombLeg)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryCombLeg))
@@ -1542,6 +1953,9 @@ func (a *CThostFtdcTraderApi) ReqQryCombLeg(pQryCombLeg *CThostFtdcQryCombLegFie
 }
 
 func (a *CThostFtdcTraderApi) ReqOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputOffsetSetting := CThostFtdcInputOffsetSettingFieldCValue(pInputOffsetSetting)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputOffsetSetting))
@@ -1554,6 +1968,9 @@ func (a *CThostFtdcTraderApi) ReqOffsetSetting(pInputOffsetSetting *CThostFtdcIn
 }
 
 func (a *CThostFtdcTraderApi) ReqCancelOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpInputOffsetSetting := CThostFtdcInputOffsetSettingFieldCValue(pInputOffsetSetting)
 	defer func() {
 		C.free(unsafe.Pointer(cpInputOffsetSetting))
@@ -1566,6 +1983,9 @@ func (a *CThostFtdcTraderApi) ReqCancelOffsetSetting(pInputOffsetSetting *CThost
 }
 
 func (a *CThostFtdcTraderApi) ReqQryOffsetSetting(pQryOffsetSetting *CThostFtdcQryOffsetSettingField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryOffsetSetting := CThostFtdcQryOffsetSettingFieldCValue(pQryOffsetSetting)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryOffsetSetting))

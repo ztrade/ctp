@@ -2,18 +2,24 @@ package ctp
 
 /*
  #include <string.h>
- #include <float.h>
  #include <stdint.h>
  #include <stdlib.h>
  int go2cStr(_GoString_ str, char* p, int l){
+    if (l <= 0){
+      return 3;
+    }
+    p[0] = 0;
     size_t n = _GoStringLen(str);
     if (n == 0){
-      return 1;
-    }
-    if (n+1 > l){
-       return 2;
+      return 0;
     }
     const char *src = _GoStringPtr(str);
+    if (n+1 > (size_t)l){
+       n = (size_t)l - 1;
+       memcpy(p, src, n);
+       p[n] = 0;
+       return 2;
+    }
     memcpy(p, src, n);
     p[n] = 0;
     return 0;
@@ -41,12 +47,6 @@ void dump_buf(char *buf, int bytes)
    }
    return n;
  }
- int invalid(double f){
-   if( f == DBL_MAX){
-     return 1;
-   }
-   return 0;
- }
  void freeStr(char* s){
  free(s);
  }
@@ -69,6 +69,7 @@ import (
 	"sync/atomic"
 	"unsafe"
 
+	"golang.org/x/text/encoding"
 	"golang.org/x/text/encoding/simplifiedchinese"
 	"golang.org/x/text/transform"
 )
@@ -78,7 +79,19 @@ var (
 	ptrIndex uint64
 )
 
+func isASCIIText(str string) bool {
+	for i := 0; i < len(str); i++ {
+		if str[i] >= 0x80 {
+			return false
+		}
+	}
+	return true
+}
+
 func GbkToUtf8(str string) (ret string, err error) {
+	if isASCIIText(str) {
+		return str, nil
+	}
 	reader := transform.NewReader(bytes.NewReader([]byte(str)), simplifiedchinese.GBK.NewDecoder())
 	decode, err := ioutil.ReadAll(reader)
 	if err != nil {
@@ -86,6 +99,13 @@ func GbkToUtf8(str string) (ret string, err error) {
 	}
 	ret = string(decode)
 	return
+}
+
+func Utf8ToGbk(str string) (ret string, err error) {
+	if isASCIIText(str) {
+		return str, nil
+	}
+	return encoding.ReplaceUnsupported(simplifiedchinese.GBK.NewEncoder()).String(str)
 }
 
 func getGoPtr(i uint64) interface{} {
@@ -102,6 +122,10 @@ func storeGoPtr(value interface{}) uint64 {
 	return n
 }
 
+func deleteGoPtr(i uint64) {
+	ptrMap.Delete(i)
+}
+
 func c2goStr(p *C.char, n int) string {
 	index := C.cstrEnd(p, C.int(n))
 	str := C.GoStringN(p, C.int(index))
@@ -114,19 +138,20 @@ func c2goStr(p *C.char, n int) string {
 }
 
 func go2cStr(str string, p *C.char, l int) (err error) {
+	str, err = Utf8ToGbk(str)
+	if err != nil {
+		return
+	}
 	ret := C.go2cStr(str, p, C.int(l))
-	if ret == 1 {
-		err = errors.New("str empty")
-	} else if ret == 2 {
+	if ret == 2 {
 		err = errors.New("str too long")
+	} else if ret == 3 {
+		err = errors.New("invalid buffer length")
 	}
 	return
 }
 
 func goFloat64(f C.double) float64 {
-	if C.invalid(f) == 1 {
-		return 0
-	}
 	return float64(f)
 }
 
@@ -134,13 +159,21 @@ func go2cStrArray(strs []string) (ret **C.char) {
 	cArray := C.malloc(C.size_t(len(strs)) * C.size_t(unsafe.Sizeof(uintptr(0))))
 	a := (*[1<<30 - 1]*C.char)(cArray)
 	for i, v := range strs {
-		a[i] = C.CString(v)
+		s, err := Utf8ToGbk(v)
+		if err != nil {
+			s = v
+		}
+		a[i] = C.CString(s)
 	}
 	return (**C.char)(cArray)
 }
 
 func go2cStrPtr(str string) *C.char {
-	return C.CString(str)
+	s, err := Utf8ToGbk(str)
+	if err != nil {
+		s = str
+	}
+	return C.CString(s)
 }
 
 func go2cBool(b bool) C.int8_t {

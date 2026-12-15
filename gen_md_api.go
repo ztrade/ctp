@@ -6,14 +6,21 @@ import "C"
 import "unsafe"
 
 func CThostFtdcMdSpiCValue(ptr CThostFtdcMdSpi) C.mdSpi {
-	v := storeGoPtr(ptr)
-	p := C.md_new_spi(C.uint64_t(v))
+	p, _ := newCThostFtdcMdSpi(ptr)
 	return p
 }
 
+func newCThostFtdcMdSpi(ptr CThostFtdcMdSpi) (C.mdSpi, uint64) {
+	v := storeGoPtr(ptr)
+	p := C.md_new_spi(C.uint64_t(v))
+	return p, v
+}
+
 type CThostFtdcMdApi struct {
-	p   C.mdApi
-	spi C.mdSpi
+	p        C.mdApi
+	spi      C.mdSpi
+	spiID    uint64
+	flowPath *C.char
 }
 
 func MdCreateFtdcMdApi(pszFlowPath string, bIsUsingUdp bool, bIsMulticast bool, bIsProductionMode bool) *CThostFtdcMdApi {
@@ -24,6 +31,7 @@ func MdCreateFtdcMdApi(pszFlowPath string, bIsUsingUdp bool, bIsMulticast bool, 
 	cRet := C.md_create_ftdc_md_api(cpszFlowPath, cbIsUsingUdp, cbIsMulticast, cbIsProductionMode)
 	ret := new(CThostFtdcMdApi)
 	ret.p = cRet
+	ret.flowPath = cpszFlowPath
 	return ret
 }
 
@@ -34,20 +42,36 @@ func MdGetApiVersion() string {
 }
 
 func (a *CThostFtdcMdApi) Release() {
+	if a.p == nil {
+		return
+	}
 	C.md_release(a.p)
 
 	if a.spi != nil {
 		C.md_spi_free(a.spi)
+		deleteGoPtr(a.spiID)
 		a.spi = nil
+		a.spiID = 0
 	}
+	if a.flowPath != nil {
+		freeCStr(a.flowPath)
+		a.flowPath = nil
+	}
+	a.p = nil
 }
 
 func (a *CThostFtdcMdApi) Init() {
+	if a.p == nil {
+		return
+	}
 	C.md_init(a.p)
 
 }
 
 func (a *CThostFtdcMdApi) Join() int {
+	if a.p == nil {
+		return 0
+	}
 
 	ret := C.md_join(a.p)
 
@@ -55,6 +79,9 @@ func (a *CThostFtdcMdApi) Join() int {
 }
 
 func (a *CThostFtdcMdApi) GetTradingDay() string {
+	if a.p == nil {
+		return ""
+	}
 
 	ret := C.md_get_trading_day(a.p)
 
@@ -62,6 +89,9 @@ func (a *CThostFtdcMdApi) GetTradingDay() string {
 }
 
 func (a *CThostFtdcMdApi) RegisterFront(pszFrontAddress string) {
+	if a.p == nil {
+		return
+	}
 	cpszFrontAddress := go2cStrPtr(pszFrontAddress)
 	defer func() {
 		freeCStr(cpszFrontAddress)
@@ -71,6 +101,9 @@ func (a *CThostFtdcMdApi) RegisterFront(pszFrontAddress string) {
 }
 
 func (a *CThostFtdcMdApi) RegisterNameServer(pszNsAddress string) {
+	if a.p == nil {
+		return
+	}
 	cpszNsAddress := go2cStrPtr(pszNsAddress)
 	defer func() {
 		freeCStr(cpszNsAddress)
@@ -80,6 +113,9 @@ func (a *CThostFtdcMdApi) RegisterNameServer(pszNsAddress string) {
 }
 
 func (a *CThostFtdcMdApi) RegisterFensUserInfo(pFensUserInfo *CThostFtdcFensUserInfoField) {
+	if a.p == nil {
+		return
+	}
 	cpFensUserInfo := CThostFtdcFensUserInfoFieldCValue(pFensUserInfo)
 	defer func() {
 		C.free(unsafe.Pointer(cpFensUserInfo))
@@ -89,16 +125,24 @@ func (a *CThostFtdcMdApi) RegisterFensUserInfo(pFensUserInfo *CThostFtdcFensUser
 }
 
 func (a *CThostFtdcMdApi) RegisterSpi(pSpi CThostFtdcMdSpi) {
-	cpSpi := CThostFtdcMdSpiCValue(pSpi)
+	if a.p == nil {
+		return
+	}
+	cpSpi, spiID := newCThostFtdcMdSpi(pSpi)
 	C.md_register_spi(a.p, cpSpi)
 
 	if a.spi != nil {
 		C.md_spi_free(a.spi)
+		deleteGoPtr(a.spiID)
 	}
 	a.spi = cpSpi
+	a.spiID = spiID
 }
 
 func (a *CThostFtdcMdApi) SubscribeMarketData(strs []string) int {
+	if a.p == nil {
+		return 0
+	}
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -110,6 +154,9 @@ func (a *CThostFtdcMdApi) SubscribeMarketData(strs []string) int {
 }
 
 func (a *CThostFtdcMdApi) UnSubscribeMarketData(strs []string) int {
+	if a.p == nil {
+		return 0
+	}
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -121,6 +168,9 @@ func (a *CThostFtdcMdApi) UnSubscribeMarketData(strs []string) int {
 }
 
 func (a *CThostFtdcMdApi) SubscribeForQuoteRsp(strs []string) int {
+	if a.p == nil {
+		return 0
+	}
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -132,6 +182,9 @@ func (a *CThostFtdcMdApi) SubscribeForQuoteRsp(strs []string) int {
 }
 
 func (a *CThostFtdcMdApi) UnSubscribeForQuoteRsp(strs []string) int {
+	if a.p == nil {
+		return 0
+	}
 	cStr := go2cStrArray(strs)
 	nCount := C.int(len(strs))
 	defer func() {
@@ -143,6 +196,9 @@ func (a *CThostFtdcMdApi) UnSubscribeForQuoteRsp(strs []string) int {
 }
 
 func (a *CThostFtdcMdApi) ReqUserLogin(pReqUserLoginField *CThostFtdcReqUserLoginField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpReqUserLoginField := CThostFtdcReqUserLoginFieldCValue(pReqUserLoginField)
 	defer func() {
 		C.free(unsafe.Pointer(cpReqUserLoginField))
@@ -155,6 +211,9 @@ func (a *CThostFtdcMdApi) ReqUserLogin(pReqUserLoginField *CThostFtdcReqUserLogi
 }
 
 func (a *CThostFtdcMdApi) ReqUserLogout(pUserLogout *CThostFtdcUserLogoutField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpUserLogout := CThostFtdcUserLogoutFieldCValue(pUserLogout)
 	defer func() {
 		C.free(unsafe.Pointer(cpUserLogout))
@@ -167,6 +226,9 @@ func (a *CThostFtdcMdApi) ReqUserLogout(pUserLogout *CThostFtdcUserLogoutField, 
 }
 
 func (a *CThostFtdcMdApi) ReqQryMulticastInstrument(pQryMulticastInstrument *CThostFtdcQryMulticastInstrumentField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
 	cpQryMulticastInstrument := CThostFtdcQryMulticastInstrumentFieldCValue(pQryMulticastInstrument)
 	defer func() {
 		C.free(unsafe.Pointer(cpQryMulticastInstrument))

@@ -9,149 +9,149 @@ extern "C"{
 
   void tdOnHeartBeatWarning(uint64_t ptr,int nTimeLapse);
 
-  void tdOnRspAuthenticate(uint64_t ptr,CThostFtdcRspAuthenticateField * pRspAuthenticateField,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspAuthenticate(uint64_t ptr,CThostFtdcRspAuthenticateField * pRspAuthenticateField,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspUserLogin(uint64_t ptr,CThostFtdcRspUserLoginField * pRspUserLogin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspUserLogin(uint64_t ptr,CThostFtdcRspUserLoginField * pRspUserLogin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspUserLogout(uint64_t ptr,CThostFtdcUserLogoutField * pUserLogout,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspUserLogout(uint64_t ptr,CThostFtdcUserLogoutField * pUserLogout,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspUserPasswordUpdate(uint64_t ptr,CThostFtdcUserPasswordUpdateField * pUserPasswordUpdate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspUserPasswordUpdate(uint64_t ptr,CThostFtdcUserPasswordUpdateField * pUserPasswordUpdate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspTradingAccountPasswordUpdate(uint64_t ptr,CThostFtdcTradingAccountPasswordUpdateField * pTradingAccountPasswordUpdate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspTradingAccountPasswordUpdate(uint64_t ptr,CThostFtdcTradingAccountPasswordUpdateField * pTradingAccountPasswordUpdate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspUserAuthMethod(uint64_t ptr,CThostFtdcRspUserAuthMethodField * pRspUserAuthMethod,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspUserAuthMethod(uint64_t ptr,CThostFtdcRspUserAuthMethodField * pRspUserAuthMethod,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspGenUserCaptcha(uint64_t ptr,CThostFtdcRspGenUserCaptchaField * pRspGenUserCaptcha,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspGenUserCaptcha(uint64_t ptr,CThostFtdcRspGenUserCaptchaField * pRspGenUserCaptcha,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspGenUserText(uint64_t ptr,CThostFtdcRspGenUserTextField * pRspGenUserText,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspGenUserText(uint64_t ptr,CThostFtdcRspGenUserTextField * pRspGenUserText,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspOrderInsert(uint64_t ptr,CThostFtdcInputOrderField * pInputOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspOrderInsert(uint64_t ptr,CThostFtdcInputOrderField * pInputOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspParkedOrderInsert(uint64_t ptr,CThostFtdcParkedOrderField * pParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspParkedOrderInsert(uint64_t ptr,CThostFtdcParkedOrderField * pParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspParkedOrderAction(uint64_t ptr,CThostFtdcParkedOrderActionField * pParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspParkedOrderAction(uint64_t ptr,CThostFtdcParkedOrderActionField * pParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspOrderAction(uint64_t ptr,CThostFtdcInputOrderActionField * pInputOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspOrderAction(uint64_t ptr,CThostFtdcInputOrderActionField * pInputOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryMaxOrderVolume(uint64_t ptr,CThostFtdcQryMaxOrderVolumeField * pQryMaxOrderVolume,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryMaxOrderVolume(uint64_t ptr,CThostFtdcQryMaxOrderVolumeField * pQryMaxOrderVolume,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspSettlementInfoConfirm(uint64_t ptr,CThostFtdcSettlementInfoConfirmField * pSettlementInfoConfirm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspSettlementInfoConfirm(uint64_t ptr,CThostFtdcSettlementInfoConfirmField * pSettlementInfoConfirm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspRemoveParkedOrder(uint64_t ptr,CThostFtdcRemoveParkedOrderField * pRemoveParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspRemoveParkedOrder(uint64_t ptr,CThostFtdcRemoveParkedOrderField * pRemoveParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspRemoveParkedOrderAction(uint64_t ptr,CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspRemoveParkedOrderAction(uint64_t ptr,CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspExecOrderInsert(uint64_t ptr,CThostFtdcInputExecOrderField * pInputExecOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspExecOrderInsert(uint64_t ptr,CThostFtdcInputExecOrderField * pInputExecOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspExecOrderAction(uint64_t ptr,CThostFtdcInputExecOrderActionField * pInputExecOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspExecOrderAction(uint64_t ptr,CThostFtdcInputExecOrderActionField * pInputExecOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspForQuoteInsert(uint64_t ptr,CThostFtdcInputForQuoteField * pInputForQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspForQuoteInsert(uint64_t ptr,CThostFtdcInputForQuoteField * pInputForQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQuoteInsert(uint64_t ptr,CThostFtdcInputQuoteField * pInputQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQuoteInsert(uint64_t ptr,CThostFtdcInputQuoteField * pInputQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQuoteAction(uint64_t ptr,CThostFtdcInputQuoteActionField * pInputQuoteAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQuoteAction(uint64_t ptr,CThostFtdcInputQuoteActionField * pInputQuoteAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspBatchOrderAction(uint64_t ptr,CThostFtdcInputBatchOrderActionField * pInputBatchOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspBatchOrderAction(uint64_t ptr,CThostFtdcInputBatchOrderActionField * pInputBatchOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspOptionSelfCloseInsert(uint64_t ptr,CThostFtdcInputOptionSelfCloseField * pInputOptionSelfClose,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspOptionSelfCloseInsert(uint64_t ptr,CThostFtdcInputOptionSelfCloseField * pInputOptionSelfClose,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspOptionSelfCloseAction(uint64_t ptr,CThostFtdcInputOptionSelfCloseActionField * pInputOptionSelfCloseAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspOptionSelfCloseAction(uint64_t ptr,CThostFtdcInputOptionSelfCloseActionField * pInputOptionSelfCloseAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspCombActionInsert(uint64_t ptr,CThostFtdcInputCombActionField * pInputCombAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspCombActionInsert(uint64_t ptr,CThostFtdcInputCombActionField * pInputCombAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryOrder(uint64_t ptr,CThostFtdcOrderField * pOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryOrder(uint64_t ptr,CThostFtdcOrderField * pOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTrade(uint64_t ptr,CThostFtdcTradeField * pTrade,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTrade(uint64_t ptr,CThostFtdcTradeField * pTrade,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorPosition(uint64_t ptr,CThostFtdcInvestorPositionField * pInvestorPosition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorPosition(uint64_t ptr,CThostFtdcInvestorPositionField * pInvestorPosition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTradingAccount(uint64_t ptr,CThostFtdcTradingAccountField * pTradingAccount,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTradingAccount(uint64_t ptr,CThostFtdcTradingAccountField * pTradingAccount,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestor(uint64_t ptr,CThostFtdcInvestorField * pInvestor,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestor(uint64_t ptr,CThostFtdcInvestorField * pInvestor,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTradingCode(uint64_t ptr,CThostFtdcTradingCodeField * pTradingCode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTradingCode(uint64_t ptr,CThostFtdcTradingCodeField * pTradingCode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInstrumentMarginRate(uint64_t ptr,CThostFtdcInstrumentMarginRateField * pInstrumentMarginRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInstrumentMarginRate(uint64_t ptr,CThostFtdcInstrumentMarginRateField * pInstrumentMarginRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInstrumentCommissionRate(uint64_t ptr,CThostFtdcInstrumentCommissionRateField * pInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInstrumentCommissionRate(uint64_t ptr,CThostFtdcInstrumentCommissionRateField * pInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryUserSession(uint64_t ptr,CThostFtdcUserSessionField * pUserSession,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryUserSession(uint64_t ptr,CThostFtdcUserSessionField * pUserSession,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryExchange(uint64_t ptr,CThostFtdcExchangeField * pExchange,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryExchange(uint64_t ptr,CThostFtdcExchangeField * pExchange,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryProduct(uint64_t ptr,CThostFtdcProductField * pProduct,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryProduct(uint64_t ptr,CThostFtdcProductField * pProduct,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInstrument(uint64_t ptr,CThostFtdcInstrumentField * pInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInstrument(uint64_t ptr,CThostFtdcInstrumentField * pInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryDepthMarketData(uint64_t ptr,CThostFtdcDepthMarketDataField * pDepthMarketData,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryDepthMarketData(uint64_t ptr,CThostFtdcDepthMarketDataField * pDepthMarketData,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTraderOffer(uint64_t ptr,CThostFtdcTraderOfferField * pTraderOffer,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTraderOffer(uint64_t ptr,CThostFtdcTraderOfferField * pTraderOffer,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySettlementInfo(uint64_t ptr,CThostFtdcSettlementInfoField * pSettlementInfo,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySettlementInfo(uint64_t ptr,CThostFtdcSettlementInfoField * pSettlementInfo,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTransferBank(uint64_t ptr,CThostFtdcTransferBankField * pTransferBank,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTransferBank(uint64_t ptr,CThostFtdcTransferBankField * pTransferBank,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorPositionDetail(uint64_t ptr,CThostFtdcInvestorPositionDetailField * pInvestorPositionDetail,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorPositionDetail(uint64_t ptr,CThostFtdcInvestorPositionDetailField * pInvestorPositionDetail,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryNotice(uint64_t ptr,CThostFtdcNoticeField * pNotice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryNotice(uint64_t ptr,CThostFtdcNoticeField * pNotice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySettlementInfoConfirm(uint64_t ptr,CThostFtdcSettlementInfoConfirmField * pSettlementInfoConfirm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySettlementInfoConfirm(uint64_t ptr,CThostFtdcSettlementInfoConfirmField * pSettlementInfoConfirm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorPositionCombineDetail(uint64_t ptr,CThostFtdcInvestorPositionCombineDetailField * pInvestorPositionCombineDetail,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorPositionCombineDetail(uint64_t ptr,CThostFtdcInvestorPositionCombineDetailField * pInvestorPositionCombineDetail,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryCFMMCTradingAccountKey(uint64_t ptr,CThostFtdcCFMMCTradingAccountKeyField * pCFMMCTradingAccountKey,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryCFMMCTradingAccountKey(uint64_t ptr,CThostFtdcCFMMCTradingAccountKeyField * pCFMMCTradingAccountKey,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryEWarrantOffset(uint64_t ptr,CThostFtdcEWarrantOffsetField * pEWarrantOffset,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryEWarrantOffset(uint64_t ptr,CThostFtdcEWarrantOffsetField * pEWarrantOffset,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorProductGroupMargin(uint64_t ptr,CThostFtdcInvestorProductGroupMarginField * pInvestorProductGroupMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorProductGroupMargin(uint64_t ptr,CThostFtdcInvestorProductGroupMarginField * pInvestorProductGroupMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryExchangeMarginRate(uint64_t ptr,CThostFtdcExchangeMarginRateField * pExchangeMarginRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryExchangeMarginRate(uint64_t ptr,CThostFtdcExchangeMarginRateField * pExchangeMarginRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryExchangeMarginRateAdjust(uint64_t ptr,CThostFtdcExchangeMarginRateAdjustField * pExchangeMarginRateAdjust,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryExchangeMarginRateAdjust(uint64_t ptr,CThostFtdcExchangeMarginRateAdjustField * pExchangeMarginRateAdjust,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryExchangeRate(uint64_t ptr,CThostFtdcExchangeRateField * pExchangeRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryExchangeRate(uint64_t ptr,CThostFtdcExchangeRateField * pExchangeRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySecAgentACIDMap(uint64_t ptr,CThostFtdcSecAgentACIDMapField * pSecAgentACIDMap,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySecAgentACIDMap(uint64_t ptr,CThostFtdcSecAgentACIDMapField * pSecAgentACIDMap,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryProductExchRate(uint64_t ptr,CThostFtdcProductExchRateField * pProductExchRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryProductExchRate(uint64_t ptr,CThostFtdcProductExchRateField * pProductExchRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryProductGroup(uint64_t ptr,CThostFtdcProductGroupField * pProductGroup,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryProductGroup(uint64_t ptr,CThostFtdcProductGroupField * pProductGroup,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryMMInstrumentCommissionRate(uint64_t ptr,CThostFtdcMMInstrumentCommissionRateField * pMMInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryMMInstrumentCommissionRate(uint64_t ptr,CThostFtdcMMInstrumentCommissionRateField * pMMInstrumentCommissionRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryMMOptionInstrCommRate(uint64_t ptr,CThostFtdcMMOptionInstrCommRateField * pMMOptionInstrCommRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryMMOptionInstrCommRate(uint64_t ptr,CThostFtdcMMOptionInstrCommRateField * pMMOptionInstrCommRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInstrumentOrderCommRate(uint64_t ptr,CThostFtdcInstrumentOrderCommRateField * pInstrumentOrderCommRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInstrumentOrderCommRate(uint64_t ptr,CThostFtdcInstrumentOrderCommRateField * pInstrumentOrderCommRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySecAgentTradingAccount(uint64_t ptr,CThostFtdcTradingAccountField * pTradingAccount,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySecAgentTradingAccount(uint64_t ptr,CThostFtdcTradingAccountField * pTradingAccount,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySecAgentCheckMode(uint64_t ptr,CThostFtdcSecAgentCheckModeField * pSecAgentCheckMode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySecAgentCheckMode(uint64_t ptr,CThostFtdcSecAgentCheckModeField * pSecAgentCheckMode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySecAgentTradeInfo(uint64_t ptr,CThostFtdcSecAgentTradeInfoField * pSecAgentTradeInfo,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySecAgentTradeInfo(uint64_t ptr,CThostFtdcSecAgentTradeInfoField * pSecAgentTradeInfo,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryOptionInstrTradeCost(uint64_t ptr,CThostFtdcOptionInstrTradeCostField * pOptionInstrTradeCost,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryOptionInstrTradeCost(uint64_t ptr,CThostFtdcOptionInstrTradeCostField * pOptionInstrTradeCost,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryOptionInstrCommRate(uint64_t ptr,CThostFtdcOptionInstrCommRateField * pOptionInstrCommRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryOptionInstrCommRate(uint64_t ptr,CThostFtdcOptionInstrCommRateField * pOptionInstrCommRate,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryExecOrder(uint64_t ptr,CThostFtdcExecOrderField * pExecOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryExecOrder(uint64_t ptr,CThostFtdcExecOrderField * pExecOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryForQuote(uint64_t ptr,CThostFtdcForQuoteField * pForQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryForQuote(uint64_t ptr,CThostFtdcForQuoteField * pForQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryQuote(uint64_t ptr,CThostFtdcQuoteField * pQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryQuote(uint64_t ptr,CThostFtdcQuoteField * pQuote,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryOptionSelfClose(uint64_t ptr,CThostFtdcOptionSelfCloseField * pOptionSelfClose,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryOptionSelfClose(uint64_t ptr,CThostFtdcOptionSelfCloseField * pOptionSelfClose,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestUnit(uint64_t ptr,CThostFtdcInvestUnitField * pInvestUnit,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestUnit(uint64_t ptr,CThostFtdcInvestUnitField * pInvestUnit,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryCombInstrumentGuard(uint64_t ptr,CThostFtdcCombInstrumentGuardField * pCombInstrumentGuard,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryCombInstrumentGuard(uint64_t ptr,CThostFtdcCombInstrumentGuardField * pCombInstrumentGuard,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryCombAction(uint64_t ptr,CThostFtdcCombActionField * pCombAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryCombAction(uint64_t ptr,CThostFtdcCombActionField * pCombAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTransferSerial(uint64_t ptr,CThostFtdcTransferSerialField * pTransferSerial,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTransferSerial(uint64_t ptr,CThostFtdcTransferSerialField * pTransferSerial,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryAccountregister(uint64_t ptr,CThostFtdcAccountregisterField * pAccountregister,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryAccountregister(uint64_t ptr,CThostFtdcAccountregisterField * pAccountregister,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspError(uint64_t ptr,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspError(uint64_t ptr,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRtnOrder(uint64_t ptr,CThostFtdcOrderField * pOrder);
 
@@ -199,19 +199,19 @@ extern "C"{
 
   void tdOnErrRtnCombActionInsert(uint64_t ptr,CThostFtdcInputCombActionField * pInputCombAction,CThostFtdcRspInfoField * pRspInfo);
 
-  void tdOnRspQryContractBank(uint64_t ptr,CThostFtdcContractBankField * pContractBank,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryContractBank(uint64_t ptr,CThostFtdcContractBankField * pContractBank,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryParkedOrder(uint64_t ptr,CThostFtdcParkedOrderField * pParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryParkedOrder(uint64_t ptr,CThostFtdcParkedOrderField * pParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryParkedOrderAction(uint64_t ptr,CThostFtdcParkedOrderActionField * pParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryParkedOrderAction(uint64_t ptr,CThostFtdcParkedOrderActionField * pParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryTradingNotice(uint64_t ptr,CThostFtdcTradingNoticeField * pTradingNotice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryTradingNotice(uint64_t ptr,CThostFtdcTradingNoticeField * pTradingNotice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryBrokerTradingParams(uint64_t ptr,CThostFtdcBrokerTradingParamsField * pBrokerTradingParams,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryBrokerTradingParams(uint64_t ptr,CThostFtdcBrokerTradingParamsField * pBrokerTradingParams,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryBrokerTradingAlgos(uint64_t ptr,CThostFtdcBrokerTradingAlgosField * pBrokerTradingAlgos,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryBrokerTradingAlgos(uint64_t ptr,CThostFtdcBrokerTradingAlgosField * pBrokerTradingAlgos,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQueryCFMMCTradingAccountToken(uint64_t ptr,CThostFtdcQueryCFMMCTradingAccountTokenField * pQueryCFMMCTradingAccountToken,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQueryCFMMCTradingAccountToken(uint64_t ptr,CThostFtdcQueryCFMMCTradingAccountTokenField * pQueryCFMMCTradingAccountToken,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRtnFromBankToFutureByBank(uint64_t ptr,CThostFtdcRspTransferField * pRspTransfer);
 
@@ -245,11 +245,11 @@ extern "C"{
 
   void tdOnRtnRepealFromFutureToBankByFuture(uint64_t ptr,CThostFtdcRspRepealField * pRspRepeal);
 
-  void tdOnRspFromBankToFutureByFuture(uint64_t ptr,CThostFtdcReqTransferField * pReqTransfer,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspFromBankToFutureByFuture(uint64_t ptr,CThostFtdcReqTransferField * pReqTransfer,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspFromFutureToBankByFuture(uint64_t ptr,CThostFtdcReqTransferField * pReqTransfer,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspFromFutureToBankByFuture(uint64_t ptr,CThostFtdcReqTransferField * pReqTransfer,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQueryBankAccountMoneyByFuture(uint64_t ptr,CThostFtdcReqQueryAccountField * pReqQueryAccount,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQueryBankAccountMoneyByFuture(uint64_t ptr,CThostFtdcReqQueryAccountField * pReqQueryAccount,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRtnOpenAccountByBank(uint64_t ptr,CThostFtdcOpenAccountField * pOpenAccount);
 
@@ -257,71 +257,71 @@ extern "C"{
 
   void tdOnRtnChangeAccountByBank(uint64_t ptr,CThostFtdcChangeAccountField * pChangeAccount);
 
-  void tdOnRspQryClassifiedInstrument(uint64_t ptr,CThostFtdcInstrumentField * pInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryClassifiedInstrument(uint64_t ptr,CThostFtdcInstrumentField * pInstrument,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryCombPromotionParam(uint64_t ptr,CThostFtdcCombPromotionParamField * pCombPromotionParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryCombPromotionParam(uint64_t ptr,CThostFtdcCombPromotionParamField * pCombPromotionParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRiskSettleInvstPosition(uint64_t ptr,CThostFtdcRiskSettleInvstPositionField * pRiskSettleInvstPosition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRiskSettleInvstPosition(uint64_t ptr,CThostFtdcRiskSettleInvstPositionField * pRiskSettleInvstPosition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRiskSettleProductStatus(uint64_t ptr,CThostFtdcRiskSettleProductStatusField * pRiskSettleProductStatus,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRiskSettleProductStatus(uint64_t ptr,CThostFtdcRiskSettleProductStatusField * pRiskSettleProductStatus,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMFutureParameter(uint64_t ptr,CThostFtdcSPBMFutureParameterField * pSPBMFutureParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMFutureParameter(uint64_t ptr,CThostFtdcSPBMFutureParameterField * pSPBMFutureParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMOptionParameter(uint64_t ptr,CThostFtdcSPBMOptionParameterField * pSPBMOptionParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMOptionParameter(uint64_t ptr,CThostFtdcSPBMOptionParameterField * pSPBMOptionParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMIntraParameter(uint64_t ptr,CThostFtdcSPBMIntraParameterField * pSPBMIntraParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMIntraParameter(uint64_t ptr,CThostFtdcSPBMIntraParameterField * pSPBMIntraParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMInterParameter(uint64_t ptr,CThostFtdcSPBMInterParameterField * pSPBMInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMInterParameter(uint64_t ptr,CThostFtdcSPBMInterParameterField * pSPBMInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMPortfDefinition(uint64_t ptr,CThostFtdcSPBMPortfDefinitionField * pSPBMPortfDefinition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMPortfDefinition(uint64_t ptr,CThostFtdcSPBMPortfDefinitionField * pSPBMPortfDefinition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMInvestorPortfDef(uint64_t ptr,CThostFtdcSPBMInvestorPortfDefField * pSPBMInvestorPortfDef,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMInvestorPortfDef(uint64_t ptr,CThostFtdcSPBMInvestorPortfDefField * pSPBMInvestorPortfDef,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorPortfMarginRatio(uint64_t ptr,CThostFtdcInvestorPortfMarginRatioField * pInvestorPortfMarginRatio,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorPortfMarginRatio(uint64_t ptr,CThostFtdcInvestorPortfMarginRatioField * pInvestorPortfMarginRatio,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorProdSPBMDetail(uint64_t ptr,CThostFtdcInvestorProdSPBMDetailField * pInvestorProdSPBMDetail,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorProdSPBMDetail(uint64_t ptr,CThostFtdcInvestorProdSPBMDetailField * pInvestorProdSPBMDetail,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorCommoditySPMMMargin(uint64_t ptr,CThostFtdcInvestorCommoditySPMMMarginField * pInvestorCommoditySPMMMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorCommoditySPMMMargin(uint64_t ptr,CThostFtdcInvestorCommoditySPMMMarginField * pInvestorCommoditySPMMMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorCommodityGroupSPMMMargin(uint64_t ptr,CThostFtdcInvestorCommodityGroupSPMMMarginField * pInvestorCommodityGroupSPMMMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorCommodityGroupSPMMMargin(uint64_t ptr,CThostFtdcInvestorCommodityGroupSPMMMarginField * pInvestorCommodityGroupSPMMMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPMMInstParam(uint64_t ptr,CThostFtdcSPMMInstParamField * pSPMMInstParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPMMInstParam(uint64_t ptr,CThostFtdcSPMMInstParamField * pSPMMInstParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPMMProductParam(uint64_t ptr,CThostFtdcSPMMProductParamField * pSPMMProductParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPMMProductParam(uint64_t ptr,CThostFtdcSPMMProductParamField * pSPMMProductParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQrySPBMAddOnInterParameter(uint64_t ptr,CThostFtdcSPBMAddOnInterParameterField * pSPBMAddOnInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQrySPBMAddOnInterParameter(uint64_t ptr,CThostFtdcSPBMAddOnInterParameterField * pSPBMAddOnInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRCAMSCombProductInfo(uint64_t ptr,CThostFtdcRCAMSCombProductInfoField * pRCAMSCombProductInfo,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRCAMSCombProductInfo(uint64_t ptr,CThostFtdcRCAMSCombProductInfoField * pRCAMSCombProductInfo,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRCAMSInstrParameter(uint64_t ptr,CThostFtdcRCAMSInstrParameterField * pRCAMSInstrParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRCAMSInstrParameter(uint64_t ptr,CThostFtdcRCAMSInstrParameterField * pRCAMSInstrParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRCAMSIntraParameter(uint64_t ptr,CThostFtdcRCAMSIntraParameterField * pRCAMSIntraParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRCAMSIntraParameter(uint64_t ptr,CThostFtdcRCAMSIntraParameterField * pRCAMSIntraParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRCAMSInterParameter(uint64_t ptr,CThostFtdcRCAMSInterParameterField * pRCAMSInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRCAMSInterParameter(uint64_t ptr,CThostFtdcRCAMSInterParameterField * pRCAMSInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRCAMSShortOptAdjustParam(uint64_t ptr,CThostFtdcRCAMSShortOptAdjustParamField * pRCAMSShortOptAdjustParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRCAMSShortOptAdjustParam(uint64_t ptr,CThostFtdcRCAMSShortOptAdjustParamField * pRCAMSShortOptAdjustParam,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRCAMSInvestorCombPosition(uint64_t ptr,CThostFtdcRCAMSInvestorCombPositionField * pRCAMSInvestorCombPosition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRCAMSInvestorCombPosition(uint64_t ptr,CThostFtdcRCAMSInvestorCombPositionField * pRCAMSInvestorCombPosition,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorProdRCAMSMargin(uint64_t ptr,CThostFtdcInvestorProdRCAMSMarginField * pInvestorProdRCAMSMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorProdRCAMSMargin(uint64_t ptr,CThostFtdcInvestorProdRCAMSMarginField * pInvestorProdRCAMSMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRULEInstrParameter(uint64_t ptr,CThostFtdcRULEInstrParameterField * pRULEInstrParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRULEInstrParameter(uint64_t ptr,CThostFtdcRULEInstrParameterField * pRULEInstrParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRULEIntraParameter(uint64_t ptr,CThostFtdcRULEIntraParameterField * pRULEIntraParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRULEIntraParameter(uint64_t ptr,CThostFtdcRULEIntraParameterField * pRULEIntraParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryRULEInterParameter(uint64_t ptr,CThostFtdcRULEInterParameterField * pRULEInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryRULEInterParameter(uint64_t ptr,CThostFtdcRULEInterParameterField * pRULEInterParameter,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorProdRULEMargin(uint64_t ptr,CThostFtdcInvestorProdRULEMarginField * pInvestorProdRULEMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorProdRULEMargin(uint64_t ptr,CThostFtdcInvestorProdRULEMarginField * pInvestorProdRULEMargin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorPortfSetting(uint64_t ptr,CThostFtdcInvestorPortfSettingField * pInvestorPortfSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorPortfSetting(uint64_t ptr,CThostFtdcInvestorPortfSettingField * pInvestorPortfSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryInvestorInfoCommRec(uint64_t ptr,CThostFtdcInvestorInfoCommRecField * pInvestorInfoCommRec,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryInvestorInfoCommRec(uint64_t ptr,CThostFtdcInvestorInfoCommRecField * pInvestorInfoCommRec,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspQryCombLeg(uint64_t ptr,CThostFtdcCombLegField * pCombLeg,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryCombLeg(uint64_t ptr,CThostFtdcCombLegField * pCombLeg,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
-  void tdOnRspCancelOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspCancelOffsetSetting(uint64_t ptr,CThostFtdcInputOffsetSettingField * pInputOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRtnOffsetSetting(uint64_t ptr,CThostFtdcOffsetSettingField * pOffsetSetting);
 
@@ -329,7 +329,7 @@ extern "C"{
 
   void tdOnErrRtnCancelOffsetSetting(uint64_t ptr,CThostFtdcCancelOffsetSettingField * pCancelOffsetSetting,CThostFtdcRspInfoField * pRspInfo);
 
-  void tdOnRspQryOffsetSetting(uint64_t ptr,CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+  void tdOnRspQryOffsetSetting(uint64_t ptr,CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
 }
 
