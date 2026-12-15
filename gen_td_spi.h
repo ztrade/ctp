@@ -17,6 +17,8 @@ public:
 
   virtual void OnRspAuthenticate(CThostFtdcRspAuthenticateField * pRspAuthenticateField,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
+  virtual void OnRtnPrivateSeqNo(int nSeqNo);
+
   virtual void OnRspUserLogin(CThostFtdcRspUserLoginField * pRspUserLogin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
   virtual void OnRspUserLogout(CThostFtdcUserLogoutField * pUserLogout,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
@@ -46,6 +48,8 @@ public:
   virtual void OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrderField * pRemoveParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
   virtual void OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspQryMaxOrderVolumeWithPrice(CThostFtdcQryMaxOrderVolumeWithPriceField * pQryMaxOrderVolumeWithPrice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
   virtual void OnRspExecOrderInsert(CThostFtdcInputExecOrderField * pInputExecOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
@@ -336,6 +340,38 @@ public:
   virtual void OnErrRtnCancelOffsetSetting(CThostFtdcCancelOffsetSettingField * pCancelOffsetSetting,CThostFtdcRspInfoField * pRspInfo);
 
   virtual void OnRspQryOffsetSetting(CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspGenSMSCode(CThostFtdcRspGenSMSCodeField * pRspGenSMSCode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspSpdApply(CThostFtdcInputSpdApplyField * pInputSpdApply,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspSpdApplyAction(CThostFtdcInputSpdApplyActionField * pInputSpdApplyAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspQrySpdApply(CThostFtdcSpdApplyField * pSpdApply,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRtnSpdApply(CThostFtdcSpdApplyField * pSpdApply);
+
+  virtual void OnErrRtnSpdApply(CThostFtdcInputSpdApplyField * pInputSpdApply,CThostFtdcRspInfoField * pRspInfo);
+
+  virtual void OnErrRtnSpdApplyAction(CThostFtdcSpdApplyActionField * pSpdApplyAction,CThostFtdcRspInfoField * pRspInfo);
+
+  virtual void OnRspHedgeCfm(CThostFtdcInputHedgeCfmField * pInputHedgeCfm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspHedgeCfmAction(CThostFtdcInputHedgeCfmActionField * pInputHedgeCfmAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRspQryHedgeCfm(CThostFtdcHedgeCfmField * pHedgeCfm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
+
+  virtual void OnRtnHedgeCfm(CThostFtdcHedgeCfmField * pHedgeCfm);
+
+  virtual void OnErrRtnHedgeCfm(CThostFtdcInputHedgeCfmField * pInputHedgeCfm,CThostFtdcRspInfoField * pRspInfo);
+
+  virtual void OnErrRtnHedgeCfmAction(CThostFtdcHedgeCfmActionField * pHedgeCfmAction,CThostFtdcRspInfoField * pRspInfo);
+
+  virtual void OnRtnParkedOrder(CThostFtdcParkedOrderField * pParkedOrder);
+
+  virtual void OnRtnParkedOrderAction(CThostFtdcParkedOrderActionField * pParkedOrderAction);
+
+  virtual void OnRspQryInstrTradeLimit(CThostFtdcInstrTradeLimitField * pInstrTradeLimit,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast);
 
 
 private:

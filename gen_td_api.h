@@ -26,7 +26,7 @@ void td_register_front(tdApi a, char * pszFrontAddress);
 void td_register_name_server(tdApi a, char * pszNsAddress);
 void td_register_fens_user_info(tdApi a, CThostFtdcFensUserInfoField * pFensUserInfo);
 void td_register_spi(tdApi a, tdSpi s);
-void td_subscribe_private_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType);
+void td_subscribe_private_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType, int nSeqNo);
 void td_subscribe_public_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType);
 int td_req_authenticate(tdApi a, CThostFtdcReqAuthenticateField * pReqAuthenticateField, int nRequestID);
 int td_register_user_system_info(tdApi a, CThostFtdcUserSystemInfoField * pUserSystemInfo);
@@ -51,6 +51,7 @@ int td_req_qry_max_order_volume(tdApi a, CThostFtdcQryMaxOrderVolumeField * pQry
 int td_req_settlement_info_confirm(tdApi a, CThostFtdcSettlementInfoConfirmField * pSettlementInfoConfirm, int nRequestID);
 int td_req_remove_parked_order(tdApi a, CThostFtdcRemoveParkedOrderField * pRemoveParkedOrder, int nRequestID);
 int td_req_remove_parked_order_action(tdApi a, CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction, int nRequestID);
+int td_req_qry_max_order_volume_with_price(tdApi a, CThostFtdcQryMaxOrderVolumeWithPriceField * pQryMaxOrderVolumeWithPrice, int nRequestID);
 int td_req_exec_order_insert(tdApi a, CThostFtdcInputExecOrderField * pInputExecOrder, int nRequestID);
 int td_req_exec_order_action(tdApi a, CThostFtdcInputExecOrderActionField * pInputExecOrderAction, int nRequestID);
 int td_req_for_quote_insert(tdApi a, CThostFtdcInputForQuoteField * pInputForQuote, int nRequestID);
@@ -150,6 +151,14 @@ int td_req_qry_comb_leg(tdApi a, CThostFtdcQryCombLegField * pQryCombLeg, int nR
 int td_req_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pInputOffsetSetting, int nRequestID);
 int td_req_cancel_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pInputOffsetSetting, int nRequestID);
 int td_req_qry_offset_setting(tdApi a, CThostFtdcQryOffsetSettingField * pQryOffsetSetting, int nRequestID);
+int td_req_gen_s_m_s_code(tdApi a, CThostFtdcReqGenSMSCodeField * pReqGenSMSCode, int nRequestID);
+int td_req_spd_apply(tdApi a, CThostFtdcInputSpdApplyField * pInputSpdApply, int nRequestID);
+int td_req_spd_apply_action(tdApi a, CThostFtdcInputSpdApplyActionField * pInputSpdApplyAction, int nRequestID);
+int td_req_qry_spd_apply(tdApi a, CThostFtdcQrySpdApplyField * pQrySpdApply, int nRequestID);
+int td_req_hedge_cfm(tdApi a, CThostFtdcInputHedgeCfmField * pInputHedgeCfm, int nRequestID);
+int td_req_hedge_cfm_action(tdApi a, CThostFtdcInputHedgeCfmActionField * pInputHedgeCfmAction, int nRequestID);
+int td_req_qry_hedge_cfm(tdApi a, CThostFtdcQryHedgeCfmField * pQryHedgeCfm, int nRequestID);
+int td_req_qry_instr_trade_limit(tdApi a, CThostFtdcQryInstrTradeLimitField * pQryInstrTradeLimit, int nRequestID);
 
 #ifdef  __cplusplus
 };

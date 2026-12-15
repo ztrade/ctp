@@ -11,6 +11,8 @@ extern "C"{
 
   void tdOnRspAuthenticate(uint64_t ptr,CThostFtdcRspAuthenticateField * pRspAuthenticateField,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
+  void tdOnRtnPrivateSeqNo(uint64_t ptr,int nSeqNo);
+
   void tdOnRspUserLogin(uint64_t ptr,CThostFtdcRspUserLoginField * pRspUserLogin,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRspUserLogout(uint64_t ptr,CThostFtdcUserLogoutField * pUserLogout,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
@@ -40,6 +42,8 @@ extern "C"{
   void tdOnRspRemoveParkedOrder(uint64_t ptr,CThostFtdcRemoveParkedOrderField * pRemoveParkedOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRspRemoveParkedOrderAction(uint64_t ptr,CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRspQryMaxOrderVolumeWithPrice(uint64_t ptr,CThostFtdcQryMaxOrderVolumeWithPriceField * pQryMaxOrderVolumeWithPrice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
   void tdOnRspExecOrderInsert(uint64_t ptr,CThostFtdcInputExecOrderField * pInputExecOrder,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
@@ -331,6 +335,38 @@ extern "C"{
 
   void tdOnRspQryOffsetSetting(uint64_t ptr,CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
 
+  void tdOnRspGenSMSCode(uint64_t ptr,CThostFtdcRspGenSMSCodeField * pRspGenSMSCode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRspSpdApply(uint64_t ptr,CThostFtdcInputSpdApplyField * pInputSpdApply,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRspSpdApplyAction(uint64_t ptr,CThostFtdcInputSpdApplyActionField * pInputSpdApplyAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRspQrySpdApply(uint64_t ptr,CThostFtdcSpdApplyField * pSpdApply,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRtnSpdApply(uint64_t ptr,CThostFtdcSpdApplyField * pSpdApply);
+
+  void tdOnErrRtnSpdApply(uint64_t ptr,CThostFtdcInputSpdApplyField * pInputSpdApply,CThostFtdcRspInfoField * pRspInfo);
+
+  void tdOnErrRtnSpdApplyAction(uint64_t ptr,CThostFtdcSpdApplyActionField * pSpdApplyAction,CThostFtdcRspInfoField * pRspInfo);
+
+  void tdOnRspHedgeCfm(uint64_t ptr,CThostFtdcInputHedgeCfmField * pInputHedgeCfm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRspHedgeCfmAction(uint64_t ptr,CThostFtdcInputHedgeCfmActionField * pInputHedgeCfmAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRspQryHedgeCfm(uint64_t ptr,CThostFtdcHedgeCfmField * pHedgeCfm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
+  void tdOnRtnHedgeCfm(uint64_t ptr,CThostFtdcHedgeCfmField * pHedgeCfm);
+
+  void tdOnErrRtnHedgeCfm(uint64_t ptr,CThostFtdcInputHedgeCfmField * pInputHedgeCfm,CThostFtdcRspInfoField * pRspInfo);
+
+  void tdOnErrRtnHedgeCfmAction(uint64_t ptr,CThostFtdcHedgeCfmActionField * pHedgeCfmAction,CThostFtdcRspInfoField * pRspInfo);
+
+  void tdOnRtnParkedOrder(uint64_t ptr,CThostFtdcParkedOrderField * pParkedOrder);
+
+  void tdOnRtnParkedOrderAction(uint64_t ptr,CThostFtdcParkedOrderActionField * pParkedOrderAction);
+
+  void tdOnRspQryInstrTradeLimit(uint64_t ptr,CThostFtdcInstrTradeLimitField * pInstrTradeLimit,CThostFtdcRspInfoField * pRspInfo,int nRequestID,int8_t bIsLast);
+
 }
 
 CThostFtdcTraderSpiImpl::CThostFtdcTraderSpiImpl(uint64_t ptr):ptr(ptr){
@@ -361,6 +397,12 @@ void CThostFtdcTraderSpiImpl::OnHeartBeatWarning(int nTimeLapse)
 void CThostFtdcTraderSpiImpl::OnRspAuthenticate(CThostFtdcRspAuthenticateField * pRspAuthenticateField,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
 {
   tdOnRspAuthenticate(ptr,pRspAuthenticateField,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRtnPrivateSeqNo(int nSeqNo)
+{
+  tdOnRtnPrivateSeqNo(ptr,nSeqNo);
 
 }
 
@@ -451,6 +493,12 @@ void CThostFtdcTraderSpiImpl::OnRspRemoveParkedOrder(CThostFtdcRemoveParkedOrder
 void CThostFtdcTraderSpiImpl::OnRspRemoveParkedOrderAction(CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
 {
   tdOnRspRemoveParkedOrderAction(ptr,pRemoveParkedOrderAction,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspQryMaxOrderVolumeWithPrice(CThostFtdcQryMaxOrderVolumeWithPriceField * pQryMaxOrderVolumeWithPrice,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspQryMaxOrderVolumeWithPrice(ptr,pQryMaxOrderVolumeWithPrice,pRspInfo,nRequestID,bIsLast);
 
 }
 
@@ -1321,5 +1369,101 @@ void CThostFtdcTraderSpiImpl::OnErrRtnCancelOffsetSetting(CThostFtdcCancelOffset
 void CThostFtdcTraderSpiImpl::OnRspQryOffsetSetting(CThostFtdcOffsetSettingField * pOffsetSetting,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
 {
   tdOnRspQryOffsetSetting(ptr,pOffsetSetting,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspGenSMSCode(CThostFtdcRspGenSMSCodeField * pRspGenSMSCode,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspGenSMSCode(ptr,pRspGenSMSCode,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspSpdApply(CThostFtdcInputSpdApplyField * pInputSpdApply,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspSpdApply(ptr,pInputSpdApply,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspSpdApplyAction(CThostFtdcInputSpdApplyActionField * pInputSpdApplyAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspSpdApplyAction(ptr,pInputSpdApplyAction,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspQrySpdApply(CThostFtdcSpdApplyField * pSpdApply,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspQrySpdApply(ptr,pSpdApply,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRtnSpdApply(CThostFtdcSpdApplyField * pSpdApply)
+{
+  tdOnRtnSpdApply(ptr,pSpdApply);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnErrRtnSpdApply(CThostFtdcInputSpdApplyField * pInputSpdApply,CThostFtdcRspInfoField * pRspInfo)
+{
+  tdOnErrRtnSpdApply(ptr,pInputSpdApply,pRspInfo);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnErrRtnSpdApplyAction(CThostFtdcSpdApplyActionField * pSpdApplyAction,CThostFtdcRspInfoField * pRspInfo)
+{
+  tdOnErrRtnSpdApplyAction(ptr,pSpdApplyAction,pRspInfo);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspHedgeCfm(CThostFtdcInputHedgeCfmField * pInputHedgeCfm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspHedgeCfm(ptr,pInputHedgeCfm,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspHedgeCfmAction(CThostFtdcInputHedgeCfmActionField * pInputHedgeCfmAction,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspHedgeCfmAction(ptr,pInputHedgeCfmAction,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspQryHedgeCfm(CThostFtdcHedgeCfmField * pHedgeCfm,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspQryHedgeCfm(ptr,pHedgeCfm,pRspInfo,nRequestID,bIsLast);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRtnHedgeCfm(CThostFtdcHedgeCfmField * pHedgeCfm)
+{
+  tdOnRtnHedgeCfm(ptr,pHedgeCfm);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnErrRtnHedgeCfm(CThostFtdcInputHedgeCfmField * pInputHedgeCfm,CThostFtdcRspInfoField * pRspInfo)
+{
+  tdOnErrRtnHedgeCfm(ptr,pInputHedgeCfm,pRspInfo);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnErrRtnHedgeCfmAction(CThostFtdcHedgeCfmActionField * pHedgeCfmAction,CThostFtdcRspInfoField * pRspInfo)
+{
+  tdOnErrRtnHedgeCfmAction(ptr,pHedgeCfmAction,pRspInfo);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRtnParkedOrder(CThostFtdcParkedOrderField * pParkedOrder)
+{
+  tdOnRtnParkedOrder(ptr,pParkedOrder);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRtnParkedOrderAction(CThostFtdcParkedOrderActionField * pParkedOrderAction)
+{
+  tdOnRtnParkedOrderAction(ptr,pParkedOrderAction);
+
+}
+
+void CThostFtdcTraderSpiImpl::OnRspQryInstrTradeLimit(CThostFtdcInstrTradeLimitField * pInstrTradeLimit,CThostFtdcRspInfoField * pRspInfo,int nRequestID,bool bIsLast)
+{
+  tdOnRspQryInstrTradeLimit(ptr,pInstrTradeLimit,pRspInfo,nRequestID,bIsLast);
 
 }

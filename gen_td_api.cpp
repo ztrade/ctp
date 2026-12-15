@@ -61,9 +61,9 @@ void td_register_spi(tdApi a, tdSpi s){
   CThostFtdcTraderSpi* spi = (CThostFtdcTraderSpi*)s;
   p->RegisterSpi(spi);
 }
-void td_subscribe_private_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType){
+void td_subscribe_private_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType, int nSeqNo){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
-  p->SubscribePrivateTopic(nResumeType);
+  p->SubscribePrivateTopic(nResumeType,nSeqNo);
 }
 void td_subscribe_public_topic(tdApi a, THOST_TE_RESUME_TYPE nResumeType){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
@@ -160,6 +160,10 @@ int td_req_remove_parked_order(tdApi a, CThostFtdcRemoveParkedOrderField * pRemo
 int td_req_remove_parked_order_action(tdApi a, CThostFtdcRemoveParkedOrderActionField * pRemoveParkedOrderAction, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
   return p->ReqRemoveParkedOrderAction(pRemoveParkedOrderAction,nRequestID);
+}
+int td_req_qry_max_order_volume_with_price(tdApi a, CThostFtdcQryMaxOrderVolumeWithPriceField * pQryMaxOrderVolumeWithPrice, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqQryMaxOrderVolumeWithPrice(pQryMaxOrderVolumeWithPrice,nRequestID);
 }
 int td_req_exec_order_insert(tdApi a, CThostFtdcInputExecOrderField * pInputExecOrder, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
@@ -556,4 +560,36 @@ int td_req_cancel_offset_setting(tdApi a, CThostFtdcInputOffsetSettingField * pI
 int td_req_qry_offset_setting(tdApi a, CThostFtdcQryOffsetSettingField * pQryOffsetSetting, int nRequestID){
   CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
   return p->ReqQryOffsetSetting(pQryOffsetSetting,nRequestID);
+}
+int td_req_gen_s_m_s_code(tdApi a, CThostFtdcReqGenSMSCodeField * pReqGenSMSCode, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqGenSMSCode(pReqGenSMSCode,nRequestID);
+}
+int td_req_spd_apply(tdApi a, CThostFtdcInputSpdApplyField * pInputSpdApply, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqSpdApply(pInputSpdApply,nRequestID);
+}
+int td_req_spd_apply_action(tdApi a, CThostFtdcInputSpdApplyActionField * pInputSpdApplyAction, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqSpdApplyAction(pInputSpdApplyAction,nRequestID);
+}
+int td_req_qry_spd_apply(tdApi a, CThostFtdcQrySpdApplyField * pQrySpdApply, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqQrySpdApply(pQrySpdApply,nRequestID);
+}
+int td_req_hedge_cfm(tdApi a, CThostFtdcInputHedgeCfmField * pInputHedgeCfm, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqHedgeCfm(pInputHedgeCfm,nRequestID);
+}
+int td_req_hedge_cfm_action(tdApi a, CThostFtdcInputHedgeCfmActionField * pInputHedgeCfmAction, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqHedgeCfmAction(pInputHedgeCfmAction,nRequestID);
+}
+int td_req_qry_hedge_cfm(tdApi a, CThostFtdcQryHedgeCfmField * pQryHedgeCfm, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqQryHedgeCfm(pQryHedgeCfm,nRequestID);
+}
+int td_req_qry_instr_trade_limit(tdApi a, CThostFtdcQryInstrTradeLimitField * pQryInstrTradeLimit, int nRequestID){
+  CThostFtdcTraderApi* p = (CThostFtdcTraderApi*)a;
+  return p->ReqQryInstrTradeLimit(pQryInstrTradeLimit,nRequestID);
 }

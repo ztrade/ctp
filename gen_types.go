@@ -9,9 +9,11 @@ import "C"
 type THOST_TE_RESUME_TYPE int
 
 var (
-	THOST_TERT_RESTART THOST_TE_RESUME_TYPE = 0
-	THOST_TERT_RESUME  THOST_TE_RESUME_TYPE = 1
-	THOST_TERT_QUICK   THOST_TE_RESUME_TYPE = 2
+	THOST_TERT_RESTART            THOST_TE_RESUME_TYPE = 0
+	THOST_TERT_RESUME             THOST_TE_RESUME_TYPE = 1
+	THOST_TERT_QUICK              THOST_TE_RESUME_TYPE = 2
+	THOST_TERT_NONE               THOST_TE_RESUME_TYPE = 3
+	THOST_TERT_RESUME_FROM_SEQ_NO THOST_TE_RESUME_TYPE = 4
 )
 
 type CThostFtdcDisseminationField struct {
@@ -53,6 +55,7 @@ type CThostFtdcReqUserLoginField struct {
 	LoginRemark          string
 	ClientIPPort         int
 	ClientIPAddress      string
+	SMSCode              string
 }
 
 func NewCThostFtdcReqUserLoginField(p *C.CThostFtdcReqUserLoginField) *CThostFtdcReqUserLoginField {
@@ -73,6 +76,7 @@ func NewCThostFtdcReqUserLoginField(p *C.CThostFtdcReqUserLoginField) *CThostFtd
 	ret.LoginRemark = c2goStr(&p.LoginRemark[0], 36)
 	ret.ClientIPPort = int(p.ClientIPPort)
 	ret.ClientIPAddress = c2goStr(&p.ClientIPAddress[0], 33)
+	ret.SMSCode = c2goStr(&p.SMSCode[0], 17)
 	return ret
 }
 
@@ -94,6 +98,7 @@ func CThostFtdcReqUserLoginFieldCValue(s *CThostFtdcReqUserLoginField) *C.CThost
 	go2cStr(s.LoginRemark, &ptr.LoginRemark[0], 36)
 	ptr.ClientIPPort = C.int(s.ClientIPPort)
 	go2cStr(s.ClientIPAddress, &ptr.ClientIPAddress[0], 33)
+	go2cStr(s.SMSCode, &ptr.SMSCode[0], 17)
 	return ptr
 }
 
@@ -11944,6 +11949,7 @@ type CThostFtdcContractBankField struct {
 	BankID     string
 	BankBrchID string
 	BankName   string
+	CsrcBankID string
 }
 
 func NewCThostFtdcContractBankField(p *C.CThostFtdcContractBankField) *CThostFtdcContractBankField {
@@ -11955,6 +11961,7 @@ func NewCThostFtdcContractBankField(p *C.CThostFtdcContractBankField) *CThostFtd
 	ret.BankID = c2goStr(&p.BankID[0], 4)
 	ret.BankBrchID = c2goStr(&p.BankBrchID[0], 5)
 	ret.BankName = c2goStr(&p.BankName[0], 101)
+	ret.CsrcBankID = c2goStr(&p.csrcBankID[0], 4)
 	return ret
 }
 
@@ -11967,6 +11974,7 @@ func CThostFtdcContractBankFieldCValue(s *CThostFtdcContractBankField) *C.CThost
 	go2cStr(s.BankID, &ptr.BankID[0], 4)
 	go2cStr(s.BankBrchID, &ptr.BankBrchID[0], 5)
 	go2cStr(s.BankName, &ptr.BankName[0], 101)
+	go2cStr(s.CsrcBankID, &ptr.csrcBankID[0], 4)
 	return ptr
 }
 
@@ -19220,6 +19228,7 @@ type CThostFtdcUserSystemInfoField struct {
 	ClientAppID         string
 	ClientPublicIP      string
 	ClientLoginRemark   string
+	MAC                 string
 }
 
 func NewCThostFtdcUserSystemInfoField(p *C.CThostFtdcUserSystemInfoField) *CThostFtdcUserSystemInfoField {
@@ -19237,6 +19246,7 @@ func NewCThostFtdcUserSystemInfoField(p *C.CThostFtdcUserSystemInfoField) *CThos
 	ret.ClientAppID = c2goStr(&p.ClientAppID[0], 33)
 	ret.ClientPublicIP = c2goStr(&p.ClientPublicIP[0], 33)
 	ret.ClientLoginRemark = c2goStr(&p.ClientLoginRemark[0], 151)
+	ret.MAC = c2goStr(&p.MAC[0], 41)
 	return ret
 }
 
@@ -19255,6 +19265,7 @@ func CThostFtdcUserSystemInfoFieldCValue(s *CThostFtdcUserSystemInfoField) *C.CT
 	go2cStr(s.ClientAppID, &ptr.ClientAppID[0], 33)
 	go2cStr(s.ClientPublicIP, &ptr.ClientPublicIP[0], 33)
 	go2cStr(s.ClientLoginRemark, &ptr.ClientLoginRemark[0], 151)
+	go2cStr(s.MAC, &ptr.MAC[0], 41)
 	return ptr
 }
 
@@ -19424,6 +19435,7 @@ type CThostFtdcReqUserLoginSMField struct {
 	LoginRemark          string
 	ClientIPPort         int
 	ClientIPAddress      string
+	SMSCode              string
 	BrokerName           string
 	AuthCode             string
 	AppID                string
@@ -19448,6 +19460,7 @@ func NewCThostFtdcReqUserLoginSMField(p *C.CThostFtdcReqUserLoginSMField) *CThos
 	ret.LoginRemark = c2goStr(&p.LoginRemark[0], 36)
 	ret.ClientIPPort = int(p.ClientIPPort)
 	ret.ClientIPAddress = c2goStr(&p.ClientIPAddress[0], 33)
+	ret.SMSCode = c2goStr(&p.SMSCode[0], 17)
 	ret.BrokerName = c2goStr(&p.BrokerName[0], 81)
 	ret.AuthCode = c2goStr(&p.AuthCode[0], 17)
 	ret.AppID = c2goStr(&p.AppID[0], 33)
@@ -19473,6 +19486,7 @@ func CThostFtdcReqUserLoginSMFieldCValue(s *CThostFtdcReqUserLoginSMField) *C.CT
 	go2cStr(s.LoginRemark, &ptr.LoginRemark[0], 36)
 	ptr.ClientIPPort = C.int(s.ClientIPPort)
 	go2cStr(s.ClientIPAddress, &ptr.ClientIPAddress[0], 33)
+	go2cStr(s.SMSCode, &ptr.SMSCode[0], 17)
 	go2cStr(s.BrokerName, &ptr.BrokerName[0], 81)
 	go2cStr(s.AuthCode, &ptr.AuthCode[0], 17)
 	go2cStr(s.AppID, &ptr.AppID[0], 33)
@@ -24041,6 +24055,7 @@ type CThostFtdcIpAddrParamField struct {
 	Remark         string
 	Site           string
 	NetOperator    string
+	SysName        string
 }
 
 func NewCThostFtdcIpAddrParamField(p *C.CThostFtdcIpAddrParamField) *CThostFtdcIpAddrParamField {
@@ -24061,6 +24076,7 @@ func NewCThostFtdcIpAddrParamField(p *C.CThostFtdcIpAddrParamField) *CThostFtdcI
 	ret.Remark = c2goStr(&p.Remark[0], 161)
 	ret.Site = c2goStr(&p.Site[0], 51)
 	ret.NetOperator = c2goStr(&p.NetOperator[0], 9)
+	ret.SysName = c2goStr(&p.SysName[0], 65)
 	return ret
 }
 
@@ -24082,6 +24098,7 @@ func CThostFtdcIpAddrParamFieldCValue(s *CThostFtdcIpAddrParamField) *C.CThostFt
 	go2cStr(s.Remark, &ptr.Remark[0], 161)
 	go2cStr(s.Site, &ptr.Site[0], 51)
 	go2cStr(s.NetOperator, &ptr.NetOperator[0], 9)
+	go2cStr(s.SysName, &ptr.SysName[0], 65)
 	return ptr
 }
 
@@ -24122,6 +24139,7 @@ type CThostFtdcTGIpAddrParamField struct {
 	Remark         string
 	Site           string
 	NetOperator    string
+	SysName        string
 }
 
 func NewCThostFtdcTGIpAddrParamField(p *C.CThostFtdcTGIpAddrParamField) *CThostFtdcTGIpAddrParamField {
@@ -24143,6 +24161,7 @@ func NewCThostFtdcTGIpAddrParamField(p *C.CThostFtdcTGIpAddrParamField) *CThostF
 	ret.Remark = c2goStr(&p.Remark[0], 161)
 	ret.Site = c2goStr(&p.Site[0], 51)
 	ret.NetOperator = c2goStr(&p.NetOperator[0], 9)
+	ret.SysName = c2goStr(&p.SysName[0], 65)
 	return ret
 }
 
@@ -24165,6 +24184,7 @@ func CThostFtdcTGIpAddrParamFieldCValue(s *CThostFtdcTGIpAddrParamField) *C.CTho
 	go2cStr(s.Remark, &ptr.Remark[0], 161)
 	go2cStr(s.Site, &ptr.Site[0], 51)
 	go2cStr(s.NetOperator, &ptr.NetOperator[0], 9)
+	go2cStr(s.SysName, &ptr.SysName[0], 65)
 	return ptr
 }
 
@@ -25910,6 +25930,1007 @@ func CThostFtdcQryDepartmentUserFieldCValue(s *CThostFtdcQryDepartmentUserField)
 	}
 	ptr := (*C.CThostFtdcQryDepartmentUserField)(C.calloc(1, C.sizeof_CThostFtdcQryDepartmentUserField))
 	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	return ptr
+}
+
+type CThostFtdcAppAuthenticationCodeField struct {
+	BrokerID    string
+	AppID       string
+	AuthCode    string
+	PreAuthCode string
+	AppType     byte
+}
+
+func NewCThostFtdcAppAuthenticationCodeField(p *C.CThostFtdcAppAuthenticationCodeField) *CThostFtdcAppAuthenticationCodeField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcAppAuthenticationCodeField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.AppID = c2goStr(&p.AppID[0], 33)
+	ret.AuthCode = c2goStr(&p.AuthCode[0], 17)
+	ret.PreAuthCode = c2goStr(&p.PreAuthCode[0], 17)
+	ret.AppType = byte(p.AppType)
+	return ret
+}
+
+func CThostFtdcAppAuthenticationCodeFieldCValue(s *CThostFtdcAppAuthenticationCodeField) *C.CThostFtdcAppAuthenticationCodeField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcAppAuthenticationCodeField)(C.calloc(1, C.sizeof_CThostFtdcAppAuthenticationCodeField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.AppID, &ptr.AppID[0], 33)
+	go2cStr(s.AuthCode, &ptr.AuthCode[0], 17)
+	go2cStr(s.PreAuthCode, &ptr.PreAuthCode[0], 17)
+	ptr.AppType = C.char(s.AppType)
+	return ptr
+}
+
+type CThostFtdcUserDRIBypassField struct {
+	BrokerID     string
+	UserID       string
+	DRIdentityID int
+}
+
+func NewCThostFtdcUserDRIBypassField(p *C.CThostFtdcUserDRIBypassField) *CThostFtdcUserDRIBypassField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcUserDRIBypassField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.DRIdentityID = int(p.DRIdentityID)
+	return ret
+}
+
+func CThostFtdcUserDRIBypassFieldCValue(s *CThostFtdcUserDRIBypassField) *C.CThostFtdcUserDRIBypassField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcUserDRIBypassField)(C.calloc(1, C.sizeof_CThostFtdcUserDRIBypassField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	ptr.DRIdentityID = C.int(s.DRIdentityID)
+	return ptr
+}
+
+type CThostFtdcReqGenSMSCodeField struct {
+	BrokerID string
+	UserID   string
+	Mobile   string
+}
+
+func NewCThostFtdcReqGenSMSCodeField(p *C.CThostFtdcReqGenSMSCodeField) *CThostFtdcReqGenSMSCodeField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcReqGenSMSCodeField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.Mobile = c2goStr(&p.Mobile[0], 17)
+	return ret
+}
+
+func CThostFtdcReqGenSMSCodeFieldCValue(s *CThostFtdcReqGenSMSCodeField) *C.CThostFtdcReqGenSMSCodeField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcReqGenSMSCodeField)(C.calloc(1, C.sizeof_CThostFtdcReqGenSMSCodeField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.Mobile, &ptr.Mobile[0], 17)
+	return ptr
+}
+
+type CThostFtdcRspGenSMSCodeField struct {
+	BrokerID string
+	UserID   string
+	GenTime  string
+}
+
+func NewCThostFtdcRspGenSMSCodeField(p *C.CThostFtdcRspGenSMSCodeField) *CThostFtdcRspGenSMSCodeField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcRspGenSMSCodeField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.GenTime = c2goStr(&p.GenTime[0], 9)
+	return ret
+}
+
+func CThostFtdcRspGenSMSCodeFieldCValue(s *CThostFtdcRspGenSMSCodeField) *C.CThostFtdcRspGenSMSCodeField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcRspGenSMSCodeField)(C.calloc(1, C.sizeof_CThostFtdcRspGenSMSCodeField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.GenTime, &ptr.GenTime[0], 9)
+	return ptr
+}
+
+type CThostFtdcSMSVerifyInfoFromSecField struct {
+	BrokerID   string
+	BrokerAbbr string
+	UserID     string
+	Mobile     string
+	SMSCode    string
+	CreateDate string
+	CreateTime string
+	IsUsed     int
+	FromSec    int
+}
+
+func NewCThostFtdcSMSVerifyInfoFromSecField(p *C.CThostFtdcSMSVerifyInfoFromSecField) *CThostFtdcSMSVerifyInfoFromSecField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcSMSVerifyInfoFromSecField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.BrokerAbbr = c2goStr(&p.BrokerAbbr[0], 9)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.Mobile = c2goStr(&p.Mobile[0], 17)
+	ret.SMSCode = c2goStr(&p.SMSCode[0], 17)
+	ret.CreateDate = c2goStr(&p.CreateDate[0], 9)
+	ret.CreateTime = c2goStr(&p.CreateTime[0], 9)
+	ret.IsUsed = int(p.IsUsed)
+	ret.FromSec = int(p.FromSec)
+	return ret
+}
+
+func CThostFtdcSMSVerifyInfoFromSecFieldCValue(s *CThostFtdcSMSVerifyInfoFromSecField) *C.CThostFtdcSMSVerifyInfoFromSecField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcSMSVerifyInfoFromSecField)(C.calloc(1, C.sizeof_CThostFtdcSMSVerifyInfoFromSecField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.BrokerAbbr, &ptr.BrokerAbbr[0], 9)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.Mobile, &ptr.Mobile[0], 17)
+	go2cStr(s.SMSCode, &ptr.SMSCode[0], 17)
+	go2cStr(s.CreateDate, &ptr.CreateDate[0], 9)
+	go2cStr(s.CreateTime, &ptr.CreateTime[0], 9)
+	ptr.IsUsed = C.int(s.IsUsed)
+	ptr.FromSec = C.int(s.FromSec)
+	return ptr
+}
+
+type CThostFtdcSMSVerifyConfigField struct {
+	UserID       string
+	BrokerID     string
+	Mobile       string
+	UseSMSVerify int
+}
+
+func NewCThostFtdcSMSVerifyConfigField(p *C.CThostFtdcSMSVerifyConfigField) *CThostFtdcSMSVerifyConfigField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcSMSVerifyConfigField)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.Mobile = c2goStr(&p.Mobile[0], 17)
+	ret.UseSMSVerify = int(p.UseSMSVerify)
+	return ret
+}
+
+func CThostFtdcSMSVerifyConfigFieldCValue(s *CThostFtdcSMSVerifyConfigField) *C.CThostFtdcSMSVerifyConfigField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcSMSVerifyConfigField)(C.calloc(1, C.sizeof_CThostFtdcSMSVerifyConfigField))
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.Mobile, &ptr.Mobile[0], 17)
+	ptr.UseSMSVerify = C.int(s.UseSMSVerify)
+	return ptr
+}
+
+type CThostFtdcSMSVerifyInfoField struct {
+	CreateTime string
+	Mobile     string
+	SMSContent string
+}
+
+func NewCThostFtdcSMSVerifyInfoField(p *C.CThostFtdcSMSVerifyInfoField) *CThostFtdcSMSVerifyInfoField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcSMSVerifyInfoField)
+	ret.CreateTime = c2goStr(&p.CreateTime[0], 9)
+	ret.Mobile = c2goStr(&p.Mobile[0], 17)
+	ret.SMSContent = c2goStr(&p.SMSContent[0], 129)
+	return ret
+}
+
+func CThostFtdcSMSVerifyInfoFieldCValue(s *CThostFtdcSMSVerifyInfoField) *C.CThostFtdcSMSVerifyInfoField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcSMSVerifyInfoField)(C.calloc(1, C.sizeof_CThostFtdcSMSVerifyInfoField))
+	go2cStr(s.CreateTime, &ptr.CreateTime[0], 9)
+	go2cStr(s.Mobile, &ptr.Mobile[0], 17)
+	go2cStr(s.SMSContent, &ptr.SMSContent[0], 129)
+	return ptr
+}
+
+type CThostFtdcInputSpdApplyField struct {
+	BrokerID              string
+	UserID                string
+	InvestorID            string
+	ExchangeID            string
+	FirstLegInstrumentID  string
+	SecondLegInstrumentID string
+	Volume                int
+	Direction             byte
+	CmbType               byte
+	RequestID             int
+	OrderRef              string
+	IPAddress             string
+	MacAddress            string
+}
+
+func NewCThostFtdcInputSpdApplyField(p *C.CThostFtdcInputSpdApplyField) *CThostFtdcInputSpdApplyField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcInputSpdApplyField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.FirstLegInstrumentID = c2goStr(&p.FirstLegInstrumentID[0], 81)
+	ret.SecondLegInstrumentID = c2goStr(&p.SecondLegInstrumentID[0], 81)
+	ret.Volume = int(p.Volume)
+	ret.Direction = byte(p.Direction)
+	ret.CmbType = byte(p.CmbType)
+	ret.RequestID = int(p.RequestID)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcInputSpdApplyFieldCValue(s *CThostFtdcInputSpdApplyField) *C.CThostFtdcInputSpdApplyField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcInputSpdApplyField)(C.calloc(1, C.sizeof_CThostFtdcInputSpdApplyField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.FirstLegInstrumentID, &ptr.FirstLegInstrumentID[0], 81)
+	go2cStr(s.SecondLegInstrumentID, &ptr.SecondLegInstrumentID[0], 81)
+	ptr.Volume = C.int(s.Volume)
+	ptr.Direction = C.char(s.Direction)
+	ptr.CmbType = C.char(s.CmbType)
+	ptr.RequestID = C.int(s.RequestID)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcInputHedgeCfmField struct {
+	BrokerID     string
+	UserID       string
+	InvestorID   string
+	ExchangeID   string
+	InstrumentID string
+	Volume       int
+	Direction    byte
+	RequestID    int
+	OrderRef     string
+	IPAddress    string
+	MacAddress   string
+}
+
+func NewCThostFtdcInputHedgeCfmField(p *C.CThostFtdcInputHedgeCfmField) *CThostFtdcInputHedgeCfmField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcInputHedgeCfmField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.InstrumentID = c2goStr(&p.InstrumentID[0], 81)
+	ret.Volume = int(p.Volume)
+	ret.Direction = byte(p.Direction)
+	ret.RequestID = int(p.RequestID)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcInputHedgeCfmFieldCValue(s *CThostFtdcInputHedgeCfmField) *C.CThostFtdcInputHedgeCfmField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcInputHedgeCfmField)(C.calloc(1, C.sizeof_CThostFtdcInputHedgeCfmField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
+	ptr.Volume = C.int(s.Volume)
+	ptr.Direction = C.char(s.Direction)
+	ptr.RequestID = C.int(s.RequestID)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcSpdApplyField struct {
+	BrokerID              string
+	InvestorID            string
+	FirstLegInstrumentID  string
+	SecondLegInstrumentID string
+	UserID                string
+	Volume                int
+	Direction             byte
+	RequestID             int
+	FrontID               int
+	SessionID             int
+	OrderRef              string
+	ActiveUserID          string
+	BrokerOrderSeq        int
+	OrderSysID            string
+	ApplyStatus           byte
+	SequenceNo            int
+	InsertDate            string
+	InsertTime            string
+	CancelTime            string
+	OrderLocalID          string
+	ExchangeID            string
+	ParticipantID         string
+	ClientID              string
+	ExchangeInstID        string
+	TraderID              string
+	InstallID             int
+	OrderSubmitStatus     byte
+	NotifySequence        int
+	TradingDay            string
+	SettlementID          int
+	IPAddress             string
+	MacAddress            string
+	CmbType               byte
+	StatusMsg             string
+}
+
+func NewCThostFtdcSpdApplyField(p *C.CThostFtdcSpdApplyField) *CThostFtdcSpdApplyField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcSpdApplyField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.FirstLegInstrumentID = c2goStr(&p.FirstLegInstrumentID[0], 81)
+	ret.SecondLegInstrumentID = c2goStr(&p.SecondLegInstrumentID[0], 81)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.Volume = int(p.Volume)
+	ret.Direction = byte(p.Direction)
+	ret.RequestID = int(p.RequestID)
+	ret.FrontID = int(p.FrontID)
+	ret.SessionID = int(p.SessionID)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.ActiveUserID = c2goStr(&p.ActiveUserID[0], 16)
+	ret.BrokerOrderSeq = int(p.BrokerOrderSeq)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.ApplyStatus = byte(p.ApplyStatus)
+	ret.SequenceNo = int(p.SequenceNo)
+	ret.InsertDate = c2goStr(&p.InsertDate[0], 9)
+	ret.InsertTime = c2goStr(&p.InsertTime[0], 9)
+	ret.CancelTime = c2goStr(&p.CancelTime[0], 9)
+	ret.OrderLocalID = c2goStr(&p.OrderLocalID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.ParticipantID = c2goStr(&p.ParticipantID[0], 11)
+	ret.ClientID = c2goStr(&p.ClientID[0], 11)
+	ret.ExchangeInstID = c2goStr(&p.ExchangeInstID[0], 81)
+	ret.TraderID = c2goStr(&p.TraderID[0], 21)
+	ret.InstallID = int(p.InstallID)
+	ret.OrderSubmitStatus = byte(p.OrderSubmitStatus)
+	ret.NotifySequence = int(p.NotifySequence)
+	ret.TradingDay = c2goStr(&p.TradingDay[0], 9)
+	ret.SettlementID = int(p.SettlementID)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	ret.CmbType = byte(p.CmbType)
+	ret.StatusMsg = c2goStr(&p.StatusMsg[0], 81)
+	return ret
+}
+
+func CThostFtdcSpdApplyFieldCValue(s *CThostFtdcSpdApplyField) *C.CThostFtdcSpdApplyField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcSpdApplyField)(C.calloc(1, C.sizeof_CThostFtdcSpdApplyField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.FirstLegInstrumentID, &ptr.FirstLegInstrumentID[0], 81)
+	go2cStr(s.SecondLegInstrumentID, &ptr.SecondLegInstrumentID[0], 81)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	ptr.Volume = C.int(s.Volume)
+	ptr.Direction = C.char(s.Direction)
+	ptr.RequestID = C.int(s.RequestID)
+	ptr.FrontID = C.int(s.FrontID)
+	ptr.SessionID = C.int(s.SessionID)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	go2cStr(s.ActiveUserID, &ptr.ActiveUserID[0], 16)
+	ptr.BrokerOrderSeq = C.int(s.BrokerOrderSeq)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	ptr.ApplyStatus = C.char(s.ApplyStatus)
+	ptr.SequenceNo = C.int(s.SequenceNo)
+	go2cStr(s.InsertDate, &ptr.InsertDate[0], 9)
+	go2cStr(s.InsertTime, &ptr.InsertTime[0], 9)
+	go2cStr(s.CancelTime, &ptr.CancelTime[0], 9)
+	go2cStr(s.OrderLocalID, &ptr.OrderLocalID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
+	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
+	go2cStr(s.ExchangeInstID, &ptr.ExchangeInstID[0], 81)
+	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
+	ptr.InstallID = C.int(s.InstallID)
+	ptr.OrderSubmitStatus = C.char(s.OrderSubmitStatus)
+	ptr.NotifySequence = C.int(s.NotifySequence)
+	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
+	ptr.SettlementID = C.int(s.SettlementID)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	ptr.CmbType = C.char(s.CmbType)
+	go2cStr(s.StatusMsg, &ptr.StatusMsg[0], 81)
+	return ptr
+}
+
+type CThostFtdcHedgeCfmField struct {
+	BrokerID          string
+	InvestorID        string
+	InstrumentID      string
+	UserID            string
+	Volume            int
+	Direction         byte
+	RequestID         int
+	FrontID           int
+	SessionID         int
+	OrderRef          string
+	ActiveUserID      string
+	BrokerOrderSeq    int
+	OrderSysID        string
+	ApplyStatus       byte
+	SequenceNo        int
+	DealVolume        int
+	InsertDate        string
+	InsertTime        string
+	CancelTime        string
+	ReqDate           string
+	OrderLocalID      string
+	ExchangeID        string
+	ParticipantID     string
+	ClientID          string
+	ExchangeInstID    string
+	TraderID          string
+	InstallID         int
+	OrderSubmitStatus byte
+	NotifySequence    int
+	TradingDay        string
+	SettlementID      int
+	StatusMsg         string
+	IPAddress         string
+	MacAddress        string
+}
+
+func NewCThostFtdcHedgeCfmField(p *C.CThostFtdcHedgeCfmField) *CThostFtdcHedgeCfmField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcHedgeCfmField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.InstrumentID = c2goStr(&p.InstrumentID[0], 81)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.Volume = int(p.Volume)
+	ret.Direction = byte(p.Direction)
+	ret.RequestID = int(p.RequestID)
+	ret.FrontID = int(p.FrontID)
+	ret.SessionID = int(p.SessionID)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.ActiveUserID = c2goStr(&p.ActiveUserID[0], 16)
+	ret.BrokerOrderSeq = int(p.BrokerOrderSeq)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.ApplyStatus = byte(p.ApplyStatus)
+	ret.SequenceNo = int(p.SequenceNo)
+	ret.DealVolume = int(p.DealVolume)
+	ret.InsertDate = c2goStr(&p.InsertDate[0], 9)
+	ret.InsertTime = c2goStr(&p.InsertTime[0], 9)
+	ret.CancelTime = c2goStr(&p.CancelTime[0], 9)
+	ret.ReqDate = c2goStr(&p.ReqDate[0], 9)
+	ret.OrderLocalID = c2goStr(&p.OrderLocalID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.ParticipantID = c2goStr(&p.ParticipantID[0], 11)
+	ret.ClientID = c2goStr(&p.ClientID[0], 11)
+	ret.ExchangeInstID = c2goStr(&p.ExchangeInstID[0], 81)
+	ret.TraderID = c2goStr(&p.TraderID[0], 21)
+	ret.InstallID = int(p.InstallID)
+	ret.OrderSubmitStatus = byte(p.OrderSubmitStatus)
+	ret.NotifySequence = int(p.NotifySequence)
+	ret.TradingDay = c2goStr(&p.TradingDay[0], 9)
+	ret.SettlementID = int(p.SettlementID)
+	ret.StatusMsg = c2goStr(&p.StatusMsg[0], 81)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcHedgeCfmFieldCValue(s *CThostFtdcHedgeCfmField) *C.CThostFtdcHedgeCfmField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcHedgeCfmField)(C.calloc(1, C.sizeof_CThostFtdcHedgeCfmField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	ptr.Volume = C.int(s.Volume)
+	ptr.Direction = C.char(s.Direction)
+	ptr.RequestID = C.int(s.RequestID)
+	ptr.FrontID = C.int(s.FrontID)
+	ptr.SessionID = C.int(s.SessionID)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	go2cStr(s.ActiveUserID, &ptr.ActiveUserID[0], 16)
+	ptr.BrokerOrderSeq = C.int(s.BrokerOrderSeq)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	ptr.ApplyStatus = C.char(s.ApplyStatus)
+	ptr.SequenceNo = C.int(s.SequenceNo)
+	ptr.DealVolume = C.int(s.DealVolume)
+	go2cStr(s.InsertDate, &ptr.InsertDate[0], 9)
+	go2cStr(s.InsertTime, &ptr.InsertTime[0], 9)
+	go2cStr(s.CancelTime, &ptr.CancelTime[0], 9)
+	go2cStr(s.ReqDate, &ptr.ReqDate[0], 9)
+	go2cStr(s.OrderLocalID, &ptr.OrderLocalID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
+	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
+	go2cStr(s.ExchangeInstID, &ptr.ExchangeInstID[0], 81)
+	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
+	ptr.InstallID = C.int(s.InstallID)
+	ptr.OrderSubmitStatus = C.char(s.OrderSubmitStatus)
+	ptr.NotifySequence = C.int(s.NotifySequence)
+	go2cStr(s.TradingDay, &ptr.TradingDay[0], 9)
+	ptr.SettlementID = C.int(s.SettlementID)
+	go2cStr(s.StatusMsg, &ptr.StatusMsg[0], 81)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcQrySpdApplyField struct {
+	BrokerID              string
+	InvestorID            string
+	ExchangeID            string
+	OrderSysID            string
+	FirstLegInstrumentID  string
+	SecondLegInstrumentID string
+}
+
+func NewCThostFtdcQrySpdApplyField(p *C.CThostFtdcQrySpdApplyField) *CThostFtdcQrySpdApplyField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcQrySpdApplyField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.FirstLegInstrumentID = c2goStr(&p.FirstLegInstrumentID[0], 81)
+	ret.SecondLegInstrumentID = c2goStr(&p.SecondLegInstrumentID[0], 81)
+	return ret
+}
+
+func CThostFtdcQrySpdApplyFieldCValue(s *CThostFtdcQrySpdApplyField) *C.CThostFtdcQrySpdApplyField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcQrySpdApplyField)(C.calloc(1, C.sizeof_CThostFtdcQrySpdApplyField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	go2cStr(s.FirstLegInstrumentID, &ptr.FirstLegInstrumentID[0], 81)
+	go2cStr(s.SecondLegInstrumentID, &ptr.SecondLegInstrumentID[0], 81)
+	return ptr
+}
+
+type CThostFtdcQryHedgeCfmField struct {
+	BrokerID     string
+	InvestorID   string
+	ExchangeID   string
+	OrderSysID   string
+	InstrumentID string
+}
+
+func NewCThostFtdcQryHedgeCfmField(p *C.CThostFtdcQryHedgeCfmField) *CThostFtdcQryHedgeCfmField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcQryHedgeCfmField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.InstrumentID = c2goStr(&p.InstrumentID[0], 81)
+	return ret
+}
+
+func CThostFtdcQryHedgeCfmFieldCValue(s *CThostFtdcQryHedgeCfmField) *C.CThostFtdcQryHedgeCfmField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcQryHedgeCfmField)(C.calloc(1, C.sizeof_CThostFtdcQryHedgeCfmField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
+	return ptr
+}
+
+type CThostFtdcInputSpdApplyActionField struct {
+	BrokerID   string
+	UserID     string
+	InvestorID string
+	ExchangeID string
+	OrderSysID string
+	OrderRef   string
+	FrontID    int
+	SessionID  int
+	RequestID  int
+	IPAddress  string
+	MacAddress string
+}
+
+func NewCThostFtdcInputSpdApplyActionField(p *C.CThostFtdcInputSpdApplyActionField) *CThostFtdcInputSpdApplyActionField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcInputSpdApplyActionField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.FrontID = int(p.FrontID)
+	ret.SessionID = int(p.SessionID)
+	ret.RequestID = int(p.RequestID)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcInputSpdApplyActionFieldCValue(s *CThostFtdcInputSpdApplyActionField) *C.CThostFtdcInputSpdApplyActionField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcInputSpdApplyActionField)(C.calloc(1, C.sizeof_CThostFtdcInputSpdApplyActionField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	ptr.FrontID = C.int(s.FrontID)
+	ptr.SessionID = C.int(s.SessionID)
+	ptr.RequestID = C.int(s.RequestID)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcInputHedgeCfmActionField struct {
+	BrokerID   string
+	UserID     string
+	InvestorID string
+	ExchangeID string
+	OrderSysID string
+	OrderRef   string
+	FrontID    int
+	SessionID  int
+	RequestID  int
+	IPAddress  string
+	MacAddress string
+}
+
+func NewCThostFtdcInputHedgeCfmActionField(p *C.CThostFtdcInputHedgeCfmActionField) *CThostFtdcInputHedgeCfmActionField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcInputHedgeCfmActionField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.FrontID = int(p.FrontID)
+	ret.SessionID = int(p.SessionID)
+	ret.RequestID = int(p.RequestID)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcInputHedgeCfmActionFieldCValue(s *CThostFtdcInputHedgeCfmActionField) *C.CThostFtdcInputHedgeCfmActionField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcInputHedgeCfmActionField)(C.calloc(1, C.sizeof_CThostFtdcInputHedgeCfmActionField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	ptr.FrontID = C.int(s.FrontID)
+	ptr.SessionID = C.int(s.SessionID)
+	ptr.RequestID = C.int(s.RequestID)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcSpdApplyActionField struct {
+	BrokerID          string
+	InvestorID        string
+	ActionDate        string
+	ActionTime        string
+	TraderID          string
+	InstallID         int
+	OrderLocalID      string
+	ActionLocalID     string
+	ParticipantID     string
+	ClientID          string
+	OrderActionStatus byte
+	UserID            string
+	ExchangeID        string
+	OrderSysID        string
+	RequestID         int
+	StatusMsg         string
+	OrderRef          string
+	FrontID           int
+	SessionID         int
+	IPAddress         string
+	MacAddress        string
+}
+
+func NewCThostFtdcSpdApplyActionField(p *C.CThostFtdcSpdApplyActionField) *CThostFtdcSpdApplyActionField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcSpdApplyActionField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ActionDate = c2goStr(&p.ActionDate[0], 9)
+	ret.ActionTime = c2goStr(&p.ActionTime[0], 9)
+	ret.TraderID = c2goStr(&p.TraderID[0], 21)
+	ret.InstallID = int(p.InstallID)
+	ret.OrderLocalID = c2goStr(&p.OrderLocalID[0], 13)
+	ret.ActionLocalID = c2goStr(&p.ActionLocalID[0], 13)
+	ret.ParticipantID = c2goStr(&p.ParticipantID[0], 11)
+	ret.ClientID = c2goStr(&p.ClientID[0], 11)
+	ret.OrderActionStatus = byte(p.OrderActionStatus)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.RequestID = int(p.RequestID)
+	ret.StatusMsg = c2goStr(&p.StatusMsg[0], 81)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.FrontID = int(p.FrontID)
+	ret.SessionID = int(p.SessionID)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcSpdApplyActionFieldCValue(s *CThostFtdcSpdApplyActionField) *C.CThostFtdcSpdApplyActionField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcSpdApplyActionField)(C.calloc(1, C.sizeof_CThostFtdcSpdApplyActionField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ActionDate, &ptr.ActionDate[0], 9)
+	go2cStr(s.ActionTime, &ptr.ActionTime[0], 9)
+	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
+	ptr.InstallID = C.int(s.InstallID)
+	go2cStr(s.OrderLocalID, &ptr.OrderLocalID[0], 13)
+	go2cStr(s.ActionLocalID, &ptr.ActionLocalID[0], 13)
+	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
+	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
+	ptr.OrderActionStatus = C.char(s.OrderActionStatus)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	ptr.RequestID = C.int(s.RequestID)
+	go2cStr(s.StatusMsg, &ptr.StatusMsg[0], 81)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	ptr.FrontID = C.int(s.FrontID)
+	ptr.SessionID = C.int(s.SessionID)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcHedgeCfmActionField struct {
+	BrokerID          string
+	InvestorID        string
+	ActionDate        string
+	ActionTime        string
+	TraderID          string
+	InstallID         int
+	OrderLocalID      string
+	ActionLocalID     string
+	ParticipantID     string
+	ClientID          string
+	OrderActionStatus byte
+	UserID            string
+	ExchangeID        string
+	OrderSysID        string
+	RequestID         int
+	StatusMsg         string
+	OrderRef          string
+	FrontID           int
+	SessionID         int
+	IPAddress         string
+	MacAddress        string
+}
+
+func NewCThostFtdcHedgeCfmActionField(p *C.CThostFtdcHedgeCfmActionField) *CThostFtdcHedgeCfmActionField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcHedgeCfmActionField)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ActionDate = c2goStr(&p.ActionDate[0], 9)
+	ret.ActionTime = c2goStr(&p.ActionTime[0], 9)
+	ret.TraderID = c2goStr(&p.TraderID[0], 21)
+	ret.InstallID = int(p.InstallID)
+	ret.OrderLocalID = c2goStr(&p.OrderLocalID[0], 13)
+	ret.ActionLocalID = c2goStr(&p.ActionLocalID[0], 13)
+	ret.ParticipantID = c2goStr(&p.ParticipantID[0], 11)
+	ret.ClientID = c2goStr(&p.ClientID[0], 11)
+	ret.OrderActionStatus = byte(p.OrderActionStatus)
+	ret.UserID = c2goStr(&p.UserID[0], 16)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.OrderSysID = c2goStr(&p.OrderSysID[0], 21)
+	ret.RequestID = int(p.RequestID)
+	ret.StatusMsg = c2goStr(&p.StatusMsg[0], 81)
+	ret.OrderRef = c2goStr(&p.OrderRef[0], 13)
+	ret.FrontID = int(p.FrontID)
+	ret.SessionID = int(p.SessionID)
+	ret.IPAddress = c2goStr(&p.IPAddress[0], 33)
+	ret.MacAddress = c2goStr(&p.MacAddress[0], 21)
+	return ret
+}
+
+func CThostFtdcHedgeCfmActionFieldCValue(s *CThostFtdcHedgeCfmActionField) *C.CThostFtdcHedgeCfmActionField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcHedgeCfmActionField)(C.calloc(1, C.sizeof_CThostFtdcHedgeCfmActionField))
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ActionDate, &ptr.ActionDate[0], 9)
+	go2cStr(s.ActionTime, &ptr.ActionTime[0], 9)
+	go2cStr(s.TraderID, &ptr.TraderID[0], 21)
+	ptr.InstallID = C.int(s.InstallID)
+	go2cStr(s.OrderLocalID, &ptr.OrderLocalID[0], 13)
+	go2cStr(s.ActionLocalID, &ptr.ActionLocalID[0], 13)
+	go2cStr(s.ParticipantID, &ptr.ParticipantID[0], 11)
+	go2cStr(s.ClientID, &ptr.ClientID[0], 11)
+	ptr.OrderActionStatus = C.char(s.OrderActionStatus)
+	go2cStr(s.UserID, &ptr.UserID[0], 16)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	go2cStr(s.OrderSysID, &ptr.OrderSysID[0], 21)
+	ptr.RequestID = C.int(s.RequestID)
+	go2cStr(s.StatusMsg, &ptr.StatusMsg[0], 81)
+	go2cStr(s.OrderRef, &ptr.OrderRef[0], 13)
+	ptr.FrontID = C.int(s.FrontID)
+	ptr.SessionID = C.int(s.SessionID)
+	go2cStr(s.IPAddress, &ptr.IPAddress[0], 33)
+	go2cStr(s.MacAddress, &ptr.MacAddress[0], 21)
+	return ptr
+}
+
+type CThostFtdcExchOrderFreqParamField struct {
+	InvestorID string
+	ExchangeID string
+	HedgeFlag  byte
+	BrokerID   string
+	FreqLimit  int
+}
+
+func NewCThostFtdcExchOrderFreqParamField(p *C.CThostFtdcExchOrderFreqParamField) *CThostFtdcExchOrderFreqParamField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcExchOrderFreqParamField)
+	ret.InvestorID = c2goStr(&p.InvestorID[0], 13)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.HedgeFlag = byte(p.HedgeFlag)
+	ret.BrokerID = c2goStr(&p.BrokerID[0], 11)
+	ret.FreqLimit = int(p.FreqLimit)
+	return ret
+}
+
+func CThostFtdcExchOrderFreqParamFieldCValue(s *CThostFtdcExchOrderFreqParamField) *C.CThostFtdcExchOrderFreqParamField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcExchOrderFreqParamField)(C.calloc(1, C.sizeof_CThostFtdcExchOrderFreqParamField))
+	go2cStr(s.InvestorID, &ptr.InvestorID[0], 13)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	ptr.HedgeFlag = C.char(s.HedgeFlag)
+	go2cStr(s.BrokerID, &ptr.BrokerID[0], 11)
+	ptr.FreqLimit = C.int(s.FreqLimit)
+	return ptr
+}
+
+type CThostFtdcInstrTradeLimitField struct {
+	InstrumentID  string
+	ExchangeID    string
+	MinOpenVolume int
+}
+
+func NewCThostFtdcInstrTradeLimitField(p *C.CThostFtdcInstrTradeLimitField) *CThostFtdcInstrTradeLimitField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcInstrTradeLimitField)
+	ret.InstrumentID = c2goStr(&p.InstrumentID[0], 81)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	ret.MinOpenVolume = int(p.MinOpenVolume)
+	return ret
+}
+
+func CThostFtdcInstrTradeLimitFieldCValue(s *CThostFtdcInstrTradeLimitField) *C.CThostFtdcInstrTradeLimitField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcInstrTradeLimitField)(C.calloc(1, C.sizeof_CThostFtdcInstrTradeLimitField))
+	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
+	ptr.MinOpenVolume = C.int(s.MinOpenVolume)
+	return ptr
+}
+
+type CThostFtdcQryInstrTradeLimitField struct {
+	InstrumentID string
+	ExchangeID   string
+}
+
+func NewCThostFtdcQryInstrTradeLimitField(p *C.CThostFtdcQryInstrTradeLimitField) *CThostFtdcQryInstrTradeLimitField {
+	if p == nil {
+		return nil
+	}
+	ret := new(CThostFtdcQryInstrTradeLimitField)
+	ret.InstrumentID = c2goStr(&p.InstrumentID[0], 81)
+	ret.ExchangeID = c2goStr(&p.ExchangeID[0], 9)
+	return ret
+}
+
+func CThostFtdcQryInstrTradeLimitFieldCValue(s *CThostFtdcQryInstrTradeLimitField) *C.CThostFtdcQryInstrTradeLimitField {
+	if s == nil {
+		return nil
+	}
+	ptr := (*C.CThostFtdcQryInstrTradeLimitField)(C.calloc(1, C.sizeof_CThostFtdcQryInstrTradeLimitField))
+	go2cStr(s.InstrumentID, &ptr.InstrumentID[0], 81)
+	go2cStr(s.ExchangeID, &ptr.ExchangeID[0], 9)
 	return ptr
 }
 

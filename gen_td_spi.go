@@ -13,6 +13,7 @@ type CThostFtdcTraderSpi interface {
 	OnFrontDisconnected(nReason int)
 	OnHeartBeatWarning(nTimeLapse int)
 	OnRspAuthenticate(pRspAuthenticateField *CThostFtdcRspAuthenticateField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRtnPrivateSeqNo(nSeqNo int)
 	OnRspUserLogin(pRspUserLogin *CThostFtdcRspUserLoginField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspUserLogout(pUserLogout *CThostFtdcUserLogoutField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspUserPasswordUpdate(pUserPasswordUpdate *CThostFtdcUserPasswordUpdateField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
@@ -28,6 +29,7 @@ type CThostFtdcTraderSpi interface {
 	OnRspSettlementInfoConfirm(pSettlementInfoConfirm *CThostFtdcSettlementInfoConfirmField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspRemoveParkedOrder(pRemoveParkedOrder *CThostFtdcRemoveParkedOrderField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspRemoveParkedOrderAction(pRemoveParkedOrderAction *CThostFtdcRemoveParkedOrderActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspQryMaxOrderVolumeWithPrice(pQryMaxOrderVolumeWithPrice *CThostFtdcQryMaxOrderVolumeWithPriceField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspExecOrderInsert(pInputExecOrder *CThostFtdcInputExecOrderField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspExecOrderAction(pInputExecOrderAction *CThostFtdcInputExecOrderActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 	OnRspForQuoteInsert(pInputForQuote *CThostFtdcInputForQuoteField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
@@ -173,6 +175,22 @@ type CThostFtdcTraderSpi interface {
 	OnErrRtnOffsetSetting(pInputOffsetSetting *CThostFtdcInputOffsetSettingField, pRspInfo *CThostFtdcRspInfoField)
 	OnErrRtnCancelOffsetSetting(pCancelOffsetSetting *CThostFtdcCancelOffsetSettingField, pRspInfo *CThostFtdcRspInfoField)
 	OnRspQryOffsetSetting(pOffsetSetting *CThostFtdcOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspGenSMSCode(pRspGenSMSCode *CThostFtdcRspGenSMSCodeField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspSpdApply(pInputSpdApply *CThostFtdcInputSpdApplyField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspSpdApplyAction(pInputSpdApplyAction *CThostFtdcInputSpdApplyActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspQrySpdApply(pSpdApply *CThostFtdcSpdApplyField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRtnSpdApply(pSpdApply *CThostFtdcSpdApplyField)
+	OnErrRtnSpdApply(pInputSpdApply *CThostFtdcInputSpdApplyField, pRspInfo *CThostFtdcRspInfoField)
+	OnErrRtnSpdApplyAction(pSpdApplyAction *CThostFtdcSpdApplyActionField, pRspInfo *CThostFtdcRspInfoField)
+	OnRspHedgeCfm(pInputHedgeCfm *CThostFtdcInputHedgeCfmField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspHedgeCfmAction(pInputHedgeCfmAction *CThostFtdcInputHedgeCfmActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRspQryHedgeCfm(pHedgeCfm *CThostFtdcHedgeCfmField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
+	OnRtnHedgeCfm(pHedgeCfm *CThostFtdcHedgeCfmField)
+	OnErrRtnHedgeCfm(pInputHedgeCfm *CThostFtdcInputHedgeCfmField, pRspInfo *CThostFtdcRspInfoField)
+	OnErrRtnHedgeCfmAction(pHedgeCfmAction *CThostFtdcHedgeCfmActionField, pRspInfo *CThostFtdcRspInfoField)
+	OnRtnParkedOrder(pParkedOrder *CThostFtdcParkedOrderField)
+	OnRtnParkedOrderAction(pParkedOrderAction *CThostFtdcParkedOrderActionField)
+	OnRspQryInstrTradeLimit(pInstrTradeLimit *CThostFtdcInstrTradeLimitField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool)
 }
 
 type CThostFtdcTraderSpiBase struct {
@@ -189,6 +207,9 @@ func (b *CThostFtdcTraderSpiBase) OnHeartBeatWarning(nTimeLapse int) {
 }
 func (b *CThostFtdcTraderSpiBase) OnRspAuthenticate(pRspAuthenticateField *CThostFtdcRspAuthenticateField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspAuthenticate")
+}
+func (b *CThostFtdcTraderSpiBase) OnRtnPrivateSeqNo(nSeqNo int) {
+	fmt.Println("OnRtnPrivateSeqNo")
 }
 func (b *CThostFtdcTraderSpiBase) OnRspUserLogin(pRspUserLogin *CThostFtdcRspUserLoginField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspUserLogin")
@@ -234,6 +255,9 @@ func (b *CThostFtdcTraderSpiBase) OnRspRemoveParkedOrder(pRemoveParkedOrder *CTh
 }
 func (b *CThostFtdcTraderSpiBase) OnRspRemoveParkedOrderAction(pRemoveParkedOrderAction *CThostFtdcRemoveParkedOrderActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspRemoveParkedOrderAction")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspQryMaxOrderVolumeWithPrice(pQryMaxOrderVolumeWithPrice *CThostFtdcQryMaxOrderVolumeWithPriceField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspQryMaxOrderVolumeWithPrice")
 }
 func (b *CThostFtdcTraderSpiBase) OnRspExecOrderInsert(pInputExecOrder *CThostFtdcInputExecOrderField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspExecOrderInsert")
@@ -670,6 +694,54 @@ func (b *CThostFtdcTraderSpiBase) OnErrRtnCancelOffsetSetting(pCancelOffsetSetti
 func (b *CThostFtdcTraderSpiBase) OnRspQryOffsetSetting(pOffsetSetting *CThostFtdcOffsetSettingField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
 	fmt.Println("OnRspQryOffsetSetting")
 }
+func (b *CThostFtdcTraderSpiBase) OnRspGenSMSCode(pRspGenSMSCode *CThostFtdcRspGenSMSCodeField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspGenSMSCode")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspSpdApply(pInputSpdApply *CThostFtdcInputSpdApplyField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspSpdApply")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspSpdApplyAction(pInputSpdApplyAction *CThostFtdcInputSpdApplyActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspSpdApplyAction")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspQrySpdApply(pSpdApply *CThostFtdcSpdApplyField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspQrySpdApply")
+}
+func (b *CThostFtdcTraderSpiBase) OnRtnSpdApply(pSpdApply *CThostFtdcSpdApplyField) {
+	fmt.Println("OnRtnSpdApply")
+}
+func (b *CThostFtdcTraderSpiBase) OnErrRtnSpdApply(pInputSpdApply *CThostFtdcInputSpdApplyField, pRspInfo *CThostFtdcRspInfoField) {
+	fmt.Println("OnErrRtnSpdApply")
+}
+func (b *CThostFtdcTraderSpiBase) OnErrRtnSpdApplyAction(pSpdApplyAction *CThostFtdcSpdApplyActionField, pRspInfo *CThostFtdcRspInfoField) {
+	fmt.Println("OnErrRtnSpdApplyAction")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspHedgeCfm(pInputHedgeCfm *CThostFtdcInputHedgeCfmField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspHedgeCfm")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspHedgeCfmAction(pInputHedgeCfmAction *CThostFtdcInputHedgeCfmActionField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspHedgeCfmAction")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspQryHedgeCfm(pHedgeCfm *CThostFtdcHedgeCfmField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspQryHedgeCfm")
+}
+func (b *CThostFtdcTraderSpiBase) OnRtnHedgeCfm(pHedgeCfm *CThostFtdcHedgeCfmField) {
+	fmt.Println("OnRtnHedgeCfm")
+}
+func (b *CThostFtdcTraderSpiBase) OnErrRtnHedgeCfm(pInputHedgeCfm *CThostFtdcInputHedgeCfmField, pRspInfo *CThostFtdcRspInfoField) {
+	fmt.Println("OnErrRtnHedgeCfm")
+}
+func (b *CThostFtdcTraderSpiBase) OnErrRtnHedgeCfmAction(pHedgeCfmAction *CThostFtdcHedgeCfmActionField, pRspInfo *CThostFtdcRspInfoField) {
+	fmt.Println("OnErrRtnHedgeCfmAction")
+}
+func (b *CThostFtdcTraderSpiBase) OnRtnParkedOrder(pParkedOrder *CThostFtdcParkedOrderField) {
+	fmt.Println("OnRtnParkedOrder")
+}
+func (b *CThostFtdcTraderSpiBase) OnRtnParkedOrderAction(pParkedOrderAction *CThostFtdcParkedOrderActionField) {
+	fmt.Println("OnRtnParkedOrderAction")
+}
+func (b *CThostFtdcTraderSpiBase) OnRspQryInstrTradeLimit(pInstrTradeLimit *CThostFtdcInstrTradeLimitField, pRspInfo *CThostFtdcRspInfoField, nRequestID int, bIsLast bool) {
+	fmt.Println("OnRspQryInstrTradeLimit")
+}
 
 func getCThostFtdcTraderSpi(ptr uint64) CThostFtdcTraderSpi {
 	value := getGoPtr(ptr)
@@ -715,6 +787,15 @@ func tdOnRspAuthenticate(ptr C.uint64_t, pRspAuthenticateField *C.CThostFtdcRspA
 		gonRequestID := int(nRequestID)
 		gobIsLast := c2goBool(bIsLast)
 		p.OnRspAuthenticate(gopRspAuthenticateField, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRtnPrivateSeqNo
+func tdOnRtnPrivateSeqNo(ptr C.uint64_t, nSeqNo C.int) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gonSeqNo := int(nSeqNo)
+		p.OnRtnPrivateSeqNo(gonSeqNo)
 	}
 }
 
@@ -895,6 +976,18 @@ func tdOnRspRemoveParkedOrderAction(ptr C.uint64_t, pRemoveParkedOrderAction *C.
 		gonRequestID := int(nRequestID)
 		gobIsLast := c2goBool(bIsLast)
 		p.OnRspRemoveParkedOrderAction(gopRemoveParkedOrderAction, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspQryMaxOrderVolumeWithPrice
+func tdOnRspQryMaxOrderVolumeWithPrice(ptr C.uint64_t, pQryMaxOrderVolumeWithPrice *C.CThostFtdcQryMaxOrderVolumeWithPriceField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopQryMaxOrderVolumeWithPrice := NewCThostFtdcQryMaxOrderVolumeWithPriceField(pQryMaxOrderVolumeWithPrice)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspQryMaxOrderVolumeWithPrice(gopQryMaxOrderVolumeWithPrice, gopRspInfo, gonRequestID, gobIsLast)
 	}
 }
 
@@ -2517,5 +2610,177 @@ func tdOnRspQryOffsetSetting(ptr C.uint64_t, pOffsetSetting *C.CThostFtdcOffsetS
 		gonRequestID := int(nRequestID)
 		gobIsLast := c2goBool(bIsLast)
 		p.OnRspQryOffsetSetting(gopOffsetSetting, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspGenSMSCode
+func tdOnRspGenSMSCode(ptr C.uint64_t, pRspGenSMSCode *C.CThostFtdcRspGenSMSCodeField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopRspGenSMSCode := NewCThostFtdcRspGenSMSCodeField(pRspGenSMSCode)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspGenSMSCode(gopRspGenSMSCode, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspSpdApply
+func tdOnRspSpdApply(ptr C.uint64_t, pInputSpdApply *C.CThostFtdcInputSpdApplyField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInputSpdApply := NewCThostFtdcInputSpdApplyField(pInputSpdApply)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspSpdApply(gopInputSpdApply, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspSpdApplyAction
+func tdOnRspSpdApplyAction(ptr C.uint64_t, pInputSpdApplyAction *C.CThostFtdcInputSpdApplyActionField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInputSpdApplyAction := NewCThostFtdcInputSpdApplyActionField(pInputSpdApplyAction)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspSpdApplyAction(gopInputSpdApplyAction, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspQrySpdApply
+func tdOnRspQrySpdApply(ptr C.uint64_t, pSpdApply *C.CThostFtdcSpdApplyField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopSpdApply := NewCThostFtdcSpdApplyField(pSpdApply)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspQrySpdApply(gopSpdApply, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRtnSpdApply
+func tdOnRtnSpdApply(ptr C.uint64_t, pSpdApply *C.CThostFtdcSpdApplyField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopSpdApply := NewCThostFtdcSpdApplyField(pSpdApply)
+		p.OnRtnSpdApply(gopSpdApply)
+	}
+}
+
+//export tdOnErrRtnSpdApply
+func tdOnErrRtnSpdApply(ptr C.uint64_t, pInputSpdApply *C.CThostFtdcInputSpdApplyField, pRspInfo *C.CThostFtdcRspInfoField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInputSpdApply := NewCThostFtdcInputSpdApplyField(pInputSpdApply)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		p.OnErrRtnSpdApply(gopInputSpdApply, gopRspInfo)
+	}
+}
+
+//export tdOnErrRtnSpdApplyAction
+func tdOnErrRtnSpdApplyAction(ptr C.uint64_t, pSpdApplyAction *C.CThostFtdcSpdApplyActionField, pRspInfo *C.CThostFtdcRspInfoField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopSpdApplyAction := NewCThostFtdcSpdApplyActionField(pSpdApplyAction)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		p.OnErrRtnSpdApplyAction(gopSpdApplyAction, gopRspInfo)
+	}
+}
+
+//export tdOnRspHedgeCfm
+func tdOnRspHedgeCfm(ptr C.uint64_t, pInputHedgeCfm *C.CThostFtdcInputHedgeCfmField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInputHedgeCfm := NewCThostFtdcInputHedgeCfmField(pInputHedgeCfm)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspHedgeCfm(gopInputHedgeCfm, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspHedgeCfmAction
+func tdOnRspHedgeCfmAction(ptr C.uint64_t, pInputHedgeCfmAction *C.CThostFtdcInputHedgeCfmActionField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInputHedgeCfmAction := NewCThostFtdcInputHedgeCfmActionField(pInputHedgeCfmAction)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspHedgeCfmAction(gopInputHedgeCfmAction, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRspQryHedgeCfm
+func tdOnRspQryHedgeCfm(ptr C.uint64_t, pHedgeCfm *C.CThostFtdcHedgeCfmField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopHedgeCfm := NewCThostFtdcHedgeCfmField(pHedgeCfm)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspQryHedgeCfm(gopHedgeCfm, gopRspInfo, gonRequestID, gobIsLast)
+	}
+}
+
+//export tdOnRtnHedgeCfm
+func tdOnRtnHedgeCfm(ptr C.uint64_t, pHedgeCfm *C.CThostFtdcHedgeCfmField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopHedgeCfm := NewCThostFtdcHedgeCfmField(pHedgeCfm)
+		p.OnRtnHedgeCfm(gopHedgeCfm)
+	}
+}
+
+//export tdOnErrRtnHedgeCfm
+func tdOnErrRtnHedgeCfm(ptr C.uint64_t, pInputHedgeCfm *C.CThostFtdcInputHedgeCfmField, pRspInfo *C.CThostFtdcRspInfoField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInputHedgeCfm := NewCThostFtdcInputHedgeCfmField(pInputHedgeCfm)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		p.OnErrRtnHedgeCfm(gopInputHedgeCfm, gopRspInfo)
+	}
+}
+
+//export tdOnErrRtnHedgeCfmAction
+func tdOnErrRtnHedgeCfmAction(ptr C.uint64_t, pHedgeCfmAction *C.CThostFtdcHedgeCfmActionField, pRspInfo *C.CThostFtdcRspInfoField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopHedgeCfmAction := NewCThostFtdcHedgeCfmActionField(pHedgeCfmAction)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		p.OnErrRtnHedgeCfmAction(gopHedgeCfmAction, gopRspInfo)
+	}
+}
+
+//export tdOnRtnParkedOrder
+func tdOnRtnParkedOrder(ptr C.uint64_t, pParkedOrder *C.CThostFtdcParkedOrderField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopParkedOrder := NewCThostFtdcParkedOrderField(pParkedOrder)
+		p.OnRtnParkedOrder(gopParkedOrder)
+	}
+}
+
+//export tdOnRtnParkedOrderAction
+func tdOnRtnParkedOrderAction(ptr C.uint64_t, pParkedOrderAction *C.CThostFtdcParkedOrderActionField) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopParkedOrderAction := NewCThostFtdcParkedOrderActionField(pParkedOrderAction)
+		p.OnRtnParkedOrderAction(gopParkedOrderAction)
+	}
+}
+
+//export tdOnRspQryInstrTradeLimit
+func tdOnRspQryInstrTradeLimit(ptr C.uint64_t, pInstrTradeLimit *C.CThostFtdcInstrTradeLimitField, pRspInfo *C.CThostFtdcRspInfoField, nRequestID C.int, bIsLast C.int8_t) {
+	p := getCThostFtdcTraderSpi(uint64(ptr))
+	if p != nil {
+		gopInstrTradeLimit := NewCThostFtdcInstrTradeLimitField(pInstrTradeLimit)
+		gopRspInfo := NewCThostFtdcRspInfoField(pRspInfo)
+		gonRequestID := int(nRequestID)
+		gobIsLast := c2goBool(bIsLast)
+		p.OnRspQryInstrTradeLimit(gopInstrTradeLimit, gopRspInfo, gonRequestID, gobIsLast)
 	}
 }

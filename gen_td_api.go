@@ -162,13 +162,14 @@ func (a *CThostFtdcTraderApi) RegisterSpi(pSpi CThostFtdcTraderSpi) {
 	a.spiID = spiID
 }
 
-func (a *CThostFtdcTraderApi) SubscribePrivateTopic(nResumeType THOST_TE_RESUME_TYPE) {
+func (a *CThostFtdcTraderApi) SubscribePrivateTopic(nResumeType THOST_TE_RESUME_TYPE, nSeqNo int) {
 	if a.p == nil {
 		return
 	}
 
 	cnResumeType := C.THOST_TE_RESUME_TYPE(nResumeType)
-	C.td_subscribe_private_topic(a.p, cnResumeType)
+	cnSeqNo := C.int(nSeqNo)
+	C.td_subscribe_private_topic(a.p, cnResumeType, cnSeqNo)
 
 }
 
@@ -542,6 +543,22 @@ func (a *CThostFtdcTraderApi) ReqRemoveParkedOrderAction(pRemoveParkedOrderActio
 	cnRequestID := C.int(nRequestID)
 
 	ret := C.td_req_remove_parked_order_action(a.p, cpRemoveParkedOrderAction, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqQryMaxOrderVolumeWithPrice(pQryMaxOrderVolumeWithPrice *CThostFtdcQryMaxOrderVolumeWithPriceField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpQryMaxOrderVolumeWithPrice := CThostFtdcQryMaxOrderVolumeWithPriceFieldCValue(pQryMaxOrderVolumeWithPrice)
+	defer func() {
+		C.free(unsafe.Pointer(cpQryMaxOrderVolumeWithPrice))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_qry_max_order_volume_with_price(a.p, cpQryMaxOrderVolumeWithPrice, cnRequestID)
 
 	return int(ret)
 }
@@ -2126,6 +2143,134 @@ func (a *CThostFtdcTraderApi) ReqQryOffsetSetting(pQryOffsetSetting *CThostFtdcQ
 	cnRequestID := C.int(nRequestID)
 
 	ret := C.td_req_qry_offset_setting(a.p, cpQryOffsetSetting, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqGenSMSCode(pReqGenSMSCode *CThostFtdcReqGenSMSCodeField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpReqGenSMSCode := CThostFtdcReqGenSMSCodeFieldCValue(pReqGenSMSCode)
+	defer func() {
+		C.free(unsafe.Pointer(cpReqGenSMSCode))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_gen_s_m_s_code(a.p, cpReqGenSMSCode, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqSpdApply(pInputSpdApply *CThostFtdcInputSpdApplyField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpInputSpdApply := CThostFtdcInputSpdApplyFieldCValue(pInputSpdApply)
+	defer func() {
+		C.free(unsafe.Pointer(cpInputSpdApply))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_spd_apply(a.p, cpInputSpdApply, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqSpdApplyAction(pInputSpdApplyAction *CThostFtdcInputSpdApplyActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpInputSpdApplyAction := CThostFtdcInputSpdApplyActionFieldCValue(pInputSpdApplyAction)
+	defer func() {
+		C.free(unsafe.Pointer(cpInputSpdApplyAction))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_spd_apply_action(a.p, cpInputSpdApplyAction, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqQrySpdApply(pQrySpdApply *CThostFtdcQrySpdApplyField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpQrySpdApply := CThostFtdcQrySpdApplyFieldCValue(pQrySpdApply)
+	defer func() {
+		C.free(unsafe.Pointer(cpQrySpdApply))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_qry_spd_apply(a.p, cpQrySpdApply, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqHedgeCfm(pInputHedgeCfm *CThostFtdcInputHedgeCfmField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpInputHedgeCfm := CThostFtdcInputHedgeCfmFieldCValue(pInputHedgeCfm)
+	defer func() {
+		C.free(unsafe.Pointer(cpInputHedgeCfm))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_hedge_cfm(a.p, cpInputHedgeCfm, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqHedgeCfmAction(pInputHedgeCfmAction *CThostFtdcInputHedgeCfmActionField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpInputHedgeCfmAction := CThostFtdcInputHedgeCfmActionFieldCValue(pInputHedgeCfmAction)
+	defer func() {
+		C.free(unsafe.Pointer(cpInputHedgeCfmAction))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_hedge_cfm_action(a.p, cpInputHedgeCfmAction, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqQryHedgeCfm(pQryHedgeCfm *CThostFtdcQryHedgeCfmField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpQryHedgeCfm := CThostFtdcQryHedgeCfmFieldCValue(pQryHedgeCfm)
+	defer func() {
+		C.free(unsafe.Pointer(cpQryHedgeCfm))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_qry_hedge_cfm(a.p, cpQryHedgeCfm, cnRequestID)
+
+	return int(ret)
+}
+
+func (a *CThostFtdcTraderApi) ReqQryInstrTradeLimit(pQryInstrTradeLimit *CThostFtdcQryInstrTradeLimitField, nRequestID int) int {
+	if a.p == nil {
+		return 0
+	}
+
+	cpQryInstrTradeLimit := CThostFtdcQryInstrTradeLimitFieldCValue(pQryInstrTradeLimit)
+	defer func() {
+		C.free(unsafe.Pointer(cpQryInstrTradeLimit))
+	}()
+	cnRequestID := C.int(nRequestID)
+
+	ret := C.td_req_qry_instr_trade_limit(a.p, cpQryInstrTradeLimit, cnRequestID)
 
 	return int(ret)
 }
